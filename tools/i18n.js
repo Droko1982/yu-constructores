@@ -408,7 +408,7 @@ window.YU_I18N = {
     'footer.contact': 'Contacto',
     'footer.privacy': 'Política de datos',
     'footer.legal': 'YU Construcciones S.A.S. · NIT 901400072-5',
-    'footer.author': 'Diseño y desarrollo: Dr. Mauricio Rodríguez Herrera',
+    'footer.author': 'Sitio hecho por',
     'footer.ig': 'Instagram',
     'footer.maps': 'Cómo llegar',
 
@@ -860,7 +860,7 @@ window.YU_I18N = {
     'footer.contact': 'Contact',
     'footer.privacy': 'Privacy policy',
     'footer.legal': 'YU Construcciones S.A.S. · Tax ID 901400072-5',
-    'footer.author': 'Design and development: Dr. Mauricio Rodríguez Herrera',
+    'footer.author': 'Website by',
     'footer.ig': 'Instagram',
     'footer.maps': 'Get directions',
 
@@ -1312,7 +1312,7 @@ window.YU_I18N = {
     'footer.contact': 'Contato',
     'footer.privacy': 'Política de dados',
     'footer.legal': 'YU Construcciones S.A.S. · NIT 901400072-5',
-    'footer.author': 'Design e desenvolvimento: Dr. Mauricio Rodríguez Herrera',
+    'footer.author': 'Site feito por',
     'footer.ig': 'Instagram',
     'footer.maps': 'Como chegar',
 
@@ -1764,7 +1764,7 @@ window.YU_I18N = {
     'footer.contact': 'Contact',
     'footer.privacy': 'Confidentialité',
     'footer.legal': 'YU Construcciones S.A.S. · NIT 901400072-5',
-    'footer.author': 'Conception et développement : Dr Mauricio Rodríguez Herrera',
+    'footer.author': 'Site réalisé par',
     'footer.ig': 'Instagram',
     'footer.maps': 'Itinéraire',
 
@@ -2216,7 +2216,7 @@ window.YU_I18N = {
     'footer.contact': 'Kontakt',
     'footer.privacy': 'Datenschutz',
     'footer.legal': 'YU Construcciones S.A.S. · NIT 901400072-5',
-    'footer.author': 'Gestaltung und Entwicklung: Dr. Mauricio Rodríguez Herrera',
+    'footer.author': 'Website von',
     'footer.ig': 'Instagram',
     'footer.maps': 'Route planen',
 
