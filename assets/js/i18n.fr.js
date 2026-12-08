@@ -426,6 +426,12 @@ window.YU_I18N = {
     "faq.q13": "Un étranger peut-il acheter un terrain et construire en Colombie ?",
     "faq.a13": "Oui. Les étrangers ont en Colombie les mêmes droits civils que les nationaux et n'ont pas besoin de visa pour acheter un bien immobilier. Ce qu'il ne faut pas oublier : faire entrer les fonds par le marché des changes officiel, enregistrer l'investissement auprès du Banco de la República et faire vérifier par un avocat les règles d'urbanisme du terrain avant l'achat.",
     "wa.exterior": "Je vis hors de Colombie et je souhaite construire dans le Quindío. Pourriez-vous m'envoyer des informations pour commencer ?",
-    "wa.extranjeros": "Je ne suis pas colombien et je souhaite construire dans la région du café. J'aimerais être orienté pour commencer."
+    "wa.extranjeros": "Je ne suis pas colombien et je souhaite construire dans la région du café. J'aimerais être orienté pour commencer.",
+    "ck.label": "Avis sur les cookies",
+    "ck.text": "Avec votre accord, nous utilisons les cookies de Google Analytics pour savoir quelles pages sont utiles et combien de personnes nous contactent. Si vous refusez, le site fonctionne de la même façon.",
+    "ck.accept": "Accepter",
+    "ck.reject": "Refuser",
+    "ck.more": "Politique de confidentialité",
+    "ck.prefs": "Cookies"
   }
 };

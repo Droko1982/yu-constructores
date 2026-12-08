@@ -459,6 +459,15 @@
     return lines.join('\n');
   }
 
+  /* Tipo de obra en un nombre estable para la analítica, igual en los cinco
+     idiomas (el texto visible cambia; el informe de GA4 no debe partirse). */
+  var QUOTE_TYPES = { 1: 'obra_nueva', 2: 'remodelacion', 3: 'infraestructura', 4: 'mantenimiento',
+    5: 'consultoria', 6: 'sismo', 7: 'arreglo_pequeno', 8: 'casa_campestre' };
+  function quoteType() {
+    var el = quoteForm && quoteForm.querySelector('input[name="tipo"]:checked');
+    return el ? (QUOTE_TYPES[el.value] || el.value) : '';
+  }
+
   function updateQuote() {
     if (!quoteForm || !quotePreview || !quoteSend) return;
     var msg = buildQuote();
@@ -473,45 +482,237 @@
   }
 
   /* ------------------------------------------------------------- Medición --
-     Registra los momentos que valen dinero: un clic en WhatsApp, el envío del
-     cotizador y el del formulario. Sin esto solo se sabe cuánta gente entra,
-     que es el dato menos accionable de todos.
+     Un único evento de conversión para todo el sitio: generate_lead, el que GA4
+     reconoce como «cliente potencial» y el que se importa a Google Ads. Lo que
+     cambia entre un WhatsApp, una llamada o un formulario va en sus parámetros
+     (method, lead_location, project_type), no en eventos distintos: así hay una
+     sola conversión clave que marcar y comparar. Ver docs/medicion.md.
 
-     No pone cookies ni identifica a nadie: cuenta sucesos anónimos. Si no hay
-     analítica cargada —o la bloquea el navegador— la función no hace nada y el
-     sitio funciona igual, así que nunca puede romper una conversión. */
+     Si la analítica no carga —o la bloquea el navegador— nada de esto falla:
+     la medición jamás puede interrumpir un contacto. */
   function track(evento, detalle) {
     try {
-      if (typeof window.zaraz !== 'undefined' && window.zaraz.track) {
-        window.zaraz.track(evento, detalle || {});
-      } else if (typeof window.plausible === 'function') {
-        window.plausible(evento, { props: detalle || {} });
-      } else if (typeof window.gtag === 'function') {
-        window.gtag('event', evento, detalle || {});
-      }
+      if (typeof window.yuLoadGA === 'function') window.yuLoadGA();
+      if (typeof window.gtag === 'function') window.gtag('event', evento, detalle || {});
     } catch (e) { /* la medición jamás debe interrumpir al visitante */ }
   }
 
-  /* Un solo oyente en el documento: capta también los enlaces que el guion
-     crea después, como los del visor de galería. */
+  /* Origen de la visita. Se guarda la PRIMERA entrada de la sesión y solo se
+     reemplaza si llega una nueva visita etiquetada (otro anuncio, otra
+     campaña). Va en sessionStorage: muere al cerrar la pestaña y no es una
+     cookie. Nunca guarda datos personales: solo de dónde vino la visita. */
+  var ORIGIN_KEY = 'yu-origen';
+  var origin = (function () {
+    var o = null;
+    try { o = JSON.parse(sessionStorage.getItem(ORIGIN_KEY) || 'null'); } catch (e) {}
+    var q = null;
+    try { q = new URLSearchParams(location.search); } catch (e) {}
+    var get = function (k) { return q ? String(q.get(k) || '').replace(/[\r\n[\]]/g, '').slice(0, 100) : ''; };
+    var fresh = {
+      utm_source: get('utm_source'), utm_medium: get('utm_medium'), utm_campaign: get('utm_campaign'),
+      gclid: get('gclid'), fbclid: get('fbclid')
+    };
+    if (!o || fresh.utm_source || fresh.gclid || fresh.fbclid) {
+      var ref = '';
+      try {
+        var r = document.referrer ? new URL(document.referrer) : null;
+        if (r && r.host !== location.host) ref = r.host.replace(/^www\./, '');
+      } catch (e) {}
+      fresh.landing = location.pathname;
+      fresh.referrer = ref;
+      o = fresh;
+      try { sessionStorage.setItem(ORIGIN_KEY, JSON.stringify(o)); } catch (e) {}
+    }
+    return o || {};
+  })();
+
+  /* «google/cpc · campaña · página-de-entrada», corto y legible para quien
+     contesta el WhatsApp. Sin parámetros se deduce del referrer. */
+  function originLabel() {
+    var o = origin, src = o.utm_source, med = o.utm_medium;
+    if (!src) {
+      var h = o.referrer || '';
+      var se = /(?:^|\.)(google|bing|yahoo|duckduckgo|ecosia|yandex)\./.exec(h);
+      if (o.gclid) { src = 'google'; med = 'cpc'; }
+      else if (o.fbclid) { src = 'facebook'; med = 'social'; }
+      else if (se) { src = se[1]; med = 'organic'; }
+      else if (/facebook|instagram|tiktok|linkedin|youtube|whatsapp|(^|\.)t\.co$|(^|\.)x\.com$/.test(h)) { src = h; med = 'social'; }
+      else if (/chatgpt|openai|perplexity|copilot|gemini|claude/.test(h)) { src = h; med = 'ia'; }
+      else if (h) { src = h; med = 'referral'; }
+      else { src = 'directo'; }
+    }
+    var parts = [src + (med ? '/' + med : '')];
+    if (o.utm_campaign) parts.push(o.utm_campaign);
+    parts.push((o.landing || '/').replace(/\/+$/, '').split('/').pop() || 'inicio');
+    return parts.join(' · ').replace(/[\r\n[\]]/g, '');
+  }
+
+  /* Añade al final del mensaje de WhatsApp una línea con el origen. No lleva
+     la palabra YU-WEB: la marca de Sofy sigue saliendo una sola vez. En la
+     línea de ventas la marca [YU-WEB-VENTAS] tiene que seguir siendo lo último,
+     así que el origen se mete justo antes. */
+  var ORIGIN_LINE = '[origen: ';
+  function withOrigin(href) {
+    var m = /^(https:\/\/wa\.me\/\d+)\?text=([^#]*)$/.exec(href);
+    if (!m) return href;
+    try {
+      var txt = decodeURIComponent(m[2]);
+      if (txt.indexOf(ORIGIN_LINE) > -1) return href;
+      var line = ORIGIN_LINE + originLabel() + ']';
+      var sales = /\n*\[YU-WEB-VENTAS\]\s*$/;
+      txt = sales.test(txt) ? txt.replace(sales, '\n\n' + line + '\n\n[YU-WEB-VENTAS]') : txt + '\n\n' + line;
+      return m[1] + '?text=' + encodeURIComponent(txt);
+    } catch (e) { return href; }
+  }
+
+  /* Dónde estaba el botón. En la portada, el id de la sección (con nombres
+     legibles para las principales); en las demás páginas, «pagina:<id>». */
+  var SECTION_NAMES = { inicio: 'hero', 'post-sismo': 'sismo', venta: 'casas', cotizar: 'cotizador' };
+  var PAGE_ID = document.documentElement.getAttribute('data-pid') || 'home';
+  function leadLocation(el) {
+    var tagged = el.closest('[data-lead-loc]');
+    if (tagged) return tagged.getAttribute('data-lead-loc');
+    if (el.closest('.fab-wa')) return 'flotante';
+    if (el.closest('.mbar')) return 'barra_movil';
+    if (el.closest('.sale-bar')) return 'barra_venta';
+    if (el.closest('.footer')) return 'footer';
+    if (el.closest('.mobile-nav')) return 'menu';
+    if (el.closest('.header')) return 'cabecera';
+    var sec = el.closest('section[id]');
+    if (PAGE_ID !== 'home') return 'pagina:' + PAGE_ID;
+    return sec ? (SECTION_NAMES[sec.id] || sec.id) : 'contenido';
+  }
+
+  /* Tipo de obra que se deduce del botón: data-wa dice el motivo del mensaje
+     (sismo, menores, quote…); en páginas de servicio u obra, la propia página. */
+  function projectType(a) {
+    var k = a.getAttribute('data-wa') || a.getAttribute('data-lead-type') || '';
+    if (k === 'servicio' || k === 'obra' || k === 'cobertura') return PAGE_ID;
+    return k;
+  }
+
+  var lastLead = { key: '', at: 0 };
+  function trackLead(method, where, extra) {
+    // Un doble toque no son dos clientes.
+    var key = method + '|' + where;
+    var now = Date.now();
+    if (key === lastLead.key && now - lastLead.at < 2000) return;
+    lastLead = { key: key, at: now };
+
+    var p = {
+      method: method,
+      lead_location: where,
+      page_path: location.pathname,
+      page_lang: lang,
+      transport_type: 'beacon'
+    };
+    if (extra) for (var k in extra) if (extra[k] != null && extra[k] !== '') p[k] = extra[k];
+    track('generate_lead', p);
+    try { if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_category: p.project_type || method }); } catch (e) {}
+  }
+  window.yuTrackLead = trackLead;
+
+  /* Un solo oyente en el documento, en fase de captura: capta también los
+     enlaces que el guion crea después (visor, rescate del formulario, modal). */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var href = a.getAttribute('href') || '';
+    var where = leadLocation(a);
     if (href.indexOf('wa.me/') > -1) {
-      /* Varios enlaces comparten data-wa="quote" —el botón flotante y el del
-         cotizador— así que el origen se afina con el id o la clase. Saber si la
-         gente escribe desde el cotizador o desde el botón flotante cambia qué
-         conviene mejorar. */
-      var origen = a.id ||
-        (a.classList.contains('fab-wa') ? 'flotante' : (a.getAttribute('data-wa') || 'enlace'));
-      track('whatsapp', { origen: origen, pagina: location.pathname });
+      a.setAttribute('href', withOrigin(href));
+      if (a.id === 'quoteSend') {
+        trackLead('whatsapp', 'cotizador', { project_type: quoteType() });
+      } else {
+        trackLead('whatsapp', where, { project_type: projectType(a) });
+      }
     } else if (href.indexOf('tel:') === 0) {
-      track('llamada', { pagina: location.pathname });
+      trackLead('phone', where);
     } else if (href.indexOf('mailto:') === 0) {
-      track('correo', { pagina: location.pathname });
+      trackLead('email', where);
+    } else if (a.getAttribute('data-lead') === 'directions') {
+      trackLead('directions', where);
     }
   }, true);
+
+  /* ------------------------------------------- Consentimiento de cookies --
+     Ley 1581 de 2012: Google Analytics y, en el futuro, la publicidad solo
+     escriben cookies si la persona acepta. El estado por defecto (todo
+     denegado) lo fija el fragmento del <head> con Consent Mode v2 antes de que
+     cargue gtag.js; aquí solo se pregunta y se actualiza. */
+  var CONSENT_KEY = 'yu-consent';
+  /* TODO-YU: ID del Meta Pixel (Administrador de eventos de Meta → Orígenes de
+     datos). Mientras esté vacío el píxel no existe: no se descarga nada de
+     Meta. Con el ID, solo se carga si la persona aceptó las cookies, y cada
+     generate_lead envía también el evento Lead de Meta. */
+  var META_PIXEL_ID = '';
+  /* TODO-YU: poner en true el día que se use publicidad con remarketing (Meta
+     Pixel o audiencias de Google Ads). Antes hay que actualizar el texto del
+     aviso (ck.text en tools/i18n.js) y la política de datos para mencionarla.
+     Al activarlo, «Aceptar» pasa a guardar «ads» y a quien solo había aceptado
+     la analítica se le vuelve a preguntar. */
+  var ADS_ENABLED = false;
+
+  function getConsent() { try { return localStorage.getItem(CONSENT_KEY) || ''; } catch (e) { return ''; } }
+
+  function loadMetaPixel() {
+    if (!META_PIXEL_ID || window.fbq) return;
+    /* eslint-disable */
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    /* eslint-enable */
+    window.fbq('init', META_PIXEL_ID);
+    window.fbq('track', 'PageView');
+  }
+
+  function applyConsent(v) {
+    var an = (v === 'all' || v === 'ads') ? 'granted' : 'denied';
+    var ad = v === 'ads' ? 'granted' : 'denied';
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', { ad_storage: ad, ad_user_data: ad, ad_personalization: ad, analytics_storage: an });
+      }
+    } catch (e) {}
+    if (v === 'ads') loadMetaPixel();
+  }
+
+  function consentBanner() {
+    var old = $('.ck');
+    if (old) old.parentNode.removeChild(old);
+    var box = document.createElement('div');
+    box.className = 'ck';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', t('ck.label'));
+
+    var p = document.createElement('p');
+    p.textContent = t('ck.text') + ' ';
+    var pol = $('a[data-page="privacidad"]');
+    var more = document.createElement('a');
+    more.href = pol ? pol.getAttribute('href') : '#';
+    more.textContent = t('ck.more');
+    p.appendChild(more);
+
+    var row = document.createElement('div');
+    row.className = 'ck__btns';
+    [['none', 'ck.reject', 'btn btn--ghost btn--sm'], [ADS_ENABLED ? 'ads' : 'all', 'ck.accept', 'btn btn--brand btn--sm']].forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = o[2];
+      b.textContent = t(o[1]);
+      b.addEventListener('click', function () {
+        try { localStorage.setItem(CONSENT_KEY, o[0]); } catch (e) {}
+        applyConsent(o[0]);
+        box.parentNode.removeChild(box);
+      });
+      row.appendChild(b);
+    });
+    box.appendChild(p);
+    box.appendChild(row);
+    document.body.appendChild(box);
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[data-consent-open]')) consentBanner();
+  });
 
   /* ------------------------------------------------------------- Mapa -- */
   /*
@@ -539,6 +740,11 @@
   var contactSubmit = $('#contactSubmit');
 
   if (contactForm) {
+    // Los campos ocultos llevan el origen también si alguien envía el
+    // formulario sin JavaScript (FormSubmit acepta el envío clásico).
+    $('input[data-origin]', contactForm).forEach(function (i) {
+      i.value = i.name === 'origen' ? originLabel() : (origin[i.getAttribute('data-origin')] || '');
+    });
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!contactForm.checkValidity()) { contactForm.reportValidity(); return; }
@@ -591,6 +797,16 @@
             + ' · ' + (document.documentElement.lang || 'es').toUpperCase(),
           pagina: location.pathname,
           idioma: document.documentElement.lang || 'es',
+          // De dónde vino la visita (campos ocultos del formulario): campaña,
+          // buscador o red social, y la página por la que entró.
+          origen: originLabel(),
+          utm_source: origin.utm_source || '',
+          utm_medium: origin.utm_medium || '',
+          utm_campaign: origin.utm_campaign || '',
+          gclid: origin.gclid || '',
+          fbclid: origin.fbclid || '',
+          pagina_entrada: origin.landing || '',
+          referrer: origin.referrer || '',
           _honey: honey ? honey.value : '',
           _template: 'table',
           _captcha: 'false'
@@ -613,7 +829,7 @@
           formStatus.textContent = t('form.ok');
           formStatus.className = 'form-status ok';
           contactForm.reset();
-          track('formulario', { estado: 'enviado' });
+          trackLead('form', leadLocation(contactForm), { project_type: 'contacto' });
         })
         .catch(function () {
           formStatus.textContent = t('form.err') + ' ';
@@ -637,7 +853,7 @@
           formStatus.appendChild(rescate);
           // Un fallo de envío es una solicitud perdida: interesa tanto o más
           // que un envío correcto, porque avisa de que algo dejó de funcionar.
-          track('formulario', { estado: 'error' });
+          track('form_error', { lead_location: leadLocation(contactForm), page_path: location.pathname });
         })
         .finally(function () {
           clearTimeout(corte);
@@ -766,4 +982,14 @@
   lang = readLang();
   updateQuote();
   maybeOfferLanguage();
+
+  /* El aviso de cookies espera a que la página haya cargado: no compite con
+     la foto principal ni la tapa mientras el visitante decide si se queda. */
+  var consent = getConsent();
+  var afterLoad = function (f) {
+    if (document.readyState === 'complete') idle(f);
+    else window.addEventListener('load', function () { idle(f); });
+  };
+  if (!consent || (ADS_ENABLED && consent === 'all')) afterLoad(consentBanner);
+  else if (consent === 'ads') afterLoad(loadMetaPixel);
 })();

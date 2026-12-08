@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-pid="exterior" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -47,7 +47,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/barlow-400-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/barlow-condensed-700-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/fonts.css?v=1833fdc5">
-<link rel="stylesheet" href="../../assets/css/styles.css?v=a319da66">
+<link rel="stylesheet" href="../../assets/css/styles.css?v=06a19cc8">
 
 <!--
   Precarga de la siguiente página cuando el visitante muestra intención de ir
@@ -144,7 +144,7 @@
       "publisher": {
         "@id": "https://yuconstructora.com/#organizacion"
       },
-      "dateModified": "2026-11-26",
+      "dateModified": "2026-12-08",
       "primaryImageOfPage": "https://yuconstructora.com/assets/img/proyectos/casa-chambery-lote-9c-1-og.jpg"
     },
     {
@@ -182,7 +182,7 @@
         "@id": "https://yuconstructora.com/#organizacion"
       },
       "datePublished": "2026-10-07",
-      "dateModified": "2026-11-26",
+      "dateModified": "2026-12-08",
       "image": "https://yuconstructora.com/assets/img/proyectos/casa-chambery-lote-9c-1-og.jpg",
       "spatialCoverage": {
         "@type": "Place",
@@ -192,7 +192,32 @@
   ]
 }
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-E8N5M6NP5E"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E8N5M6NP5E');</script></head>
+<!--
+  Google Analytics 4 con Consent Mode v2 (Ley 1581 de 2012).
+  · Por defecto TODO denegado: sin cookies de analítica ni de publicidad hasta
+    que la persona acepta en el aviso. app.js guarda «yu-consent»: none (rechazó),
+    all (aceptó la analítica) o ads (aceptó analítica y publicidad; solo existe
+    cuando ADS_ENABLED está activo en app.js).
+    Denegado, GA4 solo recibe pings sin cookies ni identificadores.
+  · gtag.js (≈ 180 KB, el guion que más bloqueaba el hilo principal) ya no se
+    descarga con la página: entra 3 s después del load o con la primera
+    interacción, lo que ocurra antes. Los eventos anteriores esperan en la
+    dataLayer y se envían al cargar: no se pierde ningún contacto.
+-->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var c='';try{c=localStorage.getItem('yu-consent')||'';}catch(e){}
+var an=(c==='all'||c==='ads')?'granted':'denied',ad=c==='ads'?'granted':'denied';
+gtag('consent','default',{ad_storage:ad,ad_user_data:ad,ad_personalization:ad,analytics_storage:an,functionality_storage:'granted',security_storage:'granted'});
+gtag('set','ads_data_redaction',true);
+gtag('js',new Date());gtag('config','G-E8N5M6NP5E');
+var done=0;function load(){if(done)return;done=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-E8N5M6NP5E';document.head.appendChild(s);}
+window.yuLoadGA=load;
+addEventListener('load',function(){setTimeout(load,3000);});
+['pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,load,{once:true,passive:true});});
+})();
+</script>
+</head>
 
 <body>
 
@@ -437,7 +462,7 @@
           <a href="https://www.facebook.com/profile.php?id=61552352030870" target="_blank" rel="noopener" data-i18n-aria="a11y.fb" aria-label="Facebook da YU Construcciones"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a>
           <a href="https://www.tiktok.com/@yuconstructorasas" target="_blank" rel="noopener" data-i18n-aria="a11y.tk" aria-label="TikTok da YU Construcciones"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a>
           <a href="https://wa.me/573046557120?text=Ol%C3%A1%20YU%20Constructora%2C%20escrevo%20pelo%20site%20de%20voc%C3%AAs.%0A%0A%5BYU-WEB%5D%0A%0AGostaria%20de%20fazer%20uma%20consulta." data-wa="general" target="_blank" rel="noopener" data-i18n-aria="a11y.wa" aria-label="Fale conosco pelo WhatsApp +57 304 655 7120"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
-          <a href="https://maps.app.goo.gl/aVbfpvg7zthBdL8MA" target="_blank" rel="noopener" data-i18n-aria="a11y.map" aria-label="Localização no Google Maps"><svg aria-hidden="true"><use href="#i-pin"/></svg></a>
+          <a href="https://maps.app.goo.gl/aVbfpvg7zthBdL8MA" target="_blank" rel="noopener" data-lead="directions" data-i18n-aria="a11y.map" aria-label="Localização no Google Maps"><svg aria-hidden="true"><use href="#i-pin"/></svg></a>
           <a href="mailto:yuconstruccionessas@gmail.com" data-i18n-aria="a11y.email" aria-label="E-mail"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
         </div>
       </div>
@@ -476,7 +501,7 @@
           <li><a href="mailto:yuconstruccionessas@gmail.com">yuconstruccionessas@gmail.com</a></li>
           <li style="white-space:pre-line" data-i18n="contact.addrV">Calle 20 #12-32, 1º andar · Centro
 Armenia, Quindío — Colômbia</li>
-          <li><a href="https://maps.app.goo.gl/aVbfpvg7zthBdL8MA" target="_blank" rel="noopener" data-i18n="footer.maps">Como chegar</a></li>
+          <li><a href="https://maps.app.goo.gl/aVbfpvg7zthBdL8MA" target="_blank" rel="noopener" data-lead="directions" data-i18n="footer.maps">Como chegar</a></li>
         </ul>
       </div>
     </div>
@@ -487,6 +512,7 @@ Armenia, Quindío — Colômbia</li>
         <a class="footer__g" href="https://g.page/r/CetyNtn8QAGQEAE/review" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-google"/></svg><span data-i18n="footer.reviews">Avaliações no Google</span></a>
         <a href="../../pt/politica-de-dados/" data-page="privacidad" data-i18n="footer.privacy">Política de dados</a>
         <a href="../../pt/termos-e-condicoes/" data-page="terminos" data-i18n="footer.terms">Termos</a>
+        <button type="button" class="footer__ck" data-consent-open data-i18n="ck.prefs">Cookies</button>
       </div>
     </div>
   </div>
@@ -504,10 +530,10 @@ Armenia, Quindío — Colômbia</li>
 
 <!-- ============ Visor de galería ============ -->
 
-<script src="../../assets/js/i18n.pt.js?v=15d286c8"></script>
-<script src="../../assets/js/app.js?v=dd8bb0e2"></script>
+<script src="../../assets/js/i18n.pt.js?v=25a72e40"></script>
+<script src="../../assets/js/app.js?v=2fdcd746"></script>
 <!-- analitica -->
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3d774664bfcf4c329fcb0e9c4f75d5b7"}'></script>
+<script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3d774664bfcf4c329fcb0e9c4f75d5b7"}');document.body.appendChild(s);},2000);});</script>
 <!-- /analitica -->
 
 

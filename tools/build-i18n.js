@@ -1017,7 +1017,9 @@ function buildSecondaryJsonLd(html, lang, page, at, meta) {
 function rewriteHead(html, lang, page, at, meta) {
   const L = LOCALES[lang];
 
-  html = html.replace(/<html lang="[^"]*"/, () => `<html lang="${L.htmlLang}"`);
+  // data-pid: el id de la página, para que la medición (app.js) sepa desde qué
+  // página llega cada contacto sin depender del slug, que cambia por idioma.
+  html = html.replace(/<html lang="[^"]*"(?: data-pid="[^"]*")?/, () => `<html lang="${L.htmlLang}" data-pid="${page.id}"`);
   html = html.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(meta.title)}</title>`);
   html = html.replace(/(<meta name="description" content=")[^"]*(">)/, (_m, a, b) => a + escAttr(meta.desc) + b);
   html = html.replace(/(<link rel="canonical" href=")[^"]*(">)/, (_m, a, b) => a + at.url + b);
@@ -1214,11 +1216,15 @@ function stampAssets(html) {
    La marca <!-- analitica --> permite que la operación sea idempotente: en la
    siguiente ejecución se reemplaza el bloque anterior en lugar de acumularlo. */
 function writeAnalytics(html) {
-  // Se reproduce el fragmento tal como lo entrega Cloudflare: type="module" ya
-  // implica carga diferida, así que no hace falta añadir defer.
+  // Cloudflare Web Analytics entra 2 s después del load: con type="module"
+  // seguía ejecutándose dentro de la ventana que Lighthouse mide como TBT. Una
+  // analítica sin cookies no necesita llegar antes; el visitante, sí.
   const block = ANALYTICS_TOKEN
-    ? '<!-- analitica -->\n<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" ' +
-      'data-cf-beacon=\'{"token": "' + ANALYTICS_TOKEN + '"}\'></script>\n<!-- /analitica -->\n'
+    ? '<!-- analitica -->\n<script>addEventListener(\'load\',function(){setTimeout(function(){' +
+      'var s=document.createElement(\'script\');s.defer=true;' +
+      's.src=\'https://static.cloudflareinsights.com/beacon.min.js\';' +
+      's.setAttribute(\'data-cf-beacon\',\'{"token": "' + ANALYTICS_TOKEN + '"}\');' +
+      'document.body.appendChild(s);},2000);});</script>\n<!-- /analitica -->\n'
     : '';
 
   if (/<!-- analitica -->[\s\S]*?<!-- \/analitica -->\n?/.test(html)) {

@@ -426,6 +426,12 @@ window.YU_I18N = {
     "faq.q13": "Can a foreigner buy a plot and build in Colombia?",
     "faq.a13": "Yes. Foreigners have the same civil rights as Colombians and do not need a visa to buy property. What you should not skip is bringing the money in through the official foreign-exchange market and registering the investment with Banco de la República, and having a lawyer check the plot's land-use rules before you buy.",
     "wa.exterior": "I live outside Colombia and would like to build in Quindío. Could we book a call in English?",
-    "wa.extranjeros": "I am not Colombian and would like to build in the Coffee Region. I would appreciate some guidance on how to start."
+    "wa.extranjeros": "I am not Colombian and would like to build in the Coffee Region. I would appreciate some guidance on how to start.",
+    "ck.label": "Cookie notice",
+    "ck.text": "With your permission we use Google Analytics cookies to learn which pages are useful and how many people contact us. If you decline, the site works the same.",
+    "ck.accept": "Accept",
+    "ck.reject": "Decline",
+    "ck.more": "Privacy policy",
+    "ck.prefs": "Cookies"
   }
 };

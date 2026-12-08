@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-pid="privacidad" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -47,7 +47,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/barlow-400-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/barlow-condensed-700-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/fonts.css?v=1833fdc5">
-<link rel="stylesheet" href="../../assets/css/styles.css?v=a319da66">
+<link rel="stylesheet" href="../../assets/css/styles.css?v=06a19cc8">
 
 <!--
   Precarga de la siguiente página cuando el visitante muestra intención de ir
@@ -144,7 +144,7 @@
       "publisher": {
         "@id": "https://yuconstructora.com/#organizacion"
       },
-      "dateModified": "2026-11-26",
+      "dateModified": "2026-12-08",
       "primaryImageOfPage": "https://yuconstructora.com/assets/img/brand/og-image.jpg"
     },
     {
@@ -168,7 +168,32 @@
   ]
 }
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-E8N5M6NP5E"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-E8N5M6NP5E');</script></head>
+<!--
+  Google Analytics 4 con Consent Mode v2 (Ley 1581 de 2012).
+  · Por defecto TODO denegado: sin cookies de analítica ni de publicidad hasta
+    que la persona acepta en el aviso. app.js guarda «yu-consent»: none (rechazó),
+    all (aceptó la analítica) o ads (aceptó analítica y publicidad; solo existe
+    cuando ADS_ENABLED está activo en app.js).
+    Denegado, GA4 solo recibe pings sin cookies ni identificadores.
+  · gtag.js (≈ 180 KB, el guion que más bloqueaba el hilo principal) ya no se
+    descarga con la página: entra 3 s después del load o con la primera
+    interacción, lo que ocurra antes. Los eventos anteriores esperan en la
+    dataLayer y se envían al cargar: no se pierde ningún contacto.
+-->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var c='';try{c=localStorage.getItem('yu-consent')||'';}catch(e){}
+var an=(c==='all'||c==='ads')?'granted':'denied',ad=c==='ads'?'granted':'denied';
+gtag('consent','default',{ad_storage:ad,ad_user_data:ad,ad_personalization:ad,analytics_storage:an,functionality_storage:'granted',security_storage:'granted'});
+gtag('set','ads_data_redaction',true);
+gtag('js',new Date());gtag('config','G-E8N5M6NP5E');
+var done=0;function load(){if(done)return;done=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-E8N5M6NP5E';document.head.appendChild(s);}
+window.yuLoadGA=load;
+addEventListener('load',function(){setTimeout(load,3000);});
+['pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,load,{once:true,passive:true});});
+})();
+</script>
+</head>
 
 <body>
 
@@ -296,7 +321,7 @@
 
     <div class="legal reveal">
       <p class="legal__meta">
-        Last updated: 11 August 2026 · Colombian Law 1581 of 2012 and Decree 1074 of 2015
+        Last updated: 8 December 2026 · Colombian Law 1581 of 2012 and Decree 1074 of 2015
       </p>
 
       <h2>1. Who is responsible for your data</h2>
@@ -315,9 +340,13 @@
         <li><b>WhatsApp, phone or email:</b> whatever you choose to share in the conversation.</li>
       </ul>
       <p>
-        This site uses <b>no cookies</b> and builds no browsing profiles. The only
-        information stored in your browser is your theme (light or dark) and language
-        preference, which never leaves your device and does not identify you.
+        This site <b>only uses analytics cookies if you accept them</b> in the notice shown on
+        your first visit, and builds no advertising profiles. Without your permission, the only
+        things stored in your browser are your theme (light or dark) and language preference and
+        your answer to the notice; they never leave your device and do not identify you. During
+        the visit, and only in that tab, the site also remembers which search engine, ad or link
+        brought you, so we know which channel brings us enquiries; it is erased when you close
+        the tab. You can change your decision at any time with the “Cookies” link in the footer.
       </p>
       <p>
         We do measure how the site is used, with <b>Cloudflare Web Analytics</b> — a tool
@@ -326,6 +355,15 @@
         device type, country) plus anonymous events such as tapping the WhatsApp button or
         submitting the form. It tells us which pages are useful, not who you are: it cannot
         recognise you or follow you across other sites.
+      </p>
+      <p>
+        If you accept cookies, we also use <b>Google Analytics 4</b> (Google LLC), which stores its
+        own cookies (<code>_ga</code> and <code>_ga_*</code>, up to two years) to count visits and
+        to know how many people message us on WhatsApp, call us or submit the form, and from
+        which page. If you decline, Google Analytics only receives cookieless pings without
+        identifiers (Google’s “consent mode”). We do not use advertising cookies today; if we
+        ever add them — for example, to show ads to people who already visited the site — they
+        will only be enabled with your explicit consent and we will say so here.
       </p>
 
       <h2>3. What we use it for</h2>
@@ -361,6 +399,10 @@
         <li>
           <b>Cloudflare</b> measures site usage in aggregate and without cookies, as
           explained in section 2.
+        </li>
+        <li>
+          <b>Google Analytics</b> (Google LLC), only if you accept cookies: it measures visits and
+          enquiries as explained in section 2. Its servers are outside Colombia.
         </li>
         <li>
           <b>Google Maps</b>, and only if you ask for it: the map in the coverage section
@@ -452,7 +494,7 @@
           <a href="https://www.facebook.com/profile.php?id=61552352030870" target="_blank" rel="noopener" data-i18n-aria="a11y.fb" aria-label="YU Construcciones on Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a>
           <a href="https://www.tiktok.com/@yuconstructorasas" target="_blank" rel="noopener" data-i18n-aria="a11y.tk" aria-label="YU Construcciones on TikTok"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a>
           <a href="https://wa.me/573046557120?text=Hello%20YU%20Constructora%2C%20I%20am%20writing%20from%20your%20website.%0A%0A%5BYU-WEB%5D%0A%0AI%20would%20like%20to%20ask%20a%20question." data-wa="general" target="_blank" rel="noopener" data-i18n-aria="a11y.wa" aria-label="Message us on WhatsApp at +57 304 655 7120"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
-          <a href="https://maps.app.goo.gl/aVbfpvg7zthBdL8MA" target="_blank" rel="noopener" data-i18n-aria="a11y.map" aria-label="Location on Google Maps"><svg aria-hidden="true"><use href="#i-pin"/></svg></a>
+          <a href="https://maps.app.goo.gl/aVbfpvg7zthBdL8MA" target="_blank" rel="noopener" data-lead="directions" data-i18n-aria="a11y.map" aria-label="Location on Google Maps"><svg aria-hidden="true"><use href="#i-pin"/></svg></a>
           <a href="mailto:yuconstruccionessas@gmail.com" data-i18n-aria="a11y.email" aria-label="Email"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
         </div>
       </div>
@@ -491,7 +533,7 @@
           <li><a href="mailto:yuconstruccionessas@gmail.com">yuconstruccionessas@gmail.com</a></li>
           <li style="white-space:pre-line" data-i18n="contact.addrV">Calle 20 #12-32, floor 1 · Downtown
 Armenia, Quindío — Colombia</li>
-          <li><a href="https://maps.app.goo.gl/aVbfpvg7zthBdL8MA" target="_blank" rel="noopener" data-i18n="footer.maps">Get directions</a></li>
+          <li><a href="https://maps.app.goo.gl/aVbfpvg7zthBdL8MA" target="_blank" rel="noopener" data-lead="directions" data-i18n="footer.maps">Get directions</a></li>
         </ul>
       </div>
     </div>
@@ -502,6 +544,7 @@ Armenia, Quindío — Colombia</li>
         <a class="footer__g" href="https://g.page/r/CetyNtn8QAGQEAE/review" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-google"/></svg><span data-i18n="footer.reviews">Reviews on Google</span></a>
         <a href="../../en/privacy-policy/" data-page="privacidad" data-i18n="footer.privacy">Privacy policy</a>
         <a href="../../en/terms-and-conditions/" data-page="terminos" data-i18n="footer.terms">Terms</a>
+        <button type="button" class="footer__ck" data-consent-open data-i18n="ck.prefs">Cookies</button>
       </div>
     </div>
   </div>
@@ -519,10 +562,10 @@ Armenia, Quindío — Colombia</li>
 
 <!-- ============ Visor de galería ============ -->
 
-<script src="../../assets/js/i18n.en.js?v=d8e12fa6"></script>
-<script src="../../assets/js/app.js?v=dd8bb0e2"></script>
+<script src="../../assets/js/i18n.en.js?v=aa26fa08"></script>
+<script src="../../assets/js/app.js?v=2fdcd746"></script>
 <!-- analitica -->
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3d774664bfcf4c329fcb0e9c4f75d5b7"}'></script>
+<script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3d774664bfcf4c329fcb0e9c4f75d5b7"}');document.body.appendChild(s);},2000);});</script>
 <!-- /analitica -->
 
 

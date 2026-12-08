@@ -457,7 +457,13 @@ window.YU_I18N = {
     'faq.q13': '¿Un extranjero puede comprar un lote y construir en Colombia?',
     'faq.a13': 'Sí. Los extranjeros tienen en Colombia los mismos derechos civiles que los nacionales y no necesitan visa para comprar un inmueble. Lo que no conviene omitir es traer el dinero por el mercado cambiario y registrar la inversión ante el Banco de la República, y verificar con un abogado el uso del suelo del lote antes de comprarlo.',
     'wa.exterior': 'Vivo fuera de Colombia y quiero construir en el Quindío. ¿Podemos hablar por videollamada?',
-    'wa.extranjeros': 'No soy colombiano y quiero construir en el Eje Cafetero. Quisiera orientación para empezar.'
+    'wa.extranjeros': 'No soy colombiano y quiero construir en el Eje Cafetero. Quisiera orientación para empezar.',
+    'ck.label': 'Aviso de cookies',
+    'ck.text': 'Con su permiso usamos cookies de Google Analytics para saber qué páginas sirven y cuántas personas nos contactan. Si las rechaza, el sitio funciona igual.',
+    'ck.accept': 'Aceptar',
+    'ck.reject': 'Rechazar',
+    'ck.more': 'Política de datos',
+    'ck.prefs': 'Cookies',
   },
 
   /* --------------------------------------------------------------- ENGLISH */
@@ -909,7 +915,13 @@ window.YU_I18N = {
     'faq.q13': 'Can a foreigner buy a plot and build in Colombia?',
     'faq.a13': 'Yes. Foreigners have the same civil rights as Colombians and do not need a visa to buy property. What you should not skip is bringing the money in through the official foreign-exchange market and registering the investment with Banco de la República, and having a lawyer check the plot\'s land-use rules before you buy.',
     'wa.exterior': 'I live outside Colombia and would like to build in Quindío. Could we book a call in English?',
-    'wa.extranjeros': 'I am not Colombian and would like to build in the Coffee Region. I would appreciate some guidance on how to start.'
+    'wa.extranjeros': 'I am not Colombian and would like to build in the Coffee Region. I would appreciate some guidance on how to start.',
+    'ck.label': 'Cookie notice',
+    'ck.text': 'With your permission we use Google Analytics cookies to learn which pages are useful and how many people contact us. If you decline, the site works the same.',
+    'ck.accept': 'Accept',
+    'ck.reject': 'Decline',
+    'ck.more': 'Privacy policy',
+    'ck.prefs': 'Cookies',
   },
 
   /* ------------------------------------------------------------- PORTUGUÊS */
@@ -1361,7 +1373,13 @@ window.YU_I18N = {
     'faq.q13': 'Um estrangeiro pode comprar um terreno e construir na Colômbia?',
     'faq.a13': 'Sim. Os estrangeiros têm na Colômbia os mesmos direitos civis que os nacionais e não precisam de visto para comprar um imóvel. O que não convém omitir é trazer o dinheiro pelo mercado de câmbio oficial e registrar o investimento no Banco de la República, e verificar com um advogado o uso do solo do terreno antes de comprá-lo.',
     'wa.exterior': 'Moro fora da Colômbia e quero construir no Quindío. Podem me enviar informações para começar?',
-    'wa.extranjeros': 'Não sou colombiano e quero construir na Região Cafeeira. Gostaria de uma orientação para começar.'
+    'wa.extranjeros': 'Não sou colombiano e quero construir na Região Cafeeira. Gostaria de uma orientação para começar.',
+    'ck.label': 'Aviso de cookies',
+    'ck.text': 'Com a sua permissão usamos cookies do Google Analytics para saber quais páginas são úteis e quantas pessoas nos contatam. Se recusar, o site funciona igual.',
+    'ck.accept': 'Aceitar',
+    'ck.reject': 'Recusar',
+    'ck.more': 'Política de dados',
+    'ck.prefs': 'Cookies',
   },
 
   /* --------------------------------------------------------------- FRANÇAIS */
@@ -1813,7 +1831,13 @@ window.YU_I18N = {
     'faq.q13': 'Un étranger peut-il acheter un terrain et construire en Colombie ?',
     'faq.a13': 'Oui. Les étrangers ont en Colombie les mêmes droits civils que les nationaux et n\'ont pas besoin de visa pour acheter un bien immobilier. Ce qu\'il ne faut pas oublier : faire entrer les fonds par le marché des changes officiel, enregistrer l\'investissement auprès du Banco de la República et faire vérifier par un avocat les règles d\'urbanisme du terrain avant l\'achat.',
     'wa.exterior': 'Je vis hors de Colombie et je souhaite construire dans le Quindío. Pourriez-vous m\'envoyer des informations pour commencer ?',
-    'wa.extranjeros': 'Je ne suis pas colombien et je souhaite construire dans la région du café. J\'aimerais être orienté pour commencer.'
+    'wa.extranjeros': 'Je ne suis pas colombien et je souhaite construire dans la région du café. J\'aimerais être orienté pour commencer.',
+    'ck.label': 'Avis sur les cookies',
+    'ck.text': 'Avec votre accord, nous utilisons les cookies de Google Analytics pour savoir quelles pages sont utiles et combien de personnes nous contactent. Si vous refusez, le site fonctionne de la même façon.',
+    'ck.accept': 'Accepter',
+    'ck.reject': 'Refuser',
+    'ck.more': 'Politique de confidentialité',
+    'ck.prefs': 'Cookies',
   },
 
   /* ---------------------------------------------------------------- DEUTSCH */
@@ -2265,6 +2289,12 @@ window.YU_I18N = {
     'faq.q13': 'Darf ein Ausländer in Kolumbien ein Grundstück kaufen und bauen?',
     'faq.a13': 'Ja. Ausländer haben in Kolumbien dieselben bürgerlichen Rechte wie Einheimische und brauchen für einen Immobilienkauf kein Visum. Nicht versäumen sollten Sie, das Geld über den offiziellen Devisenmarkt einzuführen und die Investition bei der Banco de la República registrieren zu lassen – und vor dem Kauf von einem Anwalt die Bebauungsregeln des Grundstücks prüfen zu lassen.',
     'wa.exterior': 'Ich lebe außerhalb Kolumbiens und möchte im Quindío bauen. Könnten Sie mir Informationen für den Anfang schicken?',
-    'wa.extranjeros': 'Ich bin kein Kolumbianer und möchte in der Kaffeeregion bauen. Ich hätte gern eine erste Orientierung.'
+    'wa.extranjeros': 'Ich bin kein Kolumbianer und möchte in der Kaffeeregion bauen. Ich hätte gern eine erste Orientierung.',
+    'ck.label': 'Cookie-Hinweis',
+    'ck.text': 'Mit Ihrer Zustimmung verwenden wir Cookies von Google Analytics, um zu sehen, welche Seiten nützlich sind und wie viele Menschen uns kontaktieren. Wenn Sie ablehnen, funktioniert die Website genauso.',
+    'ck.accept': 'Akzeptieren',
+    'ck.reject': 'Ablehnen',
+    'ck.more': 'Datenschutz',
+    'ck.prefs': 'Cookies',
   },
 };

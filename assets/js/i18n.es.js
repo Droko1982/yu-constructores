@@ -426,6 +426,12 @@ window.YU_I18N = {
     "faq.q13": "¿Un extranjero puede comprar un lote y construir en Colombia?",
     "faq.a13": "Sí. Los extranjeros tienen en Colombia los mismos derechos civiles que los nacionales y no necesitan visa para comprar un inmueble. Lo que no conviene omitir es traer el dinero por el mercado cambiario y registrar la inversión ante el Banco de la República, y verificar con un abogado el uso del suelo del lote antes de comprarlo.",
     "wa.exterior": "Vivo fuera de Colombia y quiero construir en el Quindío. ¿Podemos hablar por videollamada?",
-    "wa.extranjeros": "No soy colombiano y quiero construir en el Eje Cafetero. Quisiera orientación para empezar."
+    "wa.extranjeros": "No soy colombiano y quiero construir en el Eje Cafetero. Quisiera orientación para empezar.",
+    "ck.label": "Aviso de cookies",
+    "ck.text": "Con su permiso usamos cookies de Google Analytics para saber qué páginas sirven y cuántas personas nos contactan. Si las rechaza, el sitio funciona igual.",
+    "ck.accept": "Aceptar",
+    "ck.reject": "Rechazar",
+    "ck.more": "Política de datos",
+    "ck.prefs": "Cookies"
   }
 };

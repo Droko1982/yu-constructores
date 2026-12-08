@@ -426,6 +426,12 @@ window.YU_I18N = {
     "faq.q13": "Um estrangeiro pode comprar um terreno e construir na Colômbia?",
     "faq.a13": "Sim. Os estrangeiros têm na Colômbia os mesmos direitos civis que os nacionais e não precisam de visto para comprar um imóvel. O que não convém omitir é trazer o dinheiro pelo mercado de câmbio oficial e registrar o investimento no Banco de la República, e verificar com um advogado o uso do solo do terreno antes de comprá-lo.",
     "wa.exterior": "Moro fora da Colômbia e quero construir no Quindío. Podem me enviar informações para começar?",
-    "wa.extranjeros": "Não sou colombiano e quero construir na Região Cafeeira. Gostaria de uma orientação para começar."
+    "wa.extranjeros": "Não sou colombiano e quero construir na Região Cafeeira. Gostaria de uma orientação para começar.",
+    "ck.label": "Aviso de cookies",
+    "ck.text": "Com a sua permissão usamos cookies do Google Analytics para saber quais páginas são úteis e quantas pessoas nos contatam. Se recusar, o site funciona igual.",
+    "ck.accept": "Aceitar",
+    "ck.reject": "Recusar",
+    "ck.more": "Política de dados",
+    "ck.prefs": "Cookies"
   }
 };

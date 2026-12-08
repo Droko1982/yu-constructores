@@ -426,6 +426,12 @@ window.YU_I18N = {
     "faq.q13": "Darf ein Ausländer in Kolumbien ein Grundstück kaufen und bauen?",
     "faq.a13": "Ja. Ausländer haben in Kolumbien dieselben bürgerlichen Rechte wie Einheimische und brauchen für einen Immobilienkauf kein Visum. Nicht versäumen sollten Sie, das Geld über den offiziellen Devisenmarkt einzuführen und die Investition bei der Banco de la República registrieren zu lassen – und vor dem Kauf von einem Anwalt die Bebauungsregeln des Grundstücks prüfen zu lassen.",
     "wa.exterior": "Ich lebe außerhalb Kolumbiens und möchte im Quindío bauen. Könnten Sie mir Informationen für den Anfang schicken?",
-    "wa.extranjeros": "Ich bin kein Kolumbianer und möchte in der Kaffeeregion bauen. Ich hätte gern eine erste Orientierung."
+    "wa.extranjeros": "Ich bin kein Kolumbianer und möchte in der Kaffeeregion bauen. Ich hätte gern eine erste Orientierung.",
+    "ck.label": "Cookie-Hinweis",
+    "ck.text": "Mit Ihrer Zustimmung verwenden wir Cookies von Google Analytics, um zu sehen, welche Seiten nützlich sind und wie viele Menschen uns kontaktieren. Wenn Sie ablehnen, funktioniert die Website genauso.",
+    "ck.accept": "Akzeptieren",
+    "ck.reject": "Ablehnen",
+    "ck.more": "Datenschutz",
+    "ck.prefs": "Cookies"
   }
 };
