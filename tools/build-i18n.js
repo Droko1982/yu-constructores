@@ -860,6 +860,21 @@ function saleHighlights(key, lang) {
   }).join('\n') + '\n        </div>\n';
 }
 
+/* El primer bloque de una página interna (título, entrada, primeras fotos) es
+   lo que se ve al cargar y lo que Google mide como LCP. Con .reveal nace en
+   opacity:0 y espera a que app.js —al final del documento— lo destape: el
+   título tarda en pintarse lo que tarde el guion. Aquí se pinta de entrada; la
+   animación queda para lo que aparece al bajar. */
+function showFirstScreen(body) {
+  const end = body.indexOf('</section>');
+  if (end < 0) return body;
+  const first = body.slice(0, end).replace(/\sclass="([^"]*)"/g, (m, cls) => {
+    const kept = cls.split(/\s+/).filter((c) => c && c !== 'reveal');
+    return kept.length ? ' class="' + kept.join(' ') + '"' : '';
+  });
+  return first + body.slice(end);
+}
+
 function saleCrumbs(key, lang) {
   const T = DICT[lang];
   return `<nav class="crumbs" data-i18n-aria="a11y.crumbs" aria-label="${escAttr(T['a11y.crumbs'])}">` +
@@ -1946,6 +1961,7 @@ for (const page of PAGES) {
       }
       if (page.sales) body = decorateSale(page, lang, body);
       body = applyCalc(body, lang);
+      body = showFirstScreen(body);
       body += buildRelated(page, lang);
       out = SHELL.head + SHELL.prelude + '<main id="main">\n' + body + '\n</main>' + SHELL.postlude;
 

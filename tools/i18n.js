@@ -411,6 +411,7 @@ window.YU_I18N = {
     'footer.author': 'Sitio hecho por',
     'footer.ig': 'Instagram',
     'footer.maps': 'Cómo llegar',
+    'footer.towns': 'Dónde construimos',
 
     'a11y.menu': 'Abrir menú de navegación',
     'a11y.menuClose': 'Cerrar menú de navegación',
@@ -948,6 +949,7 @@ window.YU_I18N = {
     'footer.author': 'Website by',
     'footer.ig': 'Instagram',
     'footer.maps': 'Get directions',
+    'footer.towns': 'Where we build',
 
     'a11y.menu': 'Open navigation menu',
     'a11y.menuClose': 'Close navigation menu',
@@ -1485,6 +1487,7 @@ window.YU_I18N = {
     'footer.author': 'Site feito por',
     'footer.ig': 'Instagram',
     'footer.maps': 'Como chegar',
+    'footer.towns': 'Onde construímos',
 
     'a11y.menu': 'Abrir menu de navegação',
     'a11y.menuClose': 'Fechar menu de navegação',
@@ -2022,6 +2025,7 @@ window.YU_I18N = {
     'footer.author': 'Site réalisé par',
     'footer.ig': 'Instagram',
     'footer.maps': 'Itinéraire',
+    'footer.towns': 'Où nous construisons',
 
     'a11y.menu': 'Ouvrir le menu de navigation',
     'a11y.menuClose': 'Fermer le menu de navigation',
@@ -2559,6 +2563,7 @@ window.YU_I18N = {
     'footer.author': 'Website von',
     'footer.ig': 'Instagram',
     'footer.maps': 'Route planen',
+    'footer.towns': 'Wo wir bauen',
 
     'a11y.menu': 'Navigationsmenü öffnen',
     'a11y.menuClose': 'Navigationsmenü schließen',

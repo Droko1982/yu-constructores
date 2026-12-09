@@ -1352,6 +1352,9 @@ a.contact-item:hover { border-color: var(--brand); transform: translateX(4px); }
 }
 .social a:hover { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
 .social svg { width: 16px; height: 16px; }
+/* Municipios con página propia: enlaces internos desde todo el sitio. */
+.footer__towns { margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.footer__towns ul { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; }
 .footer__bottom {
   align-items: center;
   margin-top: 1.6rem;

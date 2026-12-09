@@ -223,6 +223,24 @@ Tras cambiar cualquiera: `node tools/build-i18n.js && node tools/check.js`.
 
 El sitio pasa de 165 a **185 páginas**.
 
+### Ajustes tras la auditoría de SEO (8/12/2026)
+
+- **Pie «Dónde construimos»**: Pereira y los diez municipios, enlazados desde las 185
+  páginas. Antes cada página local recibía 3 enlaces internos. Desde PT, FR y DE llevan a la
+  versión inglesa.
+- **Servicios en el pie**: se añadieron estructuras, mantenimiento y urbanismo, que no
+  estaban y eran los servicios con menos enlaces.
+- **Primer pantallazo sin esperar al guion**: el generador (`showFirstScreen`) quita
+  `.reveal` del primer `<section>` de cada página interna. Antes el `<h1>` nacía en
+  `opacity:0` hasta que cargaba `app.js`, y eso retrasaba el LCP de todas las páginas
+  internas.
+- **Casas en venta**: la primera foto del listado se carga con `fetchpriority="high"` en
+  vez de `loading="lazy"`, porque está a la vista al entrar.
+
+Pendiente de la empresa: las fichas de obra tienen 150–170 palabras. Con área construida,
+duración, cliente (si se puede nombrar) y alguna dificultad concreta de cada obra
+(`tools/pages/obra-p*.es.html`), serían páginas mucho más fuertes en Google.
+
 ### Páginas con idiomas parciales
 
 Una página puede declarar `langs` en `PAGES`. El hreflang y el sitemap solo listan las

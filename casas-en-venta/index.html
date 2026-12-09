@@ -51,7 +51,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-700-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-condensed-600-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/fonts.css?v=1833fdc5">
-<link rel="stylesheet" href="../assets/css/styles.css?v=22e2cf1e">
+<link rel="stylesheet" href="../assets/css/styles.css?v=fe99f127">
 
 <!--
   Precarga de la siguiente página cuando el visitante muestra intención de ir
@@ -154,7 +154,7 @@
       "publisher": {
         "@id": "https://yuconstructora.com/#organizacion"
       },
-      "dateModified": "2026-11-25",
+      "dateModified": "2026-12-08",
       "primaryImageOfPage": "https://yuconstructora.com/assets/img/venta/casa-inteligente-1-og.jpg"
     },
     {
@@ -361,11 +361,11 @@ addEventListener('load',function(){setTimeout(load,3000);});
     </div>
 
     <div class="sale-cards">
-      <a class="sale-card reveal" href="../casas-en-venta/casa-campestre-inteligente-eje-cafetero/" data-page="venta-s1">
+      <a class="sale-card" href="../casas-en-venta/casa-campestre-inteligente-eje-cafetero/" data-page="venta-s1">
         <div class="sale-card__img"><span class="sale-card__count"><svg aria-hidden="true"><use href="#i-images"/></svg>3</span>
           <picture>
             <source type="image/webp" srcset="../assets/img/venta/casa-inteligente-1-640.webp">
-            <img src="../assets/img/venta/casa-inteligente-1.jpg" loading="lazy" decoding="async" width="1600" height="899" alt="Casa campestre inteligente en venta, con jacuzzi de borde infinito, en el Quindío" data-i18n-alt="sale.s1.alt">
+            <img src="../assets/img/venta/casa-inteligente-1.jpg" fetchpriority="high" decoding="async" width="1600" height="899" alt="Casa campestre inteligente en venta, con jacuzzi de borde infinito, en el Quindío" data-i18n-alt="sale.s1.alt">
           </picture>
           <span class="sale-card__badge" data-i18n="sale.s1.badge">Para estrenar</span>
         </div>
@@ -381,7 +381,7 @@ addEventListener('load',function(){setTimeout(load,3000);});
           <div class="sale-card__foot"><span class="sale-card__price" data-i18n="sale.s1.price">$1.300 millones</span><span class="sale-card__cta" data-i18n="sale.cta">Ver la casa</span></div>
         </div>
       </a>
-      <a class="sale-card reveal" href="../casas-en-venta/casa-campestre-estilo-americano-eje-cafetero/" data-page="venta-s2">
+      <a class="sale-card" href="../casas-en-venta/casa-campestre-estilo-americano-eje-cafetero/" data-page="venta-s2">
         <div class="sale-card__img"><span class="sale-card__count"><svg aria-hidden="true"><use href="#i-images"/></svg>14</span>
           <picture>
             <source type="image/webp" srcset="../assets/img/venta/casa-americana-1-640.webp">
@@ -403,15 +403,15 @@ addEventListener('load',function(){setTimeout(load,3000);});
       </a>
     </div>
 
-    <p class="sale-lead reveal">Además de construir, tenemos casas listas para habitar en conjuntos campestres del Quindío, en el corazón del Eje Cafetero. Cada una tiene aquí sus fotos, sus cifras y sus características por escrito, y una línea de WhatsApp dedicada a la venta.</p>
-    <div class="trust reveal">
+    <p class="sale-lead">Además de construir, tenemos casas listas para habitar en conjuntos campestres del Quindío, en el corazón del Eje Cafetero. Cada una tiene aquí sus fotos, sus cifras y sus características por escrito, y una línea de WhatsApp dedicada a la venta.</p>
+    <div class="trust">
       <div class="trust__item"><span class="trust__ico"><svg aria-hidden="true"><use href="#i-user-check"/></svg></span><span><b>Respaldo de constructora</b>Somos una empresa de ingeniería con obra en cuatro departamentos del Eje Cafetero y el Valle.</span></div>
       <div class="trust__item"><span class="trust__ico"><svg aria-hidden="true"><use href="#i-file"/></svg></span><span><b>Todo por escrito</b>Fotos, cifras y características de cada casa, y la información que pida, por escrito.</span></div>
       <div class="trust__item"><span class="trust__ico"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span><span><b>Visitas coordinadas</b>Agendamos la visita por WhatsApp; si vive fuera, puede ir un familiar o un apoderado.</span></div>
       <a class="trust__item" href="../guia-construir-en-colombia-extranjeros/" data-page="extranjeros"><span class="trust__ico"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><span><b>Compra desde el exterior</b>Guías para extranjeros y para colombianos que viven fuera.</span></a>
     </div>
 
-    <div class="legal sale-info reveal">
+    <div class="legal sale-info">
       <h2>Por qué una casa campestre en el Quindío</h2>
       <p>
         El Quindío es el departamento más pequeño del Eje Cafetero y uno de los más buscados
@@ -524,7 +524,10 @@ addEventListener('load',function(){setTimeout(load,3000);});
           <li><a href="../servicios/casas-campestres-fincas-quindio/" data-page="casas-campestres" data-i18n="svc.11.t">Casas campestres y fincas</a></li>
           <li><a href="../servicios/acueducto-alcantarillado-quindio/" data-page="acueducto" data-i18n="svc.2.t">Acueducto y alcantarillado</a></li>
           <li><a href="../servicios/estabilizacion-de-taludes-muros-de-contencion/" data-page="taludes" data-i18n="svc.3.t">Geotecnia y taludes</a></li>
+          <li><a href="../servicios/estructuras-y-cimentaciones-armenia/" data-page="estructuras" data-i18n="svc.6.t">Estructuras y cimentaciones</a></li>
           <li><a href="../servicios/remodelaciones-armenia-quindio/" data-page="remodelaciones" data-i18n="svc.4.t">Remodelaciones y adecuaciones</a></li>
+          <li><a href="../servicios/mantenimiento-de-infraestructura-quindio/" data-page="mantenimiento" data-i18n="svc.5.t">Mantenimiento de infraestructura</a></li>
+          <li><a href="../servicios/urbanismo-y-obras-exteriores-quindio/" data-page="urbanismo" data-i18n="svc.7.t">Urbanismo y obras exteriores</a></li>
           <li><a href="../servicios/reparacion-danos-sismo-armenia-quindio/" data-page="sismo" data-i18n="svc.9.t">Reparación de daños por sismo</a></li>
           <li><a href="../servicios/reparaciones-menores-arreglos-armenia/" data-page="obras-menores" data-i18n="svc.10.t">Reparaciones menores y arreglos</a></li>
           <li><a href="../servicios/consultoria-y-presupuestos-de-obra/" data-page="consultoria" data-i18n="svc.8.t">Consultoría y presupuestos</a></li>
@@ -541,6 +544,23 @@ Armenia, Quindío — Colombia</li>
           <li><a href="https://maps.app.goo.gl/aVbfpvg7zthBdL8MA" target="_blank" rel="noopener" data-lead="directions" data-i18n="footer.maps">Cómo llegar</a></li>
         </ul>
       </div>
+    </div>
+
+    <div class="footer__towns">
+      <h2 class="footer__h" data-i18n="footer.towns">Dónde construimos</h2>
+      <ul>
+        <li><a href="../constructora-en-pereira/" data-page="pereira">Pereira</a></li>
+        <li><a href="../constructora-en-calarca/" data-page="local-calarca">Calarcá</a></li>
+        <li><a href="../constructora-en-montenegro-quindio/" data-page="local-montenegro">Montenegro</a></li>
+        <li><a href="../constructora-en-la-tebaida/" data-page="local-la-tebaida">La Tebaida</a></li>
+        <li><a href="../constructora-en-circasia/" data-page="local-circasia">Circasia</a></li>
+        <li><a href="../constructora-en-quimbaya/" data-page="local-quimbaya">Quimbaya</a></li>
+        <li><a href="../constructora-en-filandia/" data-page="local-filandia">Filandia</a></li>
+        <li><a href="../constructora-en-salento/" data-page="local-salento">Salento</a></li>
+        <li><a href="../constructora-en-dosquebradas/" data-page="local-dosquebradas">Dosquebradas</a></li>
+        <li><a href="../constructora-en-santa-rosa-de-cabal/" data-page="local-santa-rosa-de-cabal">Santa Rosa de Cabal</a></li>
+        <li><a href="../constructora-en-manizales/" data-page="local-manizales">Manizales</a></li>
+      </ul>
     </div>
 
     <div class="footer__bottom">
@@ -649,7 +669,7 @@ Armenia, Quindío — Colombia</li>
 <!-- ============ Visor de galería ============ -->
 
 
-<script src="../assets/js/i18n.es.js?v=1628b3c2"></script>
+<script src="../assets/js/i18n.es.js?v=7dbf778b"></script>
 <script src="../assets/js/app.js?v=c722f149"></script>
 <!-- analitica -->
 <script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3d774664bfcf4c329fcb0e9c4f75d5b7"}');document.body.appendChild(s);},2000);});</script>

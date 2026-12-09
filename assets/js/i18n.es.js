@@ -383,6 +383,7 @@ window.YU_I18N = {
     "footer.author": "Sitio hecho por",
     "footer.ig": "Instagram",
     "footer.maps": "Cómo llegar",
+    "footer.towns": "Dónde construimos",
     "a11y.menu": "Abrir menú de navegación",
     "a11y.menuClose": "Cerrar menú de navegación",
     "a11y.stats": "Cifras de la empresa",
