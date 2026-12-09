@@ -502,6 +502,15 @@ window.YU_I18N = {
     "rel.projects": "Related projects",
     "rel.guide": "Guide",
     "rel.service": "Service",
-    "rel.area": "Where"
+    "rel.area": "Where",
+    "form.errRequired": "Please fill in this field.",
+    "form.errName": "Please enter your name.",
+    "form.errPhone": "Please enter a phone or WhatsApp number with at least 7 digits.",
+    "form.errEmail": "Please enter a valid email, e.g. name@example.com.",
+    "form.errMsg": "Tell us briefly what you need.",
+    "form.errSummary": "Please check the fields marked in red.",
+    "quote.explore": "If you are still exploring, these two guides will help you decide, no strings attached:",
+    "quote.guideCost": "How much it costs to build a house",
+    "quote.guideLic": "How to get a building permit"
   }
 };

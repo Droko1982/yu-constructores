@@ -484,6 +484,16 @@
   if (quoteForm) {
     quoteForm.addEventListener('input', updateQuote);
     quoteForm.addEventListener('change', updateQuote);
+    /* «Solo estoy explorando»: además del WhatsApp, las dos guías que más
+       resuelven a esa altura, para no perder el contacto. */
+    var explore = $('#quoteExplore');
+    var whenSel = $('#qWhen');
+    if (explore && whenSel) {
+      whenSel.addEventListener('change', function () {
+        explore.hidden = whenSel.value !== '4';
+        if (!explore.hidden) track('quote_exploring', { page_path: location.pathname });
+      });
+    }
     quoteForm.addEventListener('submit', function (e) { e.preventDefault(); });
   }
 
@@ -741,6 +751,59 @@
     });
   }
 
+  /* ------------------------------------- Validación accesible del formulario --
+     Los globos nativos del navegador desaparecen solos, no siempre los anuncia
+     el lector de pantalla y no se pueden traducir. Aquí cada error queda escrito
+     debajo de su campo, enlazado con aria-describedby y marcado con
+     aria-invalid, y el foco va al primero que falta. */
+  function fieldError(input, msg) {
+    var id = input.id + 'Err';
+    var p = document.getElementById(id);
+    if (!p) {
+      p = document.createElement('p');
+      p.id = id;
+      p.className = 'field-err';
+      if (input.type === 'checkbox') {
+        var lab = input.closest('label');
+        lab.parentNode.insertBefore(p, lab.nextSibling);
+      } else {
+        (input.closest('.field') || input.parentNode).appendChild(p);
+      }
+    }
+    var described = (input.getAttribute('aria-describedby') || '').split(' ').filter(function (x) { return x && x !== id; });
+    if (msg) {
+      p.textContent = msg;
+      p.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+      described.push(id);
+    } else {
+      p.textContent = '';
+      p.hidden = true;
+      input.removeAttribute('aria-invalid');
+    }
+    if (described.length) input.setAttribute('aria-describedby', described.join(' '));
+    else input.removeAttribute('aria-describedby');
+  }
+
+  function validateContact() {
+    var checks = [
+      ['#cName', function (v) { return v.trim().length >= 2 ? '' : t('form.errName'); }],
+      ['#cPhone', function (v) { return (v.match(/\d/g) || []).length >= 7 ? '' : t('form.errPhone'); }],
+      ['#cEmail', function (v, el) { return v.trim() && !el.validity.typeMismatch ? '' : t('form.errEmail'); }],
+      ['#cMsg', function (v) { return v.trim().length >= 3 ? '' : t('form.errMsg'); }],
+      ['#cConsent', function (v, el) { return el.checked ? '' : t('form.consentErr'); }]
+    ];
+    var first = null;
+    checks.forEach(function (c) {
+      var el = $(c[0]);
+      if (!el) return;
+      var msg = c[1](el.value || '', el);
+      fieldError(el, msg);
+      if (msg && !first) first = el;
+    });
+    return first;
+  }
+
   /* ------------------------------------------------ Formulario de contacto -- */
   var contactForm = $('#contactForm');
   var formStatus = $('#formStatus');
@@ -752,9 +815,22 @@
     $$('input[data-origin]', contactForm).forEach(function (i) {
       i.value = i.name === 'origen' ? originLabel() : (origin[i.getAttribute('data-origin')] || '');
     });
+    // Tras el primer intento, cada error se corrige en cuanto se corrige el campo.
+    ['input', 'change'].forEach(function (ev) {
+      contactForm.addEventListener(ev, function () {
+        if (contactForm.getAttribute('data-tried')) validateContact();
+      });
+    });
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!contactForm.checkValidity()) { contactForm.reportValidity(); return; }
+      contactForm.setAttribute('data-tried', '1');
+      var firstBad = validateContact();
+      if (firstBad) {
+        formStatus.textContent = t('form.errSummary');
+        formStatus.className = 'form-status err';
+        firstBad.focus();
+        return;
+      }
 
       /*
         Señuelo antispam: el campo está oculto, así que una persona nunca lo
@@ -773,6 +849,7 @@
       var original = label.textContent;
       label.textContent = t('form.sending');
       contactSubmit.disabled = true;
+      contactForm.setAttribute('aria-busy', 'true');
       formStatus.textContent = '';
       formStatus.className = 'form-status';
 
@@ -864,13 +941,15 @@
           var rescate = document.createElement('a');
           rescate.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waText(
             t('wa.general') + '\n\n'
-            + sinMarca($('#cName').value) + ' · ' + sinMarca($('#cPhone').value) + '\n'
+            + sinMarca($('#cName').value) + ' · ' + sinMarca($('#cPhone').value)
+            + (sinMarca($('#cEmail').value) ? ' · ' + sinMarca($('#cEmail').value) : '') + '\n'
             + sinMarca($('#cMsg').value)
           ));
           rescate.target = '_blank';
           rescate.rel = 'noopener';
           rescate.textContent = t('form.errCta');
-          rescate.className = 'form-status__cta';
+          // Con forma de botón: es la salida principal cuando el envío falla.
+          rescate.className = 'btn btn--brand btn--sm form-status__cta';
           formStatus.appendChild(rescate);
           // Un fallo de envío es una solicitud perdida: interesa tanto o más
           // que un envío correcto, porque avisa de que algo dejó de funcionar.
@@ -880,6 +959,7 @@
           clearTimeout(corte);
           label.textContent = original;
           contactSubmit.disabled = false;
+          contactForm.removeAttribute('aria-busy');
         });
     });
   }

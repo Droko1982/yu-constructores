@@ -502,6 +502,15 @@ window.YU_I18N = {
     "rel.projects": "Ähnliche Projekte",
     "rel.guide": "Ratgeber",
     "rel.service": "Leistung",
-    "rel.area": "Wo"
+    "rel.area": "Wo",
+    "form.errRequired": "Bitte füllen Sie dieses Feld aus.",
+    "form.errName": "Bitte geben Sie Ihren Namen ein.",
+    "form.errPhone": "Bitte geben Sie eine Telefon- oder WhatsApp-Nummer mit mindestens 7 Ziffern ein.",
+    "form.errEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de.",
+    "form.errMsg": "Beschreiben Sie kurz, was Sie brauchen.",
+    "form.errSummary": "Bitte prüfen Sie die rot markierten Felder.",
+    "quote.explore": "Wenn Sie sich noch informieren: Diese beiden Ratgeber helfen bei der Entscheidung, ganz unverbindlich:",
+    "quote.guideCost": "Was ein Hausbau kostet",
+    "quote.guideLic": "Wie man eine Baugenehmigung bekommt"
   }
 };

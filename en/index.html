@@ -53,7 +53,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-700-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-condensed-600-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/fonts.css?v=1833fdc5">
-<link rel="stylesheet" href="../assets/css/styles.css?v=3d3a07b1">
+<link rel="stylesheet" href="../assets/css/styles.css?v=7023b86e">
 
 <!--
   Precarga de la siguiente página cuando el visitante muestra intención de ir
@@ -2064,6 +2064,15 @@ addEventListener('load',function(){setTimeout(load,3000);});
           <svg aria-hidden="true"><use href="#i-wa"/></svg>
           <span data-i18n="quote.send">Send on WhatsApp</span>
         </a>
+        <!-- Quien elige «Solo estoy explorando» todavía no va a escribir: se le ofrecen
+             las dos guías que más resuelven a esa altura, además del WhatsApp. -->
+        <div class="quote-explore" id="quoteExplore" hidden>
+          <p data-i18n="quote.explore">If you are still exploring, these two guides will help you decide, no strings attached:</p>
+          <ul>
+            <li><a href="../en/cost-of-building-a-house-in-colombia/" data-page="costos" data-i18n="quote.guideCost">How much it costs to build a house</a></li>
+            <li><a href="../en/building-permit-colombia-guide/" data-page="licencia" data-i18n="quote.guideLic">How to get a building permit</a></li>
+          </ul>
+        </div>
         <p class="ooh" hidden data-i18n="ooh.msg">Write to us now: we reply first thing on the next business day (Colombia time).</p>
       </form>
     </div>
@@ -2239,7 +2248,7 @@ Armenia, Quindío — Colombia</b></span>
           </div>
         </div>
 
-        <form class="quoter quoter--compact reveal" id="contactForm" action="https://formsubmit.co/ajax/yuconstruccionessas@gmail.com" method="POST">
+        <form class="quoter quoter--compact reveal" id="contactForm" novalidate action="https://formsubmit.co/ajax/yuconstruccionessas@gmail.com" method="POST">
           <h3 style="font-size:1.35rem;text-transform:uppercase;margin-bottom:1rem" data-i18n="contact.formTitle">Write to us</h3>
           <div class="field-row">
             <div class="field">
@@ -2489,8 +2498,8 @@ Armenia, Quindío — Colombia</li>
 </div>
 <!-- /visor -->
 
-<script src="../assets/js/i18n.en.js?v=ed26cd99"></script>
-<script src="../assets/js/app.js?v=b5ff765d"></script>
+<script src="../assets/js/i18n.en.js?v=60fd8fa4"></script>
+<script src="../assets/js/app.js?v=e1e206b1"></script>
 <!-- analitica -->
 <script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3d774664bfcf4c329fcb0e9c4f75d5b7"}');document.body.appendChild(s);},2000);});</script>
 <!-- /analitica -->

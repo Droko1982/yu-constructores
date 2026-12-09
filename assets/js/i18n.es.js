@@ -502,6 +502,15 @@ window.YU_I18N = {
     "rel.projects": "Obras relacionadas",
     "rel.guide": "Guía",
     "rel.service": "Servicio",
-    "rel.area": "Dónde"
+    "rel.area": "Dónde",
+    "form.errRequired": "Complete este campo.",
+    "form.errName": "Escriba su nombre.",
+    "form.errPhone": "Escriba un teléfono o WhatsApp de al menos 7 dígitos.",
+    "form.errEmail": "Escriba un correo válido, por ejemplo nombre@correo.com.",
+    "form.errMsg": "Cuéntenos en pocas palabras qué necesita.",
+    "form.errSummary": "Revise los campos marcados en rojo.",
+    "quote.explore": "Si todavía está explorando, estas dos guías le ayudan a decidir sin compromiso:",
+    "quote.guideCost": "Cuánto cuesta construir una casa",
+    "quote.guideLic": "Cómo se saca la licencia de construcción"
   }
 };

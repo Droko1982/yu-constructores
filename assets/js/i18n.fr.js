@@ -502,6 +502,15 @@ window.YU_I18N = {
     "rel.projects": "Chantiers liés",
     "rel.guide": "Guide",
     "rel.service": "Service",
-    "rel.area": "Où"
+    "rel.area": "Où",
+    "form.errRequired": "Veuillez remplir ce champ.",
+    "form.errName": "Veuillez indiquer votre nom.",
+    "form.errPhone": "Veuillez indiquer un téléphone ou un WhatsApp d’au moins 7 chiffres.",
+    "form.errEmail": "Veuillez indiquer un e-mail valide, par exemple nom@exemple.com.",
+    "form.errMsg": "Dites-nous en quelques mots ce dont vous avez besoin.",
+    "form.errSummary": "Vérifiez les champs signalés en rouge.",
+    "quote.explore": "Si vous en êtes encore à vous renseigner, ces deux guides vous aideront à décider, sans engagement :",
+    "quote.guideCost": "Combien coûte la construction d’une maison",
+    "quote.guideLic": "Comment obtenir le permis de construire"
   }
 };

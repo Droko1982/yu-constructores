@@ -2240,3 +2240,17 @@ a.trust__item:hover { border-color: var(--brand); transform: translateY(-3px); }
 .related a:hover { text-decoration: underline; }
 .related small { color: var(--ink-mut); font-size: .85rem; margin-left: .3rem; }
 @media (max-width: 520px) { .related li { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
+
+/* ---------- Formularios más confiables (12/2026) ------------------------ */
+.field-err { margin: .35rem 0 0; font-size: .84rem; font-weight: 600; color: var(--err); }
+.field-err[hidden] { display: none; }
+.consent + .field-err { margin: -.4rem 0 .9rem; }
+.quoter input[aria-invalid="true"], .quoter textarea[aria-invalid="true"], .quoter select[aria-invalid="true"] { border-color: var(--err); }
+.quoter [aria-busy="true"] { cursor: progress; }
+/* El rescate por WhatsApp es un botón de verdad, no un enlace subrayado */
+.form-status .btn.form-status__cta { display: inline-flex; margin: .6rem 0 0; color: var(--on-brand); text-decoration: none; }
+/* «Solo estoy explorando» */
+.quote-explore { margin-top: 1rem; padding: .9rem 1rem; border: 1px dashed var(--line); border-radius: var(--radius); font-size: .92rem; color: var(--ink-soft); }
+.quote-explore[hidden] { display: none; }
+.quote-explore ul { margin: .5rem 0 0; padding-left: 1.1rem; }
+.quote-explore a { color: var(--brand-ink); font-weight: 600; text-decoration: underline; }
