@@ -380,7 +380,7 @@ window.YU_I18N = {
     "footer.contact": "Kontakt",
     "footer.privacy": "Datenschutz",
     "footer.legal": "YU Construcciones S.A.S. · NIT 901400072-5",
-    "footer.author": "Gestaltung und Entwicklung: Dr. Mauricio Rodríguez Herrera",
+    "footer.author": "Website von",
     "footer.ig": "Instagram",
     "footer.maps": "Route planen",
     "a11y.menu": "Navigationsmenü öffnen",

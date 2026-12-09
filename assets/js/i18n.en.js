@@ -380,7 +380,7 @@ window.YU_I18N = {
     "footer.contact": "Contact",
     "footer.privacy": "Privacy policy",
     "footer.legal": "YU Construcciones S.A.S. · Tax ID 901400072-5",
-    "footer.author": "Design and development: Dr. Mauricio Rodríguez Herrera",
+    "footer.author": "Website by",
     "footer.ig": "Instagram",
     "footer.maps": "Get directions",
     "a11y.menu": "Open navigation menu",
