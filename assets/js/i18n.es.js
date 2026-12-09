@@ -484,6 +484,19 @@ window.YU_I18N = {
     "cost.colFinish": "Acabados",
     "cost.colM2": "Valor por m²",
     "cost.pending": "Estamos actualizando estos rangos. Mientras tanto, la calculadora de abajo o un mensaje por WhatsApp le dan una primera cifra.",
-    "cost.updated": "Valores actualizados a"
+    "cost.updated": "Valores actualizados a",
+    "trust.title": "Han confiado en nosotros",
+    "trust.sub": "Obra de infraestructura, industrial y educativa ejecutada por YU en el Eje Cafetero.",
+    "review.title": "¿Ya construyó con nosotros?",
+    "review.sub": "Cuéntelo en Google: su reseña ayuda a otras personas a decidir.",
+    "review.cta": "Dejar una reseña",
+    "review.formAsk": "¿Ya trabajó antes con nosotros? Su reseña en Google nos ayuda mucho:",
+    "ba.label": "Comparar antes y después",
+    "ba.caption": "Antes y después: deslice para comparar.",
+    "ba.before": "Antes",
+    "ba.after": "Después",
+    "video.play": "Reproducir el video de la obra",
+    "video.note": "El video se carga desde YouTube solo cuando lo reproduce.",
+    "eng.copnia": "Matrícula profesional COPNIA"
   }
 };

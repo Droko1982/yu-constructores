@@ -53,7 +53,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-700-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-condensed-600-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/fonts.css?v=1833fdc5">
-<link rel="stylesheet" href="../assets/css/styles.css?v=1a977326">
+<link rel="stylesheet" href="../assets/css/styles.css?v=b88cfd79">
 
 <!--
   Precarga de la siguiente página cuando el visitante muestra intención de ir
@@ -1320,6 +1320,29 @@ addEventListener('load',function(){setTimeout(load,3000);});
     </div>
   </section>
 
+  <!-- ============ Han confiado en nosotros ============ -->
+  <!-- Nombres de obras ya publicadas en el sitio, enlazadas a su página.
+       TODO-YU: logos de los clientes (Aeropuerto Matecaña, Frigopork, colegios),
+       solo con autorización escrita de cada uno. Con el logo (SVG o PNG en
+       assets/img/clientes/), poner dentro del enlace una imagen con alt, width y
+       height en lugar del nombre; sin autorización, se queda el nombre de la obra. -->
+  <section class="trust-strip" aria-labelledby="trust-title">
+    <div class="wrap trust-strip__in">
+      <div class="trust-strip__head">
+        <h2 id="trust-title" data-i18n="trust.title">They have trusted us</h2>
+        <p data-i18n="trust.sub">Infrastructure, industrial and educational works delivered by YU in the Coffee Region.</p>
+      </div>
+      <ul class="trust-strip__list">
+        <li><a href="../en/projects/taludes-aeropuerto-matecana-pereira/" data-page="obra-p9" data-i18n="prj.p9.t">Retaining &amp; Slopes — Matecaña Airport</a></li>
+        <li><a href="../en/projects/acueducto-aeropuerto-matecana-pereira/" data-page="obra-p8" data-i18n="prj.p8.t">Water &amp; Sewer — Matecaña Airport</a></li>
+        <li><a href="../en/projects/planta-frigopork-la-victoria-valle/" data-page="obra-p5" data-i18n="prj.p5.t">Frigopork Processing Plant</a></li>
+        <li><a href="../en/projects/colegio-libre-circasia/" data-page="obra-p6" data-i18n="prj.p6.t">Colegio Libre School</a></li>
+        <li><a href="../en/projects/colegio-san-vicente-genova/" data-page="obra-p7" data-i18n="prj.p7.t">San Vicente de Paúl School</a></li>
+        <li><a href="../en/projects/alcantarillado-la-miranda-armenia/" data-page="obra-p4" data-i18n="prj.p4.t">Storm &amp; Sanitary Sewer — La Miranda Neighbourhood</a></li>
+      </ul>
+    </div>
+  </section>
+
 
   <!-- ============ Servicios ============ -->
   <section class="section section--alt grid-texture" id="servicios">
@@ -1932,6 +1955,8 @@ addEventListener('load',function(){setTimeout(load,3000);});
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="about.li3">Experience in public and private contracts</span></li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="about.li4">Photographic progress reports for remote clients</span></li>
         </ul>
+        <!-- Foto y matrícula del ingeniero: tools/config/site.json (TODO-YU) -->
+        <!-- ingeniero --><!-- /ingeniero -->
       </div>
 
       <div class="about__media reveal">
@@ -2464,8 +2489,8 @@ Armenia, Quindío — Colombia</li>
 </div>
 <!-- /visor -->
 
-<script src="../assets/js/i18n.en.js?v=e8114f00"></script>
-<script src="../assets/js/app.js?v=90c13303"></script>
+<script src="../assets/js/i18n.en.js?v=308f7db9"></script>
+<script src="../assets/js/app.js?v=b5ff765d"></script>
 <!-- analitica -->
 <script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3d774664bfcf4c329fcb0e9c4f75d5b7"}');document.body.appendChild(s);},2000);});</script>
 <!-- /analitica -->

@@ -1,0 +1,5 @@
+{
+  "_TODO-YU": "Video corto vertical de cada obra: ID de YouTube (lo que va después de /shorts/ o de v=). Vacío = no se muestra. Solo se carga desde YouTube cuando el visitante pulsa reproducir. Antes de publicar el primero, añadir YouTube a la política de datos (apartado 4).",
+  "_antes_despues": "Las fotos de antes y después se detectan solas: assets/img/proyectos/<slug>-antes.jpg y <slug>-despues.jpg, mismo encuadre y mismo tamaño, y luego node tools/build-images.js. TODO-YU: fotos con permiso del cliente.",
+  "videos": { "p1": "", "p2": "", "p3": "", "p4": "", "p5": "", "p6": "", "p7": "", "p8": "", "p9": "" }
+}

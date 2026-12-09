@@ -730,7 +730,7 @@ function buildListingGallery(key, lang) {
     return `        <button class="${cls}" type="button" data-i="${i - 1}">\n` +
       '          <picture>\n' +
       `            <source type="image/webp" srcset="${base}-${size}.webp">\n` +
-      `            <img src="${base}.jpg" ${i === 1 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${escAttr(alt)} (${i}/${l.count})">\n` +
+      `            <img src="${base}.jpg" ${i === 1 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${dims(base + '.jpg')} alt="${escAttr(alt)} (${i}/${l.count})">\n` +
       '          </picture>\n' +
       '        </button>';
   };
@@ -953,6 +953,19 @@ function rebuildJsonLd(html, lang, pageUrl) {
     }
     if (node['@type'] === 'WebSite') {
       node.inLanguage = LOCALES[lang].htmlLang;
+    }
+    // Ingeniero: matrícula y foto solo si están en tools/config/site.json.
+    if (node['@id'] === BASE + '#ingeniero') {
+      const copnia = String(CONFIG.site.copnia || '').trim();
+      if (copnia) {
+        node.hasCredential = {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'Matrícula profesional',
+          identifier: copnia,
+          recognizedBy: { '@type': 'Organization', name: 'Consejo Profesional Nacional de Ingeniería (COPNIA)', url: 'https://www.copnia.gov.co/' }
+        };
+      } else delete node.hasCredential;
+      if (CONFIG.site.engineerPhoto) node.image = BASE + CONFIG.site.engineerPhoto; else delete node.image;
     }
   }
 
@@ -1504,6 +1517,10 @@ function useSalesLine(html) {
    og:image:height tienen que coincidir con la imagen: si mienten, WhatsApp y
    Facebook recortan mal la vista previa. Leerlo del archivo evita mantener una
    tabla de medidas a mano. */
+/* width/height reales de un JPEG, para que el navegador reserve el hueco antes
+   de que llegue la foto (sin saltos de maquetación). */
+function dims(rel) { const d = jpegSize(rel); return ` width="${d.w}" height="${d.h}"`; }
+
 function jpegSize(rel) {
   const b = fs.readFileSync(path.join(ROOT, rel));
   let i = 2;
@@ -1580,6 +1597,82 @@ const PHOTOS = (() => {
   return out;
 })();
 
+/* ------------------------------------------- Confianza (12/2026)
+   Todo lo de aquí se publica solo cuando hay un dato real: sin foto del
+   ingeniero no hay foto, sin fotos de antes y después no hay comparador, sin ID
+   de YouTube no hay video. Nunca un marcador vacío a la vista del visitante. */
+const MEDIA = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/config/media.json'), 'utf8'));
+const REVIEW_URL = (source.match(/href="(https:\/\/g\.page\/r\/[^"]+\/review)"/) || [])[1];
+if (!REVIEW_URL) throw new Error('index.html no tiene el enlace de «dejar reseña» de Google (g.page/r/…/review)');
+
+function buildBeforeAfter(key, lang) {
+  const p = PHOTOS[key];
+  const base = 'assets/img/proyectos/' + p.slug;
+  if (!fs.existsSync(path.join(ROOT, base + '-antes.jpg')) || !fs.existsSync(path.join(ROOT, base + '-despues.jpg'))) return '';
+  const T = DICT[lang];
+  const name = T['prj.' + key + '.t'];
+  const pic = (which, label) => {
+    const webp = base + '-' + which + '-1280.webp';
+    const src = fs.existsSync(path.join(ROOT, webp)) ? `<source type="image/webp" srcset="${webp}">` : '';
+    return `<picture>${src}<img src="${base}-${which}.jpg" loading="lazy" decoding="async"${dims(base + '-' + which + '.jpg')} alt="${escAttr(label + ': ' + name)}"></picture>`;
+  };
+  return `
+      <figure class="ba" data-ba>
+        <div class="ba__stage">
+          ${pic('despues', T['ba.after'])}
+          <div class="ba__before">${pic('antes', T['ba.before'])}</div>
+          <span class="ba__tag ba__tag--b" aria-hidden="true">${esc(T['ba.before'])}</span>
+          <span class="ba__tag ba__tag--a" aria-hidden="true">${esc(T['ba.after'])}</span>
+          <span class="ba__handle" aria-hidden="true"></span>
+          <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="${escAttr(T['ba.label'])}">
+        </div>
+        <figcaption>${esc(T['ba.caption'])}</figcaption>
+      </figure>`;
+}
+
+function buildVideo(key, lang) {
+  const id = String((MEDIA.videos || {})[key] || '').trim();
+  if (!id) return '';
+  if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) throw new Error('tools/config/media.json: ID de YouTube no válido para ' + key);
+  const T = DICT[lang];
+  const poster = 'assets/img/proyectos/' + PHOTOS[key].slug + '-1';
+  return `
+      <div class="vfacade" data-yt="${id}">
+        <button type="button" class="vfacade__btn" aria-label="${escAttr(T['video.play'])}">
+          <picture><source type="image/webp" srcset="${poster}-640.webp"><img src="${poster}.jpg" loading="lazy" decoding="async"${dims(poster + '.jpg')} alt=""></picture>
+          <span class="vfacade__play" aria-hidden="true"></span>
+        </button>
+        <p class="note">${esc(T['video.note'])}</p>
+      </div>`;
+}
+
+function buildReviewCta(lang) {
+  const T = DICT[lang];
+  return `
+      <aside class="review-cta">
+        <span class="review-cta__g" aria-hidden="true"><svg><use href="#i-google"/></svg></span>
+        <p><b>${esc(T['review.title'])}</b> ${esc(T['review.sub'])}</p>
+        <a class="btn btn--brand btn--sm" href="${REVIEW_URL}" target="_blank" rel="noopener">${esc(T['review.cta'])}</a>
+      </aside>`;
+}
+
+/* Bloque del ingeniero en «Nosotros»: foto y matrícula, si existen. */
+function applyEngineer(html, lang) {
+  const T = DICT[lang];
+  const photo = CONFIG.site.engineerPhoto;
+  const copnia = String(CONFIG.site.copnia || '').trim();
+  if (photo && !fs.existsSync(path.join(ROOT, photo))) throw new Error('tools/config/site.json: no existe ' + photo);
+  let card = '';
+  if (photo || copnia) {
+    card = '\n        <div class="eng">' +
+      (photo ? `<img class="eng__photo" src="${photo}" loading="lazy" decoding="async"${dims(photo)} alt="${escAttr(T['contact.engineerName'])}">` : '') +
+      `<div><b>${esc(T['contact.engineerName'])}</b><span>${esc(T['contact.engineer'])}</span>` +
+      (copnia ? `<span>${esc(T['eng.copnia'])}: ${esc(copnia)}</span>` : '') +
+      '</div></div>\n        ';
+  }
+  return html.replace(/<!-- ingeniero -->[\s\S]*?<!-- \/ingeniero -->/, () => '<!-- ingeniero -->' + card + '<!-- /ingeniero -->');
+}
+
 /* Imagen social de una página: la de la obra si la tiene, la de la marca si
    no. El texto alternativo sale del diccionario, así que también viaja
    traducido en /en/ y /pt/. */
@@ -1631,7 +1724,7 @@ function buildGallery(key, lang) {
       '        <figure class="shot">\n' +
       '          <picture>\n' +
       `            <source type="image/webp" srcset="${base}-640.webp">\n` +
-      `            <img src="${base}.jpg" loading="lazy" decoding="async" alt="${escAttr(alt)} (${i}/${p.count})">\n` +
+      `            <img src="${base}.jpg" loading="lazy" decoding="async"${dims(base + '.jpg')} alt="${escAttr(alt)} (${i}/${p.count})">\n` +
       '          </picture>\n' +
       '        </figure>'
     );
@@ -1673,7 +1766,7 @@ for (const page of PAGES) {
 
     if (page.id === 'home') {
       meta = { title: DICT[lang]['meta.title'], desc: DICT[lang]['meta.desc'] };
-      out = applyCalc(applyQuake(source), lang);
+      out = applyEngineer(applyCalc(applyQuake(source), lang), lang);
     } else {
       const content = readContent(page, lang);
       meta = { title: content.title, desc: content.desc };
@@ -1682,7 +1775,8 @@ for (const page of PAGES) {
         if (!body.includes('<!-- galeria -->')) {
           throw new Error('Falta el marcador <!-- galeria --> en ' + page.content + '.' + lang + '.html');
         }
-        body = body.replace('<!-- galeria -->', () => buildGallery(page.project, lang));
+        body = body.replace('<!-- galeria -->', () => buildGallery(page.project, lang) +
+          buildBeforeAfter(page.project, lang) + buildVideo(page.project, lang) + buildReviewCta(lang));
       }
       if (page.listing) {
         if (!body.includes('<!-- galeria-venta -->')) {

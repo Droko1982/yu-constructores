@@ -2165,3 +2165,56 @@ a.trust__item:hover { border-color: var(--brand); transform: translateY(-3px); }
 .cost-table td:last-child { font-weight: 600; color: var(--ink); }
 .legal .calc { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
 .legal .calc__head h2 { font-size: clamp(1.35rem, 2.8vw, 1.7rem); margin-top: 0; }
+
+/* ---------- Confianza (12/2026) ----------------------------------------- */
+.trust-strip { background: var(--bg-alt); border-bottom: 1px solid var(--line); padding-block: clamp(1.8rem, 4vw, 2.6rem); }
+.trust-strip__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.2rem 2.5rem; align-items: center; }
+.trust-strip__head h2 { font-size: clamp(1.25rem, 2.6vw, 1.6rem); text-transform: uppercase; line-height: 1.1; }
+.trust-strip__head p { color: var(--ink-mut); font-size: .9rem; margin-top: .35rem; }
+.trust-strip__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.trust-strip__list a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: .5rem .95rem;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  color: var(--ink); font-size: .85rem; font-weight: 600; line-height: 1.25;
+}
+.trust-strip__list a:hover { border-color: var(--brand); color: var(--brand-ink); }
+.trust-strip__list img { height: 28px; width: auto; }
+@media (max-width: 860px) { .trust-strip__in { grid-template-columns: minmax(0, 1fr); } }
+
+/* Ingeniero en «Nosotros» (solo con foto o matrícula configuradas) */
+.eng { display: flex; align-items: center; gap: 1rem; margin-top: 1.4rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.eng__photo { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; flex: none; }
+.eng b { display: block; color: var(--ink); }
+.eng span { display: block; font-size: .88rem; color: var(--ink-soft); }
+
+/* Antes y después */
+.ba { margin: 2rem 0 0; max-width: 900px; }
+.ba__stage { --pos: 50%; position: relative; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--line); aspect-ratio: 4 / 3; background: var(--surface-2); }
+.ba__stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ba__before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.ba__handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: var(--brand); box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); pointer-events: none; }
+.ba__handle::after { content: ''; position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: var(--brand); box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
+.ba__tag { position: absolute; top: .7rem; padding: .25rem .6rem; border-radius: 4px; background: rgba(10, 13, 16, .75); color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; pointer-events: none; }
+.ba__tag--b { left: .7rem; }
+.ba__tag--a { right: .7rem; }
+.ba__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.ba__stage:has(.ba__range:focus-visible) { outline: 3px solid var(--brand); outline-offset: 3px; }
+.ba figcaption { font-size: .85rem; color: var(--ink-mut); margin-top: .5rem; }
+
+/* Video vertical con fachada */
+.vfacade { margin: 2rem 0 0; max-width: 340px; }
+.vfacade__btn { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: #000; }
+.vfacade__btn img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+.vfacade__play { position: absolute; top: 50%; left: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; background: var(--brand); box-shadow: 0 8px 24px rgba(0, 0, 0, .4); }
+.vfacade__play::after { content: ''; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%); border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent var(--on-brand); }
+.vfacade__btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+.vfacade__frame { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: var(--radius-lg); }
+
+/* «Dejar una reseña» tras cada obra */
+.review-cta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 2.2rem; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-left: 3px solid var(--brand); border-radius: var(--radius); background: var(--surface); }
+.review-cta p { flex: 1 1 260px; margin: 0; color: var(--ink-soft); }
+.review-cta b { color: var(--ink); }
+.review-cta__g { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #fff; }
+.review-cta__g svg { width: 22px; height: 22px; }
+.form-status__review { display: block; margin-top: .5rem; font-weight: 500; color: var(--ink-soft); }
+.form-status__review a { color: var(--brand-ink); text-decoration: underline; }

@@ -484,6 +484,19 @@ window.YU_I18N = {
     "cost.colFinish": "Finition",
     "cost.colM2": "Prix au m²",
     "cost.pending": "Nous mettons à jour ces fourchettes. En attendant, le calculateur ci-dessous ou un message WhatsApp vous donnent un premier chiffre.",
-    "cost.updated": "Valeurs au"
+    "cost.updated": "Valeurs au",
+    "trust.title": "Ils nous ont fait confiance",
+    "trust.sub": "Travaux d’infrastructure, industriels et scolaires réalisés par YU dans la région du café.",
+    "review.title": "Vous avez construit avec nous ?",
+    "review.sub": "Dites-le sur Google : votre avis aide d’autres personnes à décider.",
+    "review.cta": "Laisser un avis",
+    "review.formAsk": "Vous avez déjà travaillé avec nous ? Un avis sur Google nous aide beaucoup :",
+    "ba.label": "Comparer avant et après",
+    "ba.caption": "Avant et après : faites glisser pour comparer.",
+    "ba.before": "Avant",
+    "ba.after": "Après",
+    "video.play": "Lire la vidéo du chantier",
+    "video.note": "La vidéo ne se charge depuis YouTube que lorsque vous la lancez.",
+    "eng.copnia": "Inscription professionnelle COPNIA"
   }
 };

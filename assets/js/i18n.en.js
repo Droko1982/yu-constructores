@@ -484,6 +484,19 @@ window.YU_I18N = {
     "cost.colFinish": "Finish",
     "cost.colM2": "Price per m²",
     "cost.pending": "We are updating these ranges. In the meantime, the calculator below or a WhatsApp message will give you a first figure.",
-    "cost.updated": "Figures as of"
+    "cost.updated": "Figures as of",
+    "trust.title": "They have trusted us",
+    "trust.sub": "Infrastructure, industrial and educational works delivered by YU in the Coffee Region.",
+    "review.title": "Have you built with us?",
+    "review.sub": "Say so on Google: your review helps other people decide.",
+    "review.cta": "Leave a review",
+    "review.formAsk": "Have you worked with us before? A Google review helps us a lot:",
+    "ba.label": "Compare before and after",
+    "ba.caption": "Before and after: slide to compare.",
+    "ba.before": "Before",
+    "ba.after": "After",
+    "video.play": "Play the project video",
+    "video.note": "The video loads from YouTube only when you play it.",
+    "eng.copnia": "COPNIA professional licence"
   }
 };

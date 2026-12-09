@@ -484,6 +484,19 @@ window.YU_I18N = {
     "cost.colFinish": "Ausstattung",
     "cost.colM2": "Preis pro m²",
     "cost.pending": "Wir aktualisieren diese Spannen gerade. Bis dahin liefern der Rechner unten oder eine WhatsApp-Nachricht eine erste Zahl.",
-    "cost.updated": "Stand der Werte:"
+    "cost.updated": "Stand der Werte:",
+    "trust.title": "Sie haben uns vertraut",
+    "trust.sub": "Infrastruktur-, Industrie- und Schulbauten, ausgeführt von YU in der Kaffeeregion.",
+    "review.title": "Haben Sie mit uns gebaut?",
+    "review.sub": "Erzählen Sie es auf Google: Ihre Bewertung hilft anderen bei der Entscheidung.",
+    "review.cta": "Bewertung schreiben",
+    "review.formAsk": "Haben Sie schon mit uns gearbeitet? Eine Google-Bewertung hilft uns sehr:",
+    "ba.label": "Vorher und nachher vergleichen",
+    "ba.caption": "Vorher und nachher: zum Vergleichen schieben.",
+    "ba.before": "Vorher",
+    "ba.after": "Nachher",
+    "video.play": "Video der Baustelle abspielen",
+    "video.note": "Das Video wird erst beim Abspielen von YouTube geladen.",
+    "eng.copnia": "Berufszulassung COPNIA"
   }
 };

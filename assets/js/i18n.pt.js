@@ -484,6 +484,19 @@ window.YU_I18N = {
     "cost.colFinish": "Acabamento",
     "cost.colM2": "Valor por m²",
     "cost.pending": "Estamos atualizando estas faixas. Enquanto isso, a calculadora abaixo ou uma mensagem pelo WhatsApp lhe dão um primeiro valor.",
-    "cost.updated": "Valores atualizados em"
+    "cost.updated": "Valores atualizados em",
+    "trust.title": "Confiaram em nós",
+    "trust.sub": "Obras de infraestrutura, industriais e educacionais executadas pela YU na Região Cafeeira.",
+    "review.title": "Já construiu conosco?",
+    "review.sub": "Conte no Google: a sua avaliação ajuda outras pessoas a decidir.",
+    "review.cta": "Deixar uma avaliação",
+    "review.formAsk": "Já trabalhou conosco antes? Uma avaliação no Google nos ajuda muito:",
+    "ba.label": "Comparar antes e depois",
+    "ba.caption": "Antes e depois: deslize para comparar.",
+    "ba.before": "Antes",
+    "ba.after": "Depois",
+    "video.play": "Reproduzir o vídeo da obra",
+    "video.note": "O vídeo é carregado do YouTube apenas quando você o reproduz.",
+    "eng.copnia": "Registro profissional COPNIA"
   }
 };

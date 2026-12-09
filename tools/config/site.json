@@ -1,5 +1,9 @@
 {
-  "_nota": "Fechas en formato AAAA-MM-DD.",
-  "_TODO-YU": "Confirmar hasta cuándo se muestra la franja del sismo en la portada. Pasada esa fecha desaparece sola (también sin volver a compilar) y el contenido sigue en la página del servicio de reparación por sismo.",
-  "sismoBannerUntil": "2027-02-10"
+  "_nota": "Fechas en formato AAAA-MM-DD. Los campos vacíos no se publican: el sitio nunca muestra un marcador sin dato.",
+  "_TODO-YU sismoBannerUntil": "Confirmar hasta cuándo se muestra la franja del sismo en la portada. Pasada esa fecha desaparece sola (también sin volver a compilar) y el contenido sigue en la página del servicio de reparación por sismo.",
+  "sismoBannerUntil": "2027-02-10",
+  "_TODO-YU copnia": "Número de matrícula profesional COPNIA del Ing. Diego Luis Arango Jaramillo. Con el número, aparece en «Nosotros» y en el JSON-LD (hasCredential).",
+  "copnia": "",
+  "_TODO-YU engineerPhoto": "Ruta de una foto real del ingeniero, p. ej. assets/img/brand/ingeniero.jpg (JPEG, unos 800 px, con su autorización). Con la ruta, aparece en «Nosotros» y en el JSON-LD (image).",
+  "engineerPhoto": ""
 }

@@ -835,6 +835,20 @@
         .then(function () {
           formStatus.textContent = t('form.ok');
           formStatus.className = 'form-status ok';
+          // Quien ya fue cliente puede dejar su reseña desde aquí mismo.
+          var g = $('.footer__g');
+          if (g) {
+            var ask = document.createElement('span');
+            ask.className = 'form-status__review';
+            ask.textContent = ' ' + t('review.formAsk') + ' ';
+            var rv = document.createElement('a');
+            rv.href = g.getAttribute('href');
+            rv.target = '_blank';
+            rv.rel = 'noopener';
+            rv.textContent = t('review.cta');
+            ask.appendChild(rv);
+            formStatus.appendChild(ask);
+          }
           contactForm.reset();
           trackLead('form', leadLocation(contactForm), { project_type: 'contacto' });
         })
@@ -1097,6 +1111,39 @@
       $$('.ooh').forEach(function (p) { p.hidden = false; });
     }
   })();
+
+  /* ------------------------------------------------- Antes y después --
+     El control es un <input type="range"> nativo: se maneja con el dedo, con
+     el ratón y con las flechas del teclado, y el lector de pantalla lo anuncia
+     con su etiqueta. Sin JavaScript se ve la mitad de cada foto. */
+  $$('[data-ba]').forEach(function (fig) {
+    var stage = fig.querySelector('.ba__stage');
+    var range = fig.querySelector('.ba__range');
+    if (!stage || !range) return;
+    var set = function () { stage.style.setProperty('--pos', range.value + '%'); };
+    range.addEventListener('input', set);
+    set();
+  });
+
+  /* ------------------------------------------------ Video con fachada --
+     Hasta que alguien pulsa, solo hay una foto local y un botón: ni una
+     petición a YouTube (ni cookies, ni 500 KB de reproductor). Al pulsar se
+     cambia por el reproductor de youtube-nocookie. */
+  $$('.vfacade').forEach(function (box) {
+    var btn = box.querySelector('.vfacade__btn');
+    var id = box.getAttribute('data-yt');
+    if (!btn || !/^[A-Za-z0-9_-]{6,20}$/.test(id || '')) return;
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+      f.title = btn.getAttribute('aria-label') || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.setAttribute('allowfullscreen', '');
+      f.className = 'vfacade__frame';
+      btn.parentNode.replaceChild(f, btn);
+      track('video_play', { page_path: location.pathname, video_id: id });
+    });
+  });
 
   /* ------------------------------------------------------ Calculadora --
      Los valores por m² llegan en data-calc desde tools/config/costos.json.
