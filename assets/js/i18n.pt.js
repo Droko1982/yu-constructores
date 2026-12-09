@@ -497,6 +497,11 @@ window.YU_I18N = {
     "ba.after": "Depois",
     "video.play": "Reproduzir o vídeo da obra",
     "video.note": "O vídeo é carregado do YouTube apenas quando você o reproduz.",
-    "eng.copnia": "Registro profissional COPNIA"
+    "eng.copnia": "Registro profissional COPNIA",
+    "rel.title": "Continue lendo",
+    "rel.projects": "Obras relacionadas",
+    "rel.guide": "Guia",
+    "rel.service": "Serviço",
+    "rel.area": "Onde"
   }
 };

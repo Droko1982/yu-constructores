@@ -497,6 +497,11 @@ window.YU_I18N = {
     "ba.after": "Après",
     "video.play": "Lire la vidéo du chantier",
     "video.note": "La vidéo ne se charge depuis YouTube que lorsque vous la lancez.",
-    "eng.copnia": "Inscription professionnelle COPNIA"
+    "eng.copnia": "Inscription professionnelle COPNIA",
+    "rel.title": "À lire aussi",
+    "rel.projects": "Chantiers liés",
+    "rel.guide": "Guide",
+    "rel.service": "Service",
+    "rel.area": "Où"
   }
 };

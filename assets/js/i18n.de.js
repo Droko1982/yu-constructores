@@ -497,6 +497,11 @@ window.YU_I18N = {
     "ba.after": "Nachher",
     "video.play": "Video der Baustelle abspielen",
     "video.note": "Das Video wird erst beim Abspielen von YouTube geladen.",
-    "eng.copnia": "Berufszulassung COPNIA"
+    "eng.copnia": "Berufszulassung COPNIA",
+    "rel.title": "Weiterlesen",
+    "rel.projects": "Ähnliche Projekte",
+    "rel.guide": "Ratgeber",
+    "rel.service": "Leistung",
+    "rel.area": "Wo"
   }
 };

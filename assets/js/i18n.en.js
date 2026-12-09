@@ -497,6 +497,11 @@ window.YU_I18N = {
     "ba.after": "After",
     "video.play": "Play the project video",
     "video.note": "The video loads from YouTube only when you play it.",
-    "eng.copnia": "COPNIA professional licence"
+    "eng.copnia": "COPNIA professional licence",
+    "rel.title": "Keep reading",
+    "rel.projects": "Related projects",
+    "rel.guide": "Guide",
+    "rel.service": "Service",
+    "rel.area": "Where"
   }
 };

@@ -473,6 +473,28 @@ const PAGES = [
       de: 'bauunternehmen-pereira-kolumbien'
     }
   },
+  /* Páginas locales (12/2026), una por municipio, con contenido propio de cada
+     uno (terreno, clima, norma, obras cercanas, preguntas). Solo en español e
+     inglés: quien busca «constructora en Calarcá» lo hace en español, y el
+     extranjero que construye en Salento o Filandia, en inglés. Desde PT, FR y
+     DE los enlaces llevan a la versión inglesa; hreflang y sitemap declaran
+     solo las versiones que existen. `local` es el nombre del municipio (para el
+     JSON-LD) y `region` su departamento. */
+  ...[
+    ['calarca', 'Calarcá', 'Quindío', 'constructora-en-calarca', 'construction-company-calarca-colombia'],
+    ['montenegro', 'Montenegro', 'Quindío', 'constructora-en-montenegro-quindio', 'construction-company-montenegro-quindio-colombia'],
+    ['la-tebaida', 'La Tebaida', 'Quindío', 'constructora-en-la-tebaida', 'construction-company-la-tebaida-colombia'],
+    ['circasia', 'Circasia', 'Quindío', 'constructora-en-circasia', 'construction-company-circasia-colombia'],
+    ['quimbaya', 'Quimbaya', 'Quindío', 'constructora-en-quimbaya', 'construction-company-quimbaya-colombia'],
+    ['filandia', 'Filandia', 'Quindío', 'constructora-en-filandia', 'construction-company-filandia-colombia'],
+    ['salento', 'Salento', 'Quindío', 'constructora-en-salento', 'construction-company-salento-colombia'],
+    ['dosquebradas', 'Dosquebradas', 'Risaralda', 'constructora-en-dosquebradas', 'construction-company-dosquebradas-colombia'],
+    ['santa-rosa-de-cabal', 'Santa Rosa de Cabal', 'Risaralda', 'constructora-en-santa-rosa-de-cabal', 'construction-company-santa-rosa-de-cabal-colombia'],
+    ['manizales', 'Manizales', 'Caldas', 'constructora-en-manizales', 'construction-company-manizales-colombia']
+  ].map(([id, local, region, es, en]) => ({
+    id: 'local-' + id, content: 'tools/pages/local-' + id, local, region,
+    langs: ['es', 'en'], slug: { es, en }
+  })),
   {
     id: 'licencia',
     content: 'tools/pages/licencia',
@@ -542,7 +564,13 @@ for (const [key, slug, place] of [
 
 /* Dónde vive una página en un idioma: carpetas, URL absoluta y los prefijos
    relativos hacia la raíz del sitio y hacia la portada de ese idioma. */
+/* Idiomas en que existe una página. Casi todas, los cinco; las locales, dos. */
+const langsOf = (page) => page.langs || Object.keys(LOCALES);
+const hasLang = (page, lang) => langsOf(page).includes(lang);
+
 function locate(page, lang) {
+  // Página sin versión en este idioma: se enlaza la inglesa (o la española).
+  if (!hasLang(page, lang)) lang = hasLang(page, X_DEFAULT) ? X_DEFAULT : langsOf(page)[0];
   // El slug puede llevar carpetas ("servicios/obra-civil"), así que se parte en
   // segmentos: de la profundidad real dependen todas las rutas relativas.
   const parts = [LOCALES[lang].dir, ...page.slug[lang].split('/')].filter(Boolean);
@@ -978,7 +1006,7 @@ function rebuildJsonLd(html, lang, pageUrl) {
     inLanguage: LOCALES[lang].htmlLang,
     isPartOf: { '@id': BASE + '#sitio' },
     about: { '@id': BASE + '#organizacion' },
-    dateModified: BUILD_DATE,
+    dateModified: lastmodOf(PAGES[0], lang),
     primaryImageOfPage: BASE + 'assets/img/brand/og-image.jpg'
   });
   data['@graph'].push(buildProjectList(lang, pageUrl));
@@ -1008,6 +1036,11 @@ function buildSecondaryJsonLd(html, lang, page, at, meta) {
   if (page.project) {
     crumbs.push({ '@type': 'ListItem', position: 2, name: T['nav.projects'], item: homeUrl + '#proyectos' });
   }
+  // Las páginas locales cuelgan de «Cobertura»: Inicio › Cobertura › municipio.
+  if (page.local) {
+    const covAt = locate(PAGES.find((p) => p.id === 'cobertura'), lang);
+    crumbs.push({ '@type': 'ListItem', position: 2, name: T['nav.coverage'], item: covAt.url });
+  }
   if (page.listing) {
     const ventaAt = locate(PAGES.find((p) => p.id === 'venta'), lang);
     crumbs.push({ '@type': 'ListItem', position: 2, name: T['nav.sale'], item: ventaAt.url });
@@ -1031,7 +1064,7 @@ function buildSecondaryJsonLd(html, lang, page, at, meta) {
       inLanguage: LOCALES[lang].htmlLang,
       isPartOf: { '@id': BASE + '#sitio' },
       publisher: { '@id': BASE + '#organizacion' },
-      dateModified: BUILD_DATE,
+      dateModified: lastmodOf(page, lang),
       primaryImageOfPage: pageImage(page, lang).url
     },
     { '@type': 'BreadcrumbList', '@id': at.url + '#miga', itemListElement: crumbs }
@@ -1154,15 +1187,51 @@ function buildSecondaryJsonLd(html, lang, page, at, meta) {
       author: { '@id': BASE + '#organizacion' },
       publisher: { '@id': BASE + '#organizacion' },
       datePublished: page.guide,
-      dateModified: BUILD_DATE,
+      dateModified: lastmodOf(page, lang),
       image: pageImage(page, lang).url,
       spatialCoverage: { '@type': 'Place', name: 'Quindío, Colombia' }
     });
   }
 
+  /* Página local: el servicio de construcción en ese municipio, con su
+     areaServed propio (la ciudad dentro de su departamento). */
+  if (page.local) {
+    graph.push({
+      '@type': 'Service',
+      '@id': at.url + '#servicio',
+      name: crumbName,
+      serviceType: T['svc.1.t'],
+      url: at.url,
+      provider: { '@id': BASE + '#organizacion' },
+      areaServed: {
+        '@type': 'City', name: page.local,
+        containedInPlace: { '@type': 'AdministrativeArea', name: page.region + ', Colombia' }
+      }
+    });
+  }
+
+  /* Preguntas frecuentes de la página (las escritas como
+     <p><b>¿Pregunta?</b><br>Respuesta</p>): se declaran como FAQPage. */
+  const faq = buildPageFaq(html, at);
+  if (faq) graph.push(faq);
+
   const data = { '@context': 'https://schema.org', '@graph': graph };
   const block = '<script type="application/ld+json">\n' + JSON.stringify(data, null, 2) + '\n</script>';
   return html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => block);
+}
+
+function buildPageFaq(html, at) {
+  const main = (html.match(/<main id="main">([\s\S]*?)<\/main>/) || [])[1] || '';
+  const text = (x) => x.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const qa = [...main.matchAll(/<p><b>([^<]*\?)<\/b><br>([\s\S]*?)<\/p>/g)]
+    .map((m) => ({ q: text(m[1]), a: text(m[2]) })).filter((x) => x.q && x.a);
+  if (qa.length < 2) return null;
+  return {
+    '@type': 'FAQPage',
+    '@id': at.url + '#faq',
+    mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } }))
+  };
 }
 
 /* ------------------------------------------------------ Cabecera del documento */
@@ -1190,14 +1259,14 @@ function rewriteHead(html, lang, page, at, meta) {
   html = html.replace(/(<meta property="og:image:alt" content=")[^"]*(">)/, (_m, a, b) => a + escAttr(img.alt) + b);
   html = html.replace(/(<meta name="twitter:image" content=")[^"]*(">)/, (_m, a, b) => a + img.url + b);
 
-  const alts = Object.keys(LOCALES).filter((l) => l !== lang).map((l) => LOCALES[l].ogLocale);
+  const alts = langsOf(page).filter((l) => l !== lang).map((l) => LOCALES[l].ogLocale);
   html = html.replace(/(<meta property="og:locale:alternate" content="[^"]*">\s*)+/,
     alts.map((a) => `<meta property="og:locale:alternate" content="${a}">\n`).join(''));
 
   /* hreflang: cada versión debe apuntar a la traducción de ESTA página, no a la
      portada. Con slugs distintos por idioma, dejarlos fijos sería un error. */
-  const alt = [`<link rel="alternate" hreflang="es-CO" href="${locate(page, 'es').url}">`]
-    .concat(Object.keys(LOCALES).map((l) => `<link rel="alternate" hreflang="${l}" href="${locate(page, l).url}">`))
+  const alt = (hasLang(page, 'es') ? [`<link rel="alternate" hreflang="es-CO" href="${locate(page, 'es').url}">`] : [])
+    .concat(langsOf(page).map((l) => `<link rel="alternate" hreflang="${l}" href="${locate(page, l).url}">`))
     .concat(`<link rel="alternate" hreflang="x-default" href="${locate(page, X_DEFAULT).url}">`)
     .join('\n') + '\n';
   html = html.replace(/(<link rel="alternate" hreflang="[^"]*" href="[^"]*">\s*)+/, () => alt);
@@ -1474,7 +1543,35 @@ function rewritePageLinks(html, lang, at) {
 /* Fecha de esta compilación. Vive arriba porque la usan tanto el sitemap como
    dateModified, y las funciones de más abajo la necesitan antes de que el
    archivo termine de leerse. */
-const BUILD_DATE = new Date().toISOString().slice(0, 10);
+// Fecha local (Colombia), la misma que usa git en %cs; en UTC la noche ya es «mañana».
+const BUILD_DATE = new Date().toLocaleDateString('sv-SE');
+
+/* lastmod real (12/2026): la fecha del último commit que tocó la fuente de
+   cada página —o hoy, si la fuente tiene cambios sin confirmar—, en vez de la
+   fecha de compilación para las 175 URL a la vez. Un lastmod que cambia en
+   todas las páginas cada vez que se compila deja de ser una señal útil para
+   Google. Se leen git status y git log una sola vez. */
+const GIT = (() => {
+  const { execSync } = require('child_process');
+  const run = (c) => { try { return execSync(c, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString(); } catch (e) { return ''; } };
+  const dirty = new Set(run('git status --porcelain').split('\n').filter(Boolean).map((l) => l.slice(3).trim()));
+  const last = {};
+  let cur = '';
+  for (const line of run('git log --format=@%cs --name-only').split('\n')) {
+    if (line.startsWith('@')) cur = line.slice(1);
+    else if (line.trim() && !last[line.trim()]) last[line.trim()] = cur;
+  }
+  return { dirty, last };
+})();
+function lastmodOf(page, lang) {
+  const files = page.id === 'home' ? ['index.html', 'tools/i18n.js'] : [page.content + '.' + lang + '.html'];
+  let best = '';
+  for (const f of files) {
+    const d = GIT.dirty.has(f) || [...GIT.dirty].some((x) => x.endsWith('/') && f.startsWith(x)) ? BUILD_DATE : (GIT.last[f] || BUILD_DATE);
+    if (d > best) best = d;
+  }
+  return best || BUILD_DATE;
+}
 
 /* El número sale del JSON-LD de la portada, que es la fuente única que ya
    vigila tools/check.js. */
@@ -1656,6 +1753,67 @@ function buildReviewCta(lang) {
       </aside>`;
 }
 
+/* --------------------------------------------- Enlaces internos (12/2026)
+   Un solo mapa decide qué obras y qué guía se enlazan al final de cada servicio,
+   y a qué servicio y a qué zona enlaza cada obra. Así ninguna página queda como
+   callejón sin salida y el texto de las fuentes no hay que tocarlo en 5 idiomas. */
+const RELATED = {
+  services: {
+    'obra-civil': { projects: ['p1', 'p3', 'p5'], guide: 'costos' },
+    'casas-campestres': { projects: ['p1', 'p3', 'p2'], guide: 'costos' },
+    acueducto: { projects: ['p4', 'p8'], guide: 'licencia' },
+    taludes: { projects: ['p9', 'p3'], guide: 'nsr10' },
+    remodelaciones: { projects: ['p6', 'p7'], guide: 'licencia' },
+    sismo: { projects: ['p9'], guide: 'nsr10' },
+    'obras-menores': { projects: ['p7', 'p6'], guide: 'costos' },
+    mantenimiento: { projects: ['p7', 'p6'], guide: 'licencia' },
+    estructuras: { projects: ['p5', 'p3', 'p1'], guide: 'nsr10' },
+    urbanismo: { projects: ['p3', 'p1'], guide: 'licencia' },
+    consultoria: { projects: ['p5', 'p4'], guide: 'costos' }
+  },
+  // obra → [servicio, zona]. «home» es Armenia (la portada es la página de Armenia).
+  projects: {
+    p1: ['casas-campestres', 'cobertura'], p2: ['obra-civil', 'pereira'], p3: ['casas-campestres', 'pereira'],
+    p4: ['acueducto', 'home'], p5: ['obra-civil', 'cobertura'], p6: ['remodelaciones', 'local-circasia'],
+    p7: ['mantenimiento', 'cobertura'], p8: ['acueducto', 'pereira'], p9: ['taludes', 'pereira']
+  }
+};
+function pageTitle(id, lang) {
+  const p = PAGES.find((x) => x.id === id);
+  if (!p) throw new Error('RELATED apunta a una página que no existe: ' + id);
+  if (p.id === 'home') return DICT[lang]['meta.title'].split(' | ')[0];
+  return readContent(p, hasLang(p, lang) ? lang : (hasLang(p, X_DEFAULT) ? X_DEFAULT : 'es')).title.split(' | ')[0];
+}
+function buildRelated(page, lang) {
+  const T = DICT[lang];
+  const items = [];
+  const svc = RELATED.services[page.id];
+  if (svc) {
+    for (const k of svc.projects) {
+      items.push([T['rel.projects'], `<a href="#" data-page="obra-${k}">${esc(T['prj.' + k + '.t'])}</a> <small>${esc(T['prj.' + k + '.l'])}</small>`]);
+    }
+    if (svc.guide) items.push([T['rel.guide'], `<a href="#" data-page="${svc.guide}">${esc(pageTitle(svc.guide, lang))}</a>`]);
+  }
+  const prj = page.project && RELATED.projects[page.project];
+  if (prj) {
+    items.push([T['rel.service'], `<a href="#" data-page="${prj[0]}">${esc(pageTitle(prj[0], lang))}</a>`]);
+    items.push([T['rel.area'], `<a href="#" data-page="${prj[1]}">${esc(pageTitle(prj[1], lang))}</a>`]);
+  }
+  if (!items.length) return '';
+  return `
+
+<section class="section related-sec">
+  <div class="wrap">
+    <nav class="related" aria-labelledby="rel-title">
+      <h2 id="rel-title">${esc(T['rel.title'])}</h2>
+      <ul>
+${items.map(([k, v]) => `        <li><span>${esc(k)}</span>${v}</li>`).join('\n')}
+      </ul>
+    </nav>
+  </div>
+</section>`;
+}
+
 /* Bloque del ingeniero en «Nosotros»: foto y matrícula, si existen. */
 function applyEngineer(html, lang) {
   const T = DICT[lang];
@@ -1747,7 +1905,9 @@ function readContent(page, lang) {
   return {
     title: title[1].trim(),
     desc: desc[1].trim(),
-    body: raw.replace(/<!--\s*(?:title|description):[\s\S]*?-->\s*/g, '').trim()
+    // Los TODO-YU son notas para la empresa: se quedan en la fuente, no se publican.
+    body: raw.replace(/<!--\s*(?:title|description):[\s\S]*?-->\s*/g, '')
+      .replace(/[ \t]*<!--\s*TODO-YU[\s\S]*?-->[ \t]*\n?/g, '').trim()
   };
 }
 
@@ -1759,7 +1919,7 @@ const dictBytes = {};
 for (const lang of Object.keys(LOCALES)) dictBytes[lang] = writeLangDict(lang);
 
 for (const page of PAGES) {
-  for (const lang of Object.keys(LOCALES)) {
+  for (const lang of langsOf(page)) {
     const at = locate(page, lang);
     let meta;
     let out;
@@ -1786,6 +1946,7 @@ for (const page of PAGES) {
       }
       if (page.sales) body = decorateSale(page, lang, body);
       body = applyCalc(body, lang);
+      body += buildRelated(page, lang);
       out = SHELL.head + SHELL.prelude + '<main id="main">\n' + body + '\n</main>' + SHELL.postlude;
 
       // Aquí no hay héroe: precargarlo descargaría cientos de KB que no se pintan.
@@ -1821,7 +1982,7 @@ for (const page of PAGES) {
 const today = BUILD_DATE;
 
 function sitemapAlternates(page) {
-  return Object.keys(LOCALES)
+  return langsOf(page)
     .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${locate(page, l).url}"/>`)
     .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${locate(page, X_DEFAULT).url}"/>`)
     .join('\n');
@@ -1876,7 +2037,7 @@ const sitemap =
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n' +
   '        xmlns:xhtml="http://www.w3.org/1999/xhtml"\n' +
   '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n\n' +
-  PAGES.flatMap((page) => Object.keys(LOCALES).map((lang) => {
+  PAGES.flatMap((page) => langsOf(page).map((lang) => {
     const at = locate(page, lang);
     const home = page.id === 'home';
     /* Jerarquía real del sitio: la portada primero; después las páginas de
@@ -1890,13 +2051,14 @@ const sitemap =
       : page.service || page.sales ? '0.8'
         : page.guide ? '0.7'
           : page.project ? '0.6'
-            : page.id === 'cobertura' || page.id === 'pereira' ? '0.5'
+            : page.local || page.id === 'pereira' ? '0.6'
+              : page.id === 'cobertura' ? '0.5'
               : '0.2';
     // Las casas en venta cambian (precio, disponibilidad): se revisan cada semana.
     const changefreq = page.sales ? 'weekly' : home || page.service || page.guide ? 'monthly' : 'yearly';
     return '  <url>\n' +
       `    <loc>${at.url}</loc>\n` +
-      `    <lastmod>${today}</lastmod>\n` +
+      `    <lastmod>${lastmodOf(page, lang)}</lastmod>\n` +
       `    <changefreq>${changefreq}</changefreq>\n` +
       `    <priority>${priority}</priority>\n` +
       sitemapAlternates(page) + '\n' +
@@ -1942,6 +2104,8 @@ function writeLlmsTxt() {
   const sales = PAGES.filter((p) => p.listing)
     .map((p) => line(p.id, T['sale.' + p.listing + '.t'],
       T['sale.' + p.listing + '.l'] + (T['sale.' + p.listing + '.price'] ? ' · ' + T['sale.' + p.listing + '.price'] : '')));
+  const locals = PAGES.filter((p) => p.local || p.id === 'pereira')
+    .map((p) => line(p.id, readContent(p, 'en').title.split(' | ')[0]));
   const langs = Object.keys(LOCALES)
     .map((l) => '- ' + l + ': ' + locate(PAGES[0], l).url);
 
@@ -1969,6 +2133,9 @@ function writeLlmsTxt() {
     '',
     '## Completed projects',
     ...projects,
+    '',
+    '## Local pages (towns we serve; Spanish and English)',
+    ...locals,
     '',
     '## Homes for sale',
     '- Property sales line (WhatsApp): ' + fmtPhone(SALES_NUMBER) + ' (use this number for the homes below, not the general one)',

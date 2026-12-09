@@ -529,6 +529,11 @@ window.YU_I18N = {
     'video.play': 'Reproducir el video de la obra',
     'video.note': 'El video se carga desde YouTube solo cuando lo reproduce.',
     'eng.copnia': 'Matrícula profesional COPNIA',
+    'rel.title': 'Siga leyendo',
+    'rel.projects': 'Obras relacionadas',
+    'rel.guide': 'Guía',
+    'rel.service': 'Servicio',
+    'rel.area': 'Dónde',
   },
 
   /* --------------------------------------------------------------- ENGLISH */
@@ -1052,6 +1057,11 @@ window.YU_I18N = {
     'video.play': 'Play the project video',
     'video.note': 'The video loads from YouTube only when you play it.',
     'eng.copnia': 'COPNIA professional licence',
+    'rel.title': 'Keep reading',
+    'rel.projects': 'Related projects',
+    'rel.guide': 'Guide',
+    'rel.service': 'Service',
+    'rel.area': 'Where',
   },
 
   /* ------------------------------------------------------------- PORTUGUÊS */
@@ -1575,6 +1585,11 @@ window.YU_I18N = {
     'video.play': 'Reproduzir o vídeo da obra',
     'video.note': 'O vídeo é carregado do YouTube apenas quando você o reproduz.',
     'eng.copnia': 'Registro profissional COPNIA',
+    'rel.title': 'Continue lendo',
+    'rel.projects': 'Obras relacionadas',
+    'rel.guide': 'Guia',
+    'rel.service': 'Serviço',
+    'rel.area': 'Onde',
   },
 
   /* --------------------------------------------------------------- FRANÇAIS */
@@ -2098,6 +2113,11 @@ window.YU_I18N = {
     'video.play': 'Lire la vidéo du chantier',
     'video.note': 'La vidéo ne se charge depuis YouTube que lorsque vous la lancez.',
     'eng.copnia': 'Inscription professionnelle COPNIA',
+    'rel.title': 'À lire aussi',
+    'rel.projects': 'Chantiers liés',
+    'rel.guide': 'Guide',
+    'rel.service': 'Service',
+    'rel.area': 'Où',
   },
 
   /* ---------------------------------------------------------------- DEUTSCH */
@@ -2621,5 +2641,10 @@ window.YU_I18N = {
     'video.play': 'Video der Baustelle abspielen',
     'video.note': 'Das Video wird erst beim Abspielen von YouTube geladen.',
     'eng.copnia': 'Berufszulassung COPNIA',
+    'rel.title': 'Weiterlesen',
+    'rel.projects': 'Ähnliche Projekte',
+    'rel.guide': 'Ratgeber',
+    'rel.service': 'Leistung',
+    'rel.area': 'Wo',
   },
 };

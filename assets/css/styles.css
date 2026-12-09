@@ -2218,3 +2218,25 @@ a.trust__item:hover { border-color: var(--brand); transform: translateY(-3px); }
 .review-cta__g svg { width: 22px; height: 22px; }
 .form-status__review { display: block; margin-top: .5rem; font-weight: 500; color: var(--ink-soft); }
 .form-status__review a { color: var(--brand-ink); text-decoration: underline; }
+
+/* Municipios con página propia (12/2026): la píldora entera es el enlace */
+.chips li:has(> a) { padding: 0; }
+.chips li > a { display: block; padding: .38rem .8rem; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; border-radius: inherit; }
+.chips li > a:hover { color: var(--brand-ink); text-decoration-color: currentColor; }
+.legal ul.town-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.legal ul.town-links li { margin: 0; padding: 0; }
+.legal ul.town-links li::before { content: none; }
+.legal ul.town-links a { display: inline-block; padding: .4rem .85rem; border: 1px solid var(--line); border-radius: 100px; background: var(--surface); text-decoration: none; }
+.legal ul.town-links a:hover { border-color: var(--brand); }
+
+/* «Siga leyendo»: enlaces internos al final de servicios y obras (12/2026) */
+.related-sec { padding-block: 0 clamp(3rem, 6vw, 4.5rem); }
+.related { max-width: 68ch; border-top: 1px solid var(--line); padding-top: 1.6rem; }
+.related h2 { font-size: clamp(1.15rem, 2.2vw, 1.45rem); text-transform: uppercase; letter-spacing: .04em; margin-bottom: .8rem; }
+.related ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.related li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .8rem; align-items: baseline; }
+.related li > span { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-mut); }
+.related a { color: var(--brand-ink); font-weight: 600; }
+.related a:hover { text-decoration: underline; }
+.related small { color: var(--ink-mut); font-size: .85rem; margin-left: .3rem; }
+@media (max-width: 520px) { .related li { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
