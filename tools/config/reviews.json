@@ -1,0 +1,6 @@
+{
+  "_nota": "Calificación y número de reseñas de la ficha de Google. Al actualizarlas, cambie los tres valores y ejecute node tools/build-i18n.js: se propagan a los cinco idiomas. No se publican como AggregateRating en el JSON-LD (Google no muestra estrellas de reseñas propias de un LocalBusiness y puede tratarlo como spam).",
+  "rating": 5.0,
+  "count": 30,
+  "updated": "2026-10"
+}

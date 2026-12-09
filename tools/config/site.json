@@ -1,0 +1,5 @@
+{
+  "_nota": "Fechas en formato AAAA-MM-DD.",
+  "_TODO-YU": "Confirmar hasta cuándo se muestra la franja del sismo en la portada. Pasada esa fecha desaparece sola (también sin volver a compilar) y el contenido sigue en la página del servicio de reparación por sismo.",
+  "sismoBannerUntil": "2027-02-10"
+}

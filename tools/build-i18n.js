@@ -45,6 +45,46 @@ global.window = {};
 eval(fs.readFileSync(path.join(ROOT, 'tools/i18n.js'), 'utf8'));
 const DICT = global.window.YU_I18N;
 
+/* Configuración (12/2026). tools/config/reviews.json es la única fuente de la
+   calificación y el número de reseñas de Google: el diccionario solo lleva los
+   marcadores {reviews.rating}, {reviews.count} y {reviews.updated}, que aquí se
+   sustituyen con el formato de cada idioma («5,0» / «5.0», «octubre de 2026»).
+   tools/config/site.json lleva fechas de caducidad de contenido temporal. */
+const CONFIG = {
+  reviews: JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/config/reviews.json'), 'utf8')),
+  site: JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/config/site.json'), 'utf8'))
+};
+const INTL = { es: 'es-CO', en: 'en-US', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' };
+function reviewsFor(lang) {
+  const r = CONFIG.reviews;
+  const [y, m] = String(r.updated).split('-').map(Number);
+  if (!y || !m || !r.count || !r.rating) throw new Error('tools/config/reviews.json incompleto (rating, count, updated AAAA-MM)');
+  return {
+    rating: Number(r.rating).toLocaleString(INTL[lang], { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+    count: String(r.count),
+    updated: new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString(INTL[lang], { month: 'long', year: 'numeric', timeZone: 'UTC' })
+  };
+}
+/* Franja del sismo en la portada: la fecha sale de site.json. Pasada la fecha
+   no se borra del HTML (la portada fuente se reescribe con cada compilación y
+   entonces no se podría volver a mostrar ampliando la fecha): se marca hidden. */
+function applyQuake(html) {
+  const until = CONFIG.site.sismoBannerUntil;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(until || '')) throw new Error('tools/config/site.json: sismoBannerUntil debe ser AAAA-MM-DD');
+  const expired = new Date().toISOString().slice(0, 10) > until;
+  return html.replace(/<section class="quake-bar" id="post-sismo"(?: hidden)? data-until="[^"]*"/,
+    () => '<section class="quake-bar" id="post-sismo"' + (expired ? ' hidden' : '') + ' data-until="' + until + '"');
+}
+
+for (const lang of Object.keys(DICT)) {
+  const R = reviewsFor(lang);
+  for (const k of Object.keys(DICT[lang])) {
+    if (typeof DICT[lang][k] === 'string' && DICT[lang][k].includes('{reviews.')) {
+      DICT[lang][k] = DICT[lang][k].replace(/\{reviews\.(rating|count|updated)\}/g, (_m, f) => R[f]);
+    }
+  }
+}
+
 /* Cuántos servicios y cuántas preguntas hay se cuenta en el diccionario, no se
    escribe a mano: añadir una tarjeta o una pregunta a la portada no debería
    obligar a acordarse de tocar también el generador. El conteo sale del español
@@ -1534,7 +1574,7 @@ for (const page of PAGES) {
 
     if (page.id === 'home') {
       meta = { title: DICT[lang]['meta.title'], desc: DICT[lang]['meta.desc'] };
-      out = source;
+      out = applyQuake(source);
     } else {
       const content = readContent(page, lang);
       meta = { title: content.title, desc: content.desc };

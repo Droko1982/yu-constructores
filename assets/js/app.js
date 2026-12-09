@@ -983,6 +983,120 @@
     }).observe(saleBand);
   }
 
+  /* --------------------------------------------- Agendar visita técnica --
+     Modal nativo (<dialog>): atrapa el foco y Escape lo cierra. Arma el mismo
+     tipo de mensaje que el cotizador y lo abre en WhatsApp; no envía nada a
+     ningún servidor. Cualquier botón con data-visit-open lo abre, y
+     data-visit-type="<n>" preselecciona el tipo de obra (página de servicio). */
+  var visitDlg = $('#visitDlg');
+  var visitForm = $('#visitForm');
+  var visitOpener = null;
+  var INTL_LOCALE = { es: 'es-CO', en: 'en-US', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' };
+
+  function colombiaNow() { return new Date(Date.now() - 5 * 3600e3); } // UTC−5, sin horario de verano
+
+  function visitOpen(btn) {
+    var hasDialog = visitDlg && typeof visitDlg.showModal === 'function';
+    if (!hasDialog) {
+      // Navegador sin <dialog>: directo a WhatsApp con el mensaje general.
+      window.location.href = withOrigin('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waText(t('wa.quote'))));
+      return;
+    }
+    visitOpener = btn;
+    var tomorrow = new Date(colombiaNow().getTime() + 864e5).toISOString().slice(0, 10);
+    ['#vD1', '#vD2'].forEach(function (id) { var d = $(id); if (d) d.min = tomorrow; });
+    var preset = btn && btn.getAttribute('data-visit-type');
+    if (preset && $('#vType') && !$('#vType').value) $('#vType').value = preset;
+    $('#visitStatus').textContent = '';
+    visitDlg.showModal();
+    document.body.classList.add('is-locked');
+  }
+
+  if (visitDlg && visitForm) {
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-visit-open]');
+      if (b) { e.preventDefault(); visitOpen(b); }
+    });
+    $$('[data-dlg-close]', visitDlg).forEach(function (b) {
+      b.addEventListener('click', function () { visitDlg.close(); });
+    });
+    // Un toque en el fondo oscuro (fuera de la caja) también cierra.
+    visitDlg.addEventListener('click', function (e) { if (e.target === visitDlg) visitDlg.close(); });
+    visitDlg.addEventListener('close', function () {
+      document.body.classList.remove('is-locked');
+      if (visitOpener && visitOpener.focus) visitOpener.focus();
+    });
+
+    var fmtDay = function (iso) {
+      try {
+        return new Date(iso + 'T12:00:00').toLocaleDateString(INTL_LOCALE[lang] || 'es-CO',
+          { weekday: 'long', day: 'numeric', month: 'long' });
+      } catch (e) { return iso; }
+    };
+    // «mañana (8:00–12:00)» va a mitad de frase; en alemán los sustantivos van con mayúscula.
+    var slot = function (v) {
+      var x = t(v === 'pm' ? 'visit.pm' : 'visit.am');
+      return lang === 'de' ? x : x.charAt(0).toLowerCase() + x.slice(1);
+    };
+
+    visitForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var city = $('#vCity').value;
+      var type = $('#vType').value;
+      var d1 = $('#vD1').value;
+      var d2 = $('#vD2').value;
+      var name = sinMarca($('#vName').value);
+      var status = $('#visitStatus');
+      if (!city || !type || !d1 || !name) {
+        status.textContent = t('visit.err');
+        var first = !city ? '#vCity' : (!type ? '#vType' : (!d1 ? '#vD1' : '#vName'));
+        $(first).focus();
+        return;
+      }
+      status.textContent = '';
+      var lines = [t('wa.hello'), '', WA_TAG, '', t('visit.msgIntro'), '',
+        '• ' + t('visit.city') + ': ' + (city === 'otro' ? t('visit.cityOther') : city),
+        '• ' + t('quote.msgType') + ': ' + t('quote.type' + type),
+        '• ' + t('visit.msgOpt1') + ': ' + fmtDay(d1) + ', ' + slot($('#vT1').value)];
+      if (d2) lines.push('• ' + t('visit.msgOpt2') + ': ' + fmtDay(d2) + ', ' + slot($('#vT2').value));
+      lines.push('• ' + t('quote.msgName') + ': ' + name);
+      var url = withOrigin('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n')));
+
+      trackLead('whatsapp', 'agendar_visita', {
+        project_type: QUOTE_TYPES[type] || type,
+        opened_from: visitOpener ? leadLocation(visitOpener) : ''
+      });
+      var w = window.open(url, '_blank');
+      if (w) { try { w.opener = null; } catch (err) {} } else { window.location.href = url; }
+      visitDlg.close();
+    });
+  }
+
+  /* ------------------------------------------------ Franja del sismo -- */
+  var quakeX = $('[data-quake-close]');
+  if (quakeX) {
+    quakeX.addEventListener('click', function () {
+      var bar = $('#post-sismo');
+      if (bar) bar.hidden = true;
+      try { localStorage.setItem('yu-quake-off', '1'); } catch (e) {}
+    });
+  }
+
+  /* ------------------------------------------------- Fuera de horario --
+     Lunes a viernes de 8:00 a 18:00, hora de Colombia. Fuera de ese horario,
+     junto a los botones se avisa cuándo llegará la respuesta: quien escribe a
+     las 21:00 y no recibe nada piensa que nadie atiende.
+     TODO-YU: los festivos de Colombia no se contemplan (se tratan como día
+     hábil); si se quiere, añadir aquí la lista de festivos del año. */
+  (function () {
+    var co = colombiaNow();
+    var d = co.getUTCDay();
+    var h = co.getUTCHours();
+    if (d === 0 || d === 6 || h < 8 || h >= 18) {
+      $$('.ooh').forEach(function (p) { p.hidden = false; });
+    }
+  })();
+
   /* ------------------------------------------------------------- Arranque -- */
   var y = $('#year');
   if (y) y.textContent = String(new Date().getFullYear());

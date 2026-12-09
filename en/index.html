@@ -53,7 +53,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-700-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-condensed-600-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/fonts.css?v=1833fdc5">
-<link rel="stylesheet" href="../assets/css/styles.css?v=0bc7f29c">
+<link rel="stylesheet" href="../assets/css/styles.css?v=9e0336b9">
 
 <!--
   Precarga de la siguiente página cuando el visitante muestra intención de ir
@@ -1233,19 +1233,24 @@ addEventListener('load',function(){setTimeout(load,3000);});
     <div class="wrap hero__inner">
       <div class="hero__content">
         <span class="eyebrow" data-i18n="hero.eyebrow">Civil engineering · Armenia, Quindío · Colombia</span>
-        <h1 data-i18n-html="hero.title">We build projects that <em>increase the value</em> of your property</h1>
-        <p class="hero__sub" data-i18n="hero.sub">YU Construcciones S.A.S. delivers civil works, infrastructure and remodelling on schedule, with transparent budgets and professional finishes. Based in Armenia, Quindío; projects nationwide.</p>
+        <h1 data-i18n-html="hero.title">We build, remodel and repair <em>your home</em> in Armenia and Quindío, Colombia</h1>
+        <p class="hero__sub" data-i18n="hero.sub">Free site visit, a detailed written budget before we start and a civil engineer in charge of every job. New builds, country houses, remodelling and earthquake damage repair.</p>
 
         <div class="hero__cta">
           <a class="btn btn--brand" href="https://wa.me/573046557120?text=Hello%20YU%20Constructora%2C%20I%20am%20writing%20from%20your%20website.%0A%0A%5BYU-WEB%5D%0A%0AI%20have%20a%20project%20and%20would%20like%20to%20request%20a%20quote." data-wa="quote" target="_blank" rel="noopener">
             <svg aria-hidden="true"><use href="#i-wa"/></svg>
             <span data-i18n="hero.cta1">Get a quote on WhatsApp</span>
           </a>
-          <a class="btn btn--light" href="#proyectos">
-            <span data-i18n="hero.cta2">See projects</span>
-            <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
-          </a>
+          <button type="button" class="btn btn--light" data-visit-open>
+            <svg aria-hidden="true"><use href="#i-calendar"/></svg>
+            <span data-i18n="hero.cta2">Book a free site visit</span>
+          </button>
         </div>
+        <!-- TODO-YU: si la empresa ofrece precio cerrado por escrito también en obra
+             nueva (hoy solo lo promete para reparaciones por sismo), cambiar
+             «presupuesto detallado por escrito» por «precio cerrado por escrito» en
+             hero.sub de los cinco idiomas (tools/i18n.js). -->
+        <p class="ooh" hidden data-i18n="ooh.msg">Write to us now: we reply first thing on the next business day (Colombia time).</p>
 
         <a class="hero__google" href="#resenas">
           <span class="hero__gmark"><svg aria-hidden="true"><use href="#i-google"/></svg></span>
@@ -1258,7 +1263,6 @@ addEventListener('load',function(){setTimeout(load,3000);});
           <span data-i18n="hero.chip1">Tax ID 901400072-5</span>
           <span data-i18n="hero.chip2">Public &amp; private sector</span>
           <span data-i18n="hero.chip3">NSR-10 seismic code</span>
-          <span data-i18n="hero.chip4">Free site visit</span>
         </div>
       </div>
     </div>
@@ -1270,6 +1274,27 @@ addEventListener('load',function(){setTimeout(load,3000);});
       <button type="button" aria-current="false" aria-label="4"></button>
     </div>
   </section>
+
+<!-- ============ Franja del sismo (caduca sola) ============ -->
+  <!-- Sismo del 10/08/2026. Antes era una sección completa; ahora es una franja
+       de una línea, cerrable, debajo del héroe. La fecha de data-until sale de
+       tools/config/site.json (sismoBannerUntil): pasada esa fecha el generador
+       la quita y, aunque no se vuelva a compilar, el guion de abajo la oculta
+       antes de pintarla (sin salto de maquetación). El contenido completo sigue
+       en la página del servicio. -->
+  <!-- quake -->
+  <section class="quake-bar" id="post-sismo" data-until="2027-02-10" data-i18n-aria="quake.eyebrow" aria-label="Earthquake of 10 August 2026">
+    <div class="wrap quake-bar__in">
+      <p class="quake-bar__txt"><b data-i18n="quake.eyebrow">Earthquake of 10 August 2026</b> <span data-i18n="quake.bar">Cracks in your home after the earthquake? Send us photos and we will tell you what is superficial and what is structural.</span></p>
+      <div class="quake-bar__acts">
+        <a class="btn btn--brand btn--sm" href="https://wa.me/573046557120?text=Hello%20YU%20Constructora%2C%20I%20am%20writing%20from%20your%20website.%0A%0A%5BYU-WEB%5D%0A%0AMy%20property%20was%20affected%20by%20the%20earthquake%20and%20I%20would%20like%20an%20inspection.%20I%20am%20sending%20photographs." data-wa="sismo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="quake.barCta">Send photos</span></a>
+        <a class="quake-bar__more" href="../en/services/earthquake-damage-repair/" data-page="sismo" data-i18n="quake.barMore">Read the guide</a>
+      </div>
+      <button type="button" class="quake-bar__x" data-quake-close data-i18n-aria="quake.barClose" aria-label="Close earthquake notice"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </section>
+  <script>(function(){var b=document.getElementById('post-sismo');try{if(localStorage.getItem('yu-quake-off')==='1'||new Date()>new Date(b.getAttribute('data-until')+'T23:59:59-05:00'))b.hidden=true;}catch(e){}})();</script>
+  <!-- /quake -->
 
   <!-- ============ Cifras ============ -->
   <section class="stats" data-i18n-aria="a11y.stats" aria-label="Company figures">
@@ -1295,34 +1320,6 @@ addEventListener('load',function(){setTimeout(load,3000);});
     </div>
   </section>
 
-  <!-- ============ Atención post-sismo ============ -->
-  <!-- Sismo del 10/08/2026 (M 7,4, epicentro en San José del Palmar, Chocó). El
-       Eje Cafetero fue de lo más golpeado y es la zona de trabajo de la empresa.
-       La franja va aquí, después de las cifras, y no dentro del héroe: mover el
-       héroe cambiaría el LCP que Google ya está midiendo. -->
-  <section class="quake" id="post-sismo" aria-labelledby="quake-title">
-    <div class="wrap quake__grid">
-      <div class="reveal">
-        <span class="eyebrow quake__eyebrow" data-i18n="quake.eyebrow">Earthquake of 10 August 2026</span>
-        <h2 id="quake-title" data-i18n="quake.title">Has your home or business been left with cracks?</h2>
-        <p data-i18n="quake.sub">We are inspecting affected buildings in Armenia, Quindío and the Coffee Region. Send photographs over WhatsApp and we will tell you what is superficial, what is structural and what needs an urgent visit.</p>
-        <ul class="about__list">
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="quake.li1">Same-day reply to the photographs you send us.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="quake.li2">Free site visit in Armenia and across Quindío.</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="quake.li3">Repairs at a fixed price, agreed in writing before we start.</span></li>
-        </ul>
-      </div>
-
-      <div class="quake__actions reveal">
-        <a class="btn btn--brand btn--block" href="https://wa.me/573046557120?text=Hello%20YU%20Constructora%2C%20I%20am%20writing%20from%20your%20website.%0A%0A%5BYU-WEB%5D%0A%0AMy%20property%20was%20affected%20by%20the%20earthquake%20and%20I%20would%20like%20an%20inspection.%20I%20am%20sending%20photographs." data-wa="sismo" target="_blank" rel="noopener">
-          <svg aria-hidden="true"><use href="#i-wa"/></svg>
-          <span data-i18n="quake.b1">Send photos on WhatsApp</span>
-        </a>
-        <a class="btn btn--ghost btn--block" href="../en/services/earthquake-damage-repair/" data-page="sismo" data-i18n="quake.b2">Read the damage guide</a>
-        <p class="note" data-i18n="quake.note">Technical guidance, not an official assessment: the formal damage assessment is carried out free of charge by your municipality's risk management office, and that is the one insurers and state aid programmes recognise.</p>
-      </div>
-    </div>
-  </section>
 
   <!-- ============ Servicios ============ -->
   <section class="section section--alt grid-texture" id="servicios">
@@ -1913,6 +1910,7 @@ addEventListener('load',function(){setTimeout(load,3000);});
           <svg aria-hidden="true"><use href="#i-wa"/></svg>
           <span data-i18n="quote.send">Send on WhatsApp</span>
         </a>
+        <p class="ooh" hidden data-i18n="ooh.msg">Write to us now: we reply first thing on the next business day (Colombia time).</p>
       </form>
     </div>
   </section>
@@ -2049,6 +2047,7 @@ Armenia, Quindío — Colombia</span>
         <div class="rule"></div>
         <span class="eyebrow" data-i18n="contact.eyebrow">Let's talk</span>
         <h2 data-i18n="contact.title">Contact the engineer</h2>
+        <p class="ooh" hidden data-i18n="ooh.msg">Write to us now: we reply first thing on the next business day (Colombia time).</p>
         <p data-i18n="contact.sub">Reach us on WhatsApp, by phone or email. If you prefer, use the form and we will reply within 24 business hours.</p>
       </div>
 
@@ -2230,6 +2229,87 @@ Armenia, Quindío — Colombia</li>
   <span>WhatsApp</span>
 </a>
 
+<!-- ============ Barra de contacto del teléfono ============ -->
+<!-- Solo por debajo de 768 px. Reemplaza al botón flotante (que en el teléfono se
+     oculta) y el cuerpo reserva su alto al final para no tapar el pie. -->
+<div class="mbar">
+  <a class="mbar__wa" href="https://wa.me/573046557120?text=Hello%20YU%20Constructora%2C%20I%20am%20writing%20from%20your%20website.%0A%0A%5BYU-WEB%5D%0A%0AI%20have%20a%20project%20and%20would%20like%20to%20request%20a%20quote." data-wa="quote" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+  <a class="mbar__call" href="tel:+573046557120"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="mbar.call">Call</span></a>
+</div>
+
+<!-- ============ Agendar visita técnica ============ -->
+<!-- <dialog> nativo: atrapa el foco, Escape lo cierra y devuelve el foco al botón.
+     Arma un mensaje de WhatsApp como el cotizador; no envía datos a ningún servidor. -->
+<!-- visita -->
+<dialog class="dlg" id="visitDlg" aria-labelledby="visitTitle">
+  <form class="dlg__box quoter quoter--compact" id="visitForm" novalidate>
+    <div class="dlg__head">
+      <h2 id="visitTitle" data-i18n="visit.title">Book a site visit</h2>
+      <button type="button" class="dlg__x" data-dlg-close data-i18n-aria="a11y.close" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="dlg__sub" data-i18n="visit.sub">Free within Quindío. Choose two date options and we will confirm on WhatsApp.</p>
+    <div class="field-row">
+      <div class="field">
+        <label for="vCity" data-i18n="visit.city">Town</label>
+        <select id="vCity" required>
+          <option value="" data-i18n="quote.pick">Select…</option>
+          <option>Armenia</option>
+          <option>Calarcá</option>
+          <option>Circasia</option>
+          <option>Montenegro</option>
+          <option>Quimbaya</option>
+          <option>La Tebaida</option>
+          <option>Filandia</option>
+          <option>Salento</option>
+          <option>Córdoba</option>
+          <option>Buenavista</option>
+          <option>Pijao</option>
+          <option>Génova</option>
+          <option>Pereira</option>
+          <option>Dosquebradas</option>
+          <option>Santa Rosa de Cabal</option>
+          <option>Manizales</option>
+          <option value="otro" data-i18n="visit.cityOther">Another town</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="vType" data-i18n="quote.type">Project type</label>
+        <select id="vType" required>
+          <option value="" data-i18n="quote.pick">Select…</option>
+          <option value="1" data-i18n="quote.type1">New build</option>
+          <option value="8" data-i18n="quote.type8">Country house</option>
+          <option value="2" data-i18n="quote.type2">Remodelling</option>
+          <option value="6" data-i18n="quote.type6">Earthquake damage</option>
+          <option value="7" data-i18n="quote.type7">Small repair</option>
+          <option value="3" data-i18n="quote.type3">Infrastructure / networks</option>
+          <option value="4" data-i18n="quote.type4">Maintenance</option>
+          <option value="5" data-i18n="quote.type5">Consulting</option>
+        </select>
+      </div>
+    </div>
+    <fieldset class="dlg__slots">
+      <legend data-i18n="visit.slots">Two date and time options</legend>
+      <div class="field-row">
+        <div class="field"><label for="vD1" data-i18n="visit.date1">Option 1 · date</label><input type="date" id="vD1" required></div>
+        <div class="field"><label for="vT1" data-i18n="visit.slot">Time</label><select id="vT1"><option value="am" data-i18n="visit.am">Morning (8:00–12:00)</option><option value="pm" data-i18n="visit.pm">Afternoon (1:00–5:00 pm)</option></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="vD2" data-i18n="visit.date2">Option 2 · date</label><input type="date" id="vD2"></div>
+        <div class="field"><label for="vT2" data-i18n="visit.slot">Time</label><select id="vT2"><option value="am" data-i18n="visit.am">Morning (8:00–12:00)</option><option value="pm" data-i18n="visit.pm" selected>Afternoon (1:00–5:00 pm)</option></select></div>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="vName" data-i18n="quote.name">Your name</label>
+      <input type="text" id="vName" autocomplete="name" required>
+    </div>
+    <p class="form-status err" id="visitStatus" role="alert"></p>
+    <button type="submit" class="btn btn--brand btn--block"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="visit.send">Send request on WhatsApp</span></button>
+    <p class="ooh" hidden data-i18n="ooh.msg">Write to us now: we reply first thing on the next business day (Colombia time).</p>
+    <p class="note" data-i18n="visit.note">We confirm the visit on WhatsApp. Outside Quindío, the visit terms are agreed beforehand.</p>
+  </form>
+</dialog>
+<!-- /visita -->
+
 <button class="to-top" id="toTop" data-i18n-aria="a11y.top" aria-label="Back to top">
   <svg aria-hidden="true"><use href="#i-arrow-up"/></svg>
 </button>
@@ -2255,8 +2335,8 @@ Armenia, Quindío — Colombia</li>
 </div>
 <!-- /visor -->
 
-<script src="../assets/js/i18n.en.js?v=aa26fa08"></script>
-<script src="../assets/js/app.js?v=2979cc21"></script>
+<script src="../assets/js/i18n.en.js?v=5c4c8928"></script>
+<script src="../assets/js/app.js?v=aa978bbd"></script>
 <!-- analitica -->
 <script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3d774664bfcf4c329fcb0e9c4f75d5b7"}');document.body.appendChild(s);},2000);});</script>
 <!-- /analitica -->

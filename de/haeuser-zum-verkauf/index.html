@@ -51,7 +51,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/barlow-700-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/barlow-condensed-600-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/fonts.css?v=1833fdc5">
-<link rel="stylesheet" href="../../assets/css/styles.css?v=0bc7f29c">
+<link rel="stylesheet" href="../../assets/css/styles.css?v=9e0336b9">
 
 <!--
   Precarga de la siguiente página cuando el visitante muestra intención de ir
@@ -560,14 +560,95 @@ Armenia, Quindío — Kolumbien</li>
   <span>WhatsApp</span>
 </a>
 
+<!-- ============ Barra de contacto del teléfono ============ -->
+<!-- Solo por debajo de 768 px. Reemplaza al botón flotante (que en el teléfono se
+     oculta) y el cuerpo reserva su alto al final para no tapar el pie. -->
+<div class="mbar">
+  <a class="mbar__wa" href="https://wa.me/573113111669?text=Hallo%2C%20ich%20habe%20die%20H%C3%A4user%20zum%20Verkauf%20auf%20der%20Website%20von%20YU%20gesehen%20und%20h%C3%A4tte%20gern%20mehr%20Informationen.%0A%0A%5BYU-WEB-VENTAS%5D" data-wa="quote" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+  <a class="mbar__call" href="tel:+573113111669"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="mbar.call">Anrufen</span></a>
+</div>
+
+<!-- ============ Agendar visita técnica ============ -->
+<!-- <dialog> nativo: atrapa el foco, Escape lo cierra y devuelve el foco al botón.
+     Arma un mensaje de WhatsApp como el cotizador; no envía datos a ningún servidor. -->
+<!-- visita -->
+<dialog class="dlg" id="visitDlg" aria-labelledby="visitTitle">
+  <form class="dlg__box quoter quoter--compact" id="visitForm" novalidate>
+    <div class="dlg__head">
+      <h2 id="visitTitle" data-i18n="visit.title">Besichtigung vereinbaren</h2>
+      <button type="button" class="dlg__x" data-dlg-close data-i18n-aria="a11y.close" aria-label="Schließen"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="dlg__sub" data-i18n="visit.sub">Kostenlos im Quindío. Wählen Sie zwei Terminoptionen, wir bestätigen per WhatsApp.</p>
+    <div class="field-row">
+      <div class="field">
+        <label for="vCity" data-i18n="visit.city">Gemeinde</label>
+        <select id="vCity" required>
+          <option value="" data-i18n="quote.pick">Bitte wählen…</option>
+          <option>Armenia</option>
+          <option>Calarcá</option>
+          <option>Circasia</option>
+          <option>Montenegro</option>
+          <option>Quimbaya</option>
+          <option>La Tebaida</option>
+          <option>Filandia</option>
+          <option>Salento</option>
+          <option>Córdoba</option>
+          <option>Buenavista</option>
+          <option>Pijao</option>
+          <option>Génova</option>
+          <option>Pereira</option>
+          <option>Dosquebradas</option>
+          <option>Santa Rosa de Cabal</option>
+          <option>Manizales</option>
+          <option value="otro" data-i18n="visit.cityOther">Andere Gemeinde</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="vType" data-i18n="quote.type">Art des Projekts</label>
+        <select id="vType" required>
+          <option value="" data-i18n="quote.pick">Bitte wählen…</option>
+          <option value="1" data-i18n="quote.type1">Neubau</option>
+          <option value="8" data-i18n="quote.type8">Landhaus</option>
+          <option value="2" data-i18n="quote.type2">Umbau</option>
+          <option value="6" data-i18n="quote.type6">Erdbebenschaden</option>
+          <option value="7" data-i18n="quote.type7">Kleine Reparatur</option>
+          <option value="3" data-i18n="quote.type3">Infrastruktur / Netze</option>
+          <option value="4" data-i18n="quote.type4">Instandhaltung</option>
+          <option value="5" data-i18n="quote.type5">Beratung</option>
+        </select>
+      </div>
+    </div>
+    <fieldset class="dlg__slots">
+      <legend data-i18n="visit.slots">Zwei Termin- und Zeitoptionen</legend>
+      <div class="field-row">
+        <div class="field"><label for="vD1" data-i18n="visit.date1">Option 1 · Datum</label><input type="date" id="vD1" required></div>
+        <div class="field"><label for="vT1" data-i18n="visit.slot">Zeitfenster</label><select id="vT1"><option value="am" data-i18n="visit.am">Vormittag (8–12 Uhr)</option><option value="pm" data-i18n="visit.pm">Nachmittag (13–17 Uhr)</option></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="vD2" data-i18n="visit.date2">Option 2 · Datum</label><input type="date" id="vD2"></div>
+        <div class="field"><label for="vT2" data-i18n="visit.slot">Zeitfenster</label><select id="vT2"><option value="am" data-i18n="visit.am">Vormittag (8–12 Uhr)</option><option value="pm" data-i18n="visit.pm" selected>Nachmittag (13–17 Uhr)</option></select></div>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="vName" data-i18n="quote.name">Ihr Name</label>
+      <input type="text" id="vName" autocomplete="name" required>
+    </div>
+    <p class="form-status err" id="visitStatus" role="alert"></p>
+    <button type="submit" class="btn btn--brand btn--block"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="visit.send">Anfrage per WhatsApp senden</span></button>
+    <p class="ooh" hidden data-i18n="ooh.msg">Schreiben Sie uns jetzt: Wir antworten gleich am Morgen des nächsten Werktags (kolumbianische Zeit).</p>
+    <p class="note" data-i18n="visit.note">Wir bestätigen den Termin per WhatsApp. Außerhalb des Quindío werden die Bedingungen vorher vereinbart.</p>
+  </form>
+</dialog>
+<!-- /visita -->
+
 <button class="to-top" id="toTop" data-i18n-aria="a11y.top" aria-label="Nach oben">
   <svg aria-hidden="true"><use href="#i-arrow-up"/></svg>
 </button>
 
 <!-- ============ Visor de galería ============ -->
 
-<script src="../../assets/js/i18n.de.js?v=6cb3a10d"></script>
-<script src="../../assets/js/app.js?v=2979cc21"></script>
+<script src="../../assets/js/i18n.de.js?v=70847fa7"></script>
+<script src="../../assets/js/app.js?v=aa978bbd"></script>
 <!-- analitica -->
 <script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3d774664bfcf4c329fcb0e9c4f75d5b7"}');document.body.appendChild(s);},2000);});</script>
 <!-- /analitica -->
