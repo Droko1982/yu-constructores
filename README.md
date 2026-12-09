@@ -13,7 +13,7 @@ infraestructura con sede en Armenia, Quindío, Colombia.
 |---|---|
 | **Diseño** | Modo oscuro por defecto + modo claro, paleta tomada del logotipo oficial (ámbar `#f5a302` sobre carbón `#12161a`), tipografía Barlow / Barlow Condensed |
 | **Idiomas** | Español (`/`), Inglés (`/en/`), Portugués (`/pt/`), Francés (`/fr/`) y Alemán (`/de/`) — **páginas estáticas independientes**, no traducción por JavaScript, para que cada idioma se indexe con su propio HTML, `<title>`, descripción y datos estructurados |
-| **Tamaño** | **165 páginas** indexables: portada, 11 servicios, 5 guías, 9 obras, casas en venta (página general y una por casa), cobertura, Pereira, política de datos y términos y condiciones, cada una en los cinco idiomas |
+| **Tamaño** | **185 páginas** indexables: portada, 11 servicios, 5 guías, 9 obras, casas en venta (página general y una por casa), cobertura, Pereira, política de datos y términos y condiciones, cada una en los cinco idiomas, y 10 páginas por municipio en español e inglés |
 | **Contenido** | Héroe con carrusel de obra real, franja de atención post-sismo, 10 servicios (6 con página propia), 9 obras con página y galería completa (41 fotografías), proceso de 5 etapas, cobertura por municipios, 6 diferenciadores, cotizador rápido, 11 preguntas frecuentes, contacto |
 | **Captación** | Botón flotante de WhatsApp, cotizador que arma el mensaje listo para enviar, formulario de contacto por FormSubmit con casilla de autorización de datos, y triaje por fotografía en WhatsApp para daños de sismo y arreglos pequeños |
 | **SEO** | Datos estructurados `GeneralContractor` + `WebSite` + `WebPage` + `ItemList` + `FAQPage` + `Service` + `CreativeWork` por obra + `BreadcrumbList` en cada página secundaria. `sitemap.xml` con `hreflang`, prioridad por tipo de página y las fotografías de cada obra, `robots.txt`, Open Graph con **imagen propia por página** (la obra o el servicio que se comparte, no la genérica), Twitter Cards. `areaServed` con la región, los cuatro departamentos y quince municipios. Coordenadas `geo` de la sede, `Article` con fecha en las guías y `llms.txt` para los asistentes de IA |
@@ -92,7 +92,7 @@ yu-constructores/
 node tools/check.js
 ```
 
-Recorre las 165 páginas y falla con código 1 si encuentra algo. Comprueba recursos y
+Recorre las 185 páginas y falla con código 1 si encuentra algo. Comprueba recursos y
 enlaces rotos, `data-page` sin resolver, anclas sin destino —también las que apuntan
 dentro de la propia página—, marcado mal anidado, títulos o descripciones duplicados o
 demasiado largos, imágenes sin `alt`, `hreflang` que no se autorreferencia, JSON-LD
@@ -164,6 +164,78 @@ identificador y la ruta se resuelve sola:
 ```html
 <a href="#" data-page="mi-pagina">Ver la página</a>
 ```
+
+## Captación, velocidad y SEO local · 8 de diciembre de 2026
+
+Siete fases, un commit por fase, con un objetivo: más contactos de clientes y poder medirlos.
+
+### Dónde se configura cada cosa
+
+Todo dato de la empresa que cambia con el tiempo vive en `tools/config/`. El generador lo
+lee al compilar, y **un campo vacío no se publica**: el sitio nunca muestra un marcador sin
+dato.
+
+| Archivo | Qué controla |
+|---|---|
+| `tools/config/reviews.json` | Calificación, número y mes de las reseñas de Google. Sale en el héroe y en «Reseñas», en los cinco idiomas. **No** va al JSON-LD como `AggregateRating` |
+| `tools/config/site.json` | Hasta cuándo se ve la franja del sismo (`sismoBannerUntil`), matrícula COPNIA y foto del ingeniero |
+| `tools/config/costos.json` | Valores por m² de la calculadora, `[mínimo, máximo]` por tipo de obra y acabado, y factor por municipio. Con 0 la calculadora dice «en configuración» |
+| `tools/config/media.json` | ID de YouTube del video vertical de cada obra |
+| `assets/js/app.js` → `META_PIXEL_ID`, `ADS_ENABLED` | Meta Pixel y consentimiento de publicidad. Ver `docs/medicion.md` |
+
+Tras cambiar cualquiera: `node tools/build-i18n.js && node tools/check.js`.
+
+### Qué se añadió
+
+- **Medición** (ver `docs/medicion.md`):
+  - un único evento `generate_lead` con `method`, `lead_location` y `project_type`;
+  - el origen de la visita en `sessionStorage`, que viaja al final del WhatsApp
+    (`[origen: google/cpc · campaña · página]`) y en campos ocultos del formulario;
+  - Consent Mode v2 con aviso de cookies en cinco idiomas;
+  - `gtag.js` y Cloudflare Insights cargan después del `load`.
+- **Velocidad**:
+  - héroes en AVIF + WebP a 640, 960, 1280 y 1920 px;
+  - la foto que entra en el carrusel ya no se mide como LCP;
+  - `content-visibility` en las secciones bajo el pliegue;
+  - precarga de las fuentes que se ven al entrar;
+  - `width` y `height` en todas las fotos generadas.
+- **Portada**:
+  - héroe orientado al cliente local;
+  - modal «Agendar visita técnica»;
+  - barra fija de WhatsApp y Llamar en el teléfono;
+  - franja del sismo compacta y con caducidad;
+  - aviso fuera de horario.
+- **Calculadora de costo** en la portada, en la guía de costos, en tres servicios (con
+  «¿Cuánto cuesta?») y en las páginas locales.
+- **Confianza**:
+  - franja «Han confiado en nosotros»;
+  - foto y matrícula del ingeniero, solo cuando haya datos;
+  - en cada obra, comparador antes/después, video con fachada y «Dejar una reseña».
+- **SEO local**:
+  - diez páginas por municipio, en español e inglés (`langs: ['es', 'en']` en `PAGES`);
+  - `FAQPage` en cada página con preguntas;
+  - bloque «Siga leyendo» con enlaces internos (mapa `RELATED` en el generador);
+  - `lastmod` real desde git.
+- **Formularios**:
+  - validación accesible con el error bajo cada campo;
+  - rescate por WhatsApp con forma de botón;
+  - guías para quien «solo está explorando».
+
+El sitio pasa de 165 a **185 páginas**.
+
+### Páginas con idiomas parciales
+
+Una página puede declarar `langs` en `PAGES`. El hreflang y el sitemap solo listan las
+versiones que existen. Los enlaces `data-page` desde un idioma sin versión llevan a la
+inglesa, y si tampoco existe, a la española. Los comentarios `<!-- TODO-YU: … -->` de
+`tools/pages/` son notas para la empresa: el generador los quita del HTML publicado.
+
+### Medir la velocidad en esta máquina
+
+Esta computadora es lenta para Lighthouse (`benchmarkIndex` ≈ 500). Con la ralentización
+por defecto (CPU ×4) los resultados varían de una pasada a otra en varios segundos. Para
+comparar, use `--throttling.cpuSlowdownMultiplier=1.3`, que es la calibración que recomienda
+Lighthouse para ese índice, o mejor aún PageSpeed Insights sobre el sitio publicado.
 
 ## Atención por el sismo del 10 de agosto de 2026
 
