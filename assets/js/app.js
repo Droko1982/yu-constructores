@@ -238,13 +238,19 @@
     Con ahorro de datos o con red 2G no arranca solo; los puntos siguen ahí
     para quien quiera pasar las fotos a mano.
   */
-  if (heroImgs.length > 1) {
+  /*
+    Diciembre de 2026: la primera foto se queda 6 s completos después del load
+    (antes, 0,6 s). Ese medio segundo ponía a bajar la segunda foto mientras el
+    teléfono aún terminaba de pintar, y Lighthouse la medía como LCP. Con
+    movimiento reducido no hay pase automático: solo los puntos.
+  */
+  if (heroImgs.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var con = navigator.connection;
     var ahorra = con && (con.saveData || /(^|-)2g$/.test(con.effectiveType || ''));
     if (!ahorra) {
       var arranca = function () { idle(function () { heroGo(1); heroPlay(); }); };
-      if (document.readyState === 'complete') setTimeout(arranca, 600);
-      else window.addEventListener('load', function () { setTimeout(arranca, 600); });
+      if (document.readyState === 'complete') setTimeout(arranca, 6000);
+      else window.addEventListener('load', function () { setTimeout(arranca, 6000); });
     }
   }
 
@@ -742,7 +748,7 @@
   if (contactForm) {
     // Los campos ocultos llevan el origen también si alguien envía el
     // formulario sin JavaScript (FormSubmit acepta el envío clásico).
-    $('input[data-origin]', contactForm).forEach(function (i) {
+    $$('input[data-origin]', contactForm).forEach(function (i) {
       i.value = i.name === 'origen' ? originLabel() : (origin[i.getAttribute('data-origin')] || '');
     });
     contactForm.addEventListener('submit', function (e) {
@@ -947,7 +953,9 @@
     });
     revTrack.addEventListener('scroll', revSync, { passive: true });
     window.addEventListener('resize', revSync);
-    revSync();
+    /* Medir anchos al arrancar forzaba una maquetación completa de la página en
+       pleno arranque; las flechas pueden esperar a que el navegador esté libre. */
+    idle(revSync);
   }
 
   /* ------------------------------------- Botón de WhatsApp junto al pie --

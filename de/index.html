@@ -45,11 +45,15 @@
 <link rel="apple-touch-icon" href="../assets/img/brand/logo-180.png">
 <link rel="manifest" href="../site.webmanifest">
 
-<link rel="preload" as="image" type="image/webp" href="../assets/img/brand/hero-1-1280.webp" imagesizes="100vw" imagesrcset="../assets/img/brand/hero-1-768.webp 768w, ../assets/img/brand/hero-1-1280.webp 1280w, ../assets/img/brand/hero-1-1920.webp 1920w" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" imagesrcset="../assets/img/brand/hero-1-640.avif 640w, ../assets/img/brand/hero-1-960.avif 960w, ../assets/img/brand/hero-1-1280.avif 1280w, ../assets/img/brand/hero-1-1920.avif 1920w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-400-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-condensed-700-latin.woff2" crossorigin>
+<!-- 12/2026: también las dos que se ven sin desplazarse (botones y antetítulos).
+     Llegaban entre 1,5 y 3 s después y cada una obligaba a maquetar la página entera. -->
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-700-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/barlow-condensed-600-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/fonts.css?v=1833fdc5">
-<link rel="stylesheet" href="../assets/css/styles.css?v=06a19cc8">
+<link rel="stylesheet" href="../assets/css/styles.css?v=0bc7f29c">
 
 <!--
   Precarga de la siguiente página cuando el visitante muestra intención de ir
@@ -764,7 +768,7 @@
       "about": {
         "@id": "https://yuconstructora.com/#organizacion"
       },
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-09",
       "primaryImageOfPage": "https://yuconstructora.com/assets/img/brand/og-image.jpg"
     },
     {
@@ -1198,24 +1202,31 @@ addEventListener('load',function(){setTimeout(load,3000);});
   <!-- ============ Héroe ============ -->
   <section class="hero" id="inicio">
     <!-- El héroe ocupa el ancho de la ventana: srcset deja que cada dispositivo
-         baje la anchura que le sirve. Un teléfono pide 768 px (82 KB) en lugar
-         de los 1920 px (439 KB) del JPEG. El .jpg queda de respaldo. -->
+         baje la anchura que le sirve, primero en AVIF y si no en WebP; el .jpg
+         queda de respaldo. Solo la primera foto se pide al cargar (con
+         fetchpriority alta y el mismo srcset/sizes que el preload del <head>);
+         las otras tres esperan en data-srcset hasta que el carrusel las pide.
+         Una foto del héroe en un teléfono: 17–36 KB en AVIF. -->
     <div class="hero__media" aria-hidden="true">
       <picture>
-        <source type="image/webp" sizes="100vw" srcset="../assets/img/brand/hero-1-768.webp 768w, ../assets/img/brand/hero-1-1280.webp 1280w, ../assets/img/brand/hero-1-1920.webp 1920w">
-        <img src="../assets/img/brand/hero-1.jpg" class="is-active" alt="" fetchpriority="high" width="1920" height="1080">
+        <source type="image/avif" sizes="100vw" srcset="../assets/img/brand/hero-1-640.avif 640w, ../assets/img/brand/hero-1-960.avif 960w, ../assets/img/brand/hero-1-1280.avif 1280w, ../assets/img/brand/hero-1-1920.avif 1920w">
+        <source type="image/webp" sizes="100vw" srcset="../assets/img/brand/hero-1-640.webp 640w, ../assets/img/brand/hero-1-960.webp 960w, ../assets/img/brand/hero-1-1280.webp 1280w, ../assets/img/brand/hero-1-1920.webp 1920w">
+        <img src="../assets/img/brand/hero-1.jpg" class="is-active" alt="" fetchpriority="high" decoding="async" width="1920" height="1080">
       </picture>
       <picture>
-        <source type="image/webp" sizes="100vw" data-srcset="../assets/img/brand/hero-2-768.webp 768w, ../assets/img/brand/hero-2-1280.webp 1280w, ../assets/img/brand/hero-2-1920.webp 1920w">
-        <img data-src="../assets/img/brand/hero-2.jpg" alt="" width="1920" height="1080">
+        <source type="image/avif" sizes="100vw" data-srcset="../assets/img/brand/hero-2-640.avif 640w, ../assets/img/brand/hero-2-960.avif 960w, ../assets/img/brand/hero-2-1280.avif 1280w, ../assets/img/brand/hero-2-1920.avif 1920w">
+        <source type="image/webp" sizes="100vw" data-srcset="../assets/img/brand/hero-2-640.webp 640w, ../assets/img/brand/hero-2-960.webp 960w, ../assets/img/brand/hero-2-1280.webp 1280w, ../assets/img/brand/hero-2-1920.webp 1920w">
+        <img data-src="../assets/img/brand/hero-2.jpg" alt="" decoding="async" width="1920" height="1080">
       </picture>
       <picture>
-        <source type="image/webp" sizes="100vw" data-srcset="../assets/img/brand/hero-3-768.webp 768w, ../assets/img/brand/hero-3-1280.webp 1280w, ../assets/img/brand/hero-3-1920.webp 1920w">
-        <img data-src="../assets/img/brand/hero-3.jpg" alt="" width="1920" height="1080">
+        <source type="image/avif" sizes="100vw" data-srcset="../assets/img/brand/hero-3-640.avif 640w, ../assets/img/brand/hero-3-960.avif 960w, ../assets/img/brand/hero-3-1280.avif 1280w, ../assets/img/brand/hero-3-1920.avif 1920w">
+        <source type="image/webp" sizes="100vw" data-srcset="../assets/img/brand/hero-3-640.webp 640w, ../assets/img/brand/hero-3-960.webp 960w, ../assets/img/brand/hero-3-1280.webp 1280w, ../assets/img/brand/hero-3-1920.webp 1920w">
+        <img data-src="../assets/img/brand/hero-3.jpg" alt="" decoding="async" width="1920" height="1080">
       </picture>
       <picture>
-        <source type="image/webp" sizes="100vw" data-srcset="../assets/img/brand/hero-4-768.webp 768w, ../assets/img/brand/hero-4-1280.webp 1280w, ../assets/img/brand/hero-4-1920.webp 1920w">
-        <img data-src="../assets/img/brand/hero-4.jpg" alt="" width="1920" height="1080">
+        <source type="image/avif" sizes="100vw" data-srcset="../assets/img/brand/hero-4-640.avif 640w, ../assets/img/brand/hero-4-960.avif 960w, ../assets/img/brand/hero-4-1280.avif 1280w, ../assets/img/brand/hero-4-1920.avif 1920w">
+        <source type="image/webp" sizes="100vw" data-srcset="../assets/img/brand/hero-4-640.webp 640w, ../assets/img/brand/hero-4-960.webp 960w, ../assets/img/brand/hero-4-1280.webp 1280w, ../assets/img/brand/hero-4-1920.webp 1920w">
+        <img data-src="../assets/img/brand/hero-4.jpg" alt="" decoding="async" width="1920" height="1080">
       </picture>
     </div>
 
@@ -2245,7 +2256,7 @@ Armenia, Quindío — Kolumbien</li>
 <!-- /visor -->
 
 <script src="../assets/js/i18n.de.js?v=6cb3a10d"></script>
-<script src="../assets/js/app.js?v=2fdcd746"></script>
+<script src="../assets/js/app.js?v=2979cc21"></script>
 <!-- analitica -->
 <script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3d774664bfcf4c329fcb0e9c4f75d5b7"}');document.body.appendChild(s);},2000);});</script>
 <!-- /analitica -->

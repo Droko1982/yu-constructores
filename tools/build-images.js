@@ -61,7 +61,14 @@ const FORCE = process.argv.includes('--force');
    · galería   — se abre bajo demanda en el visor, no afecta a la primera carga
 */
 const RULES = [
-  { test: /brand[/\\]hero-\d+\.jpe?g$/i, widths: [768, 1280, 1920] },
+  /* Héroes (12/2026): cuatro anchuras para que cada pantalla baje la suya
+     (640 un teléfono sencillo, 960 uno de gama media, 1280 uno de 3x o una
+     tableta, 1920 el escritorio) y además AVIF, que pesa bastante menos que
+     WebP con la misma calidad visible. Calidad más baja que el resto del sitio:
+     la foto va detrás de un velo oscuro al 50–94 %, y ahí la compresión no se
+     nota. Meta: menos de 200 KB por archivo. */
+  { test: /brand[/\\]hero-\d+\.jpe?g$/i, widths: [640, 960, 1280, 1920], quality: 62, avif: 48,
+    soften: 0.8, maxBytes: 200 * 1024 },
   { test: /brand[/\\]nosotros\.jpe?g$/i, widths: [640, 1200] },
   { test: /-thumb\.jpe?g$/i, widths: [450, 900] },
   /* Fotos de obra: 640 para la rejilla de la página de proyecto, 1280 para el
@@ -109,6 +116,24 @@ function fresh(src, dest) {
   return !FORCE && fs.existsSync(dest) && fs.statSync(dest).mtimeMs >= fs.statSync(src).mtimeMs;
 }
 
+/* Codifica una variante. soften: desenfoque leve que quita el ruido fino (el
+   pasto de una ladera, la grava) que es lo que más pesa y lo que menos se ve
+   detrás del velo del héroe. maxBytes: si el archivo se pasa, se baja la
+   calidad de 6 en 6 hasta caber o llegar a 40. */
+async function encode(src, w, rule, fmt, dest) {
+  let q = fmt === 'avif' ? rule.avif : (rule.quality || QUALITY);
+  for (;;) {
+    let img = sharp(src).resize({ width: w, withoutEnlargement: true });
+    if (rule.soften) img = img.blur(rule.soften);
+    const buf = await (fmt === 'avif' ? img.avif({ quality: q, effort: 6 }) : img.webp({ quality: q, effort: 6 })).toBuffer();
+    if (!rule.maxBytes || buf.length <= rule.maxBytes || q - 6 < (fmt === 'avif' ? 30 : 40)) {
+      fs.writeFileSync(dest, buf);
+      return;
+    }
+    q -= 6;
+  }
+}
+
 const kb = (n) => (n / 1024).toFixed(0).padStart(5) + ' KB';
 const mb = (n) => (n / 1024 / 1024).toFixed(2) + ' MB';
 
@@ -153,11 +178,20 @@ const mb = (n) => (n / 1024 / 1024).toFixed(2) + ' MB';
       if (fresh(src, dest)) {
         kept++;
       } else {
-        await sharp(src).resize({ width: w, withoutEnlargement: true })
-          .webp({ quality: QUALITY, effort: 6 }).toFile(dest);
+        await encode(src, w, rule, 'webp', dest);
         built++;
       }
       made.push({ w, bytes: fs.statSync(dest).size });
+      if (rule.avif) {
+        const destA = path.join(ROOT, base + '-' + w + '.avif');
+        if (fresh(src, destA)) {
+          kept++;
+        } else {
+          await encode(src, w, rule, 'avif', destA);
+          built++;
+        }
+        made.push({ w: w + ' avif', bytes: fs.statSync(destA).size });
+      }
     }
 
     smallestWebp += made[0].bytes;

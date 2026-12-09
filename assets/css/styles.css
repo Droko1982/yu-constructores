@@ -120,7 +120,10 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
-p { margin: 0; text-wrap: pretty; }
+p { margin: 0; }
+/* text-wrap: pretty solo donde se lee de cerca: en todos los párrafos obligaba a
+   Chrome a recalcular los cortes de línea de cientos de bloques en cada maquetación. */
+.hero__sub, .section-head p, .legal > p { text-wrap: pretty; }
 
 :focus-visible {
   outline: 3px solid var(--brand-ink);
@@ -464,6 +467,7 @@ p { margin: 0; text-wrap: pretty; }
 .project__more {
   display: inline-block;
   margin-top: .7rem;
+  padding-block: .2rem; /* zona táctil de 24 px como mínimo (WCAG 2.5.8) */
   font-family: var(--font-display);
   font-size: .8rem;
   font-weight: 700;
@@ -567,9 +571,12 @@ p { margin: 0; text-wrap: pretty; }
   object-fit: cover;
   opacity: 0;
   transition: opacity 1.4s var(--ease), transform 9s linear;
-  transform: scale(1.06);
+  /* El zoom va de 1 a 1,04 sobre la foto activa, no de 1,06 a 1 sobre la que
+     entra: así la foto entrante nunca se pinta más grande que la anterior y
+     Chrome no la cuenta como un LCP nuevo (pasaba: la 2.ª foto era el LCP). */
+  transform: scale(1);
 }
-.hero__media img.is-active { opacity: 1; transform: scale(1); }
+.hero__media img.is-active { opacity: 1; transform: scale(1.04); }
 .hero::before {
   content: '';
   position: absolute; inset: 0;
@@ -1553,6 +1560,7 @@ a.contact-item:hover { border-color: var(--brand); transform: translateX(4px); }
     transition-duration: .001ms !important;
   }
   .reveal { opacity: 1; transform: none; }
+  .hero__media img, .hero__media img.is-active { transform: none; }
 }
 
 @media print {
@@ -2035,10 +2043,21 @@ a.trust__item:hover { border-color: var(--brand); transform: translateY(-3px); }
 .ck .btn--sm { padding: .55rem 1rem; }
 .footer__ck {
   border: 0; background: none; padding: 0; color: inherit; font: inherit;
-  font-size: .76rem; text-decoration: none; cursor: pointer; opacity: .85;
+  font-size: .76rem; text-decoration: none; cursor: pointer; min-height: 24px;
 }
-.footer__ck:hover { color: var(--brand-ink); text-decoration: underline; opacity: 1; }
+.footer__ck:hover { color: var(--brand-ink); text-decoration: underline; }
 @media (max-width: 768px) {
   .ck { left: 12px; right: 12px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
 @media print { .ck { display: none; } }
+
+/* Rendimiento (12/2026): las secciones fuera de la pantalla no se maquetan ni se
+   pintan hasta acercarse. La portada mide unos 14.800 px y el estilo y la
+   maquetación eran el mayor gasto del hilo principal en un teléfono. «auto»
+   recuerda la altura real una vez vista, así que las anclas no saltan. */
+@supports (content-visibility: auto) {
+  main > .section:not(:first-child) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+}
+@media print {
+  main > .section { content-visibility: visible; }
+}
