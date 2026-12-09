@@ -1,0 +1,17 @@
+{
+  "_TODO-YU": "Valores por m² en pesos colombianos (COP), [mínimo, máximo], firmados por el ingeniero y con fecha en «updated». Mientras un valor sea 0 la calculadora muestra «en configuración» y las páginas de servicio dicen que los rangos se están actualizando. NO se inventan cifras: llenar solo con datos reales de la empresa.",
+  "updated": "",
+  "types": {
+    "casa_nueva":     { "basico": [0, 0], "medio": [0, 0], "alto": [0, 0] },
+    "casa_campestre": { "basico": [0, 0], "medio": [0, 0], "alto": [0, 0] },
+    "segundo_piso":   { "basico": [0, 0], "medio": [0, 0], "alto": [0, 0] },
+    "remodelacion":   { "basico": [0, 0], "medio": [0, 0], "alto": [0, 0] },
+    "sismo":          { "basico": [0, 0], "medio": [0, 0], "alto": [0, 0] }
+  },
+  "_municipios": "Factor de ajuste por municipio sobre el valor por m² (1 = sin ajuste; 1.08 = 8 % más, por transporte o acceso). TODO-YU: confirmar si algún municipio lleva ajuste.",
+  "municipios": {
+    "Armenia": 1, "Calarcá": 1, "Circasia": 1, "Montenegro": 1, "Quimbaya": 1, "La Tebaida": 1,
+    "Filandia": 1, "Salento": 1, "Córdoba": 1, "Buenavista": 1, "Pijao": 1, "Génova": 1,
+    "Pereira": 1, "Dosquebradas": 1, "Santa Rosa de Cabal": 1, "Manizales": 1, "otro": 1
+  }
+}

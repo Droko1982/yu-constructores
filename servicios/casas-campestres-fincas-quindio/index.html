@@ -51,7 +51,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/barlow-700-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/barlow-condensed-600-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/fonts.css?v=1833fdc5">
-<link rel="stylesheet" href="../../assets/css/styles.css?v=9e0336b9">
+<link rel="stylesheet" href="../../assets/css/styles.css?v=1a977326">
 
 <!--
   Precarga de la siguiente página cuando el visitante muestra intención de ir
@@ -466,6 +466,73 @@ addEventListener('load',function(){setTimeout(load,3000);});
         <a href="../../guia-construir-en-colombia-extranjeros/" data-page="extranjeros">guía para extranjeros</a>.
       </p>
 
+      <div class="cost">
+    <h2>¿Cuánto cuesta?</h2>
+    <p>Rangos orientativos por metro cuadrado según el nivel de acabados. El valor final depende del terreno, el diseño y los estudios, y se fija por escrito después de la visita técnica.</p>
+    <p class="note">Estamos actualizando estos rangos. Mientras tanto, la calculadora de abajo o un mensaje por WhatsApp le dan una primera cifra.</p>
+  </div>
+  <div class="calc" id="calculadora-obra" data-lead-loc="calculadora" data-calc="{&quot;types&quot;:{&quot;casa_nueva&quot;:{&quot;basico&quot;:[0,0],&quot;medio&quot;:[0,0],&quot;alto&quot;:[0,0]},&quot;casa_campestre&quot;:{&quot;basico&quot;:[0,0],&quot;medio&quot;:[0,0],&quot;alto&quot;:[0,0]},&quot;segundo_piso&quot;:{&quot;basico&quot;:[0,0],&quot;medio&quot;:[0,0],&quot;alto&quot;:[0,0]},&quot;remodelacion&quot;:{&quot;basico&quot;:[0,0],&quot;medio&quot;:[0,0],&quot;alto&quot;:[0,0]},&quot;sismo&quot;:{&quot;basico&quot;:[0,0],&quot;medio&quot;:[0,0],&quot;alto&quot;:[0,0]}},&quot;m&quot;:{&quot;Armenia&quot;:1,&quot;Calarcá&quot;:1,&quot;Circasia&quot;:1,&quot;Montenegro&quot;:1,&quot;Quimbaya&quot;:1,&quot;La Tebaida&quot;:1,&quot;Filandia&quot;:1,&quot;Salento&quot;:1,&quot;Córdoba&quot;:1,&quot;Buenavista&quot;:1,&quot;Pijao&quot;:1,&quot;Génova&quot;:1,&quot;Pereira&quot;:1,&quot;Dosquebradas&quot;:1,&quot;Santa Rosa de Cabal&quot;:1,&quot;Manizales&quot;:1,&quot;otro&quot;:1}}">
+  <div class="calc__head">
+    <span class="eyebrow" data-i18n="calc.eyebrow">Estimado orientativo</span>
+    <h2 data-i18n="calc.title">Calcule un estimado de su obra</h2>
+    <p data-i18n="calc.sub">Elija el tipo de obra, el área y el nivel de acabados y vea un rango de costo en pesos. Para quien todavía está decidiendo: sin datos personales y sin compromiso.</p>
+  </div>
+  <form class="calc__form quoter quoter--compact" novalidate>
+    <div class="field-row">
+      <div class="field">
+        <label for="calcType" data-i18n="calc.type">Tipo de obra</label>
+        <select id="calcType" name="tipo">
+          <option value="casa_nueva" data-i18n="calc.t.casa_nueva">Casa nueva</option>
+          <option value="casa_campestre" selected data-i18n="calc.t.casa_campestre">Casa campestre</option>
+          <option value="segundo_piso" data-i18n="calc.t.segundo_piso">Segundo piso o ampliación</option>
+          <option value="remodelacion" data-i18n="calc.t.remodelacion">Remodelación</option>
+          <option value="sismo" data-i18n="calc.t.sismo">Reparación por sismo</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="calcM2" data-i18n="calc.m2">Área (m²)</label>
+        <input type="number" id="calcM2" name="m2" min="10" max="5000" step="1" inputmode="numeric" placeholder="Ej.: 120" data-i18n-ph="calc.m2Ph">
+      </div>
+    </div>
+    <fieldset class="field">
+      <legend data-i18n="calc.finish">Nivel de acabados</legend>
+      <div class="pills">
+        <input type="radio" name="acab" id="calcF0" value="basico"><label for="calcF0" data-i18n="calc.f.basico">Básico</label>
+        <input type="radio" name="acab" id="calcF1" value="medio" checked><label for="calcF1" data-i18n="calc.f.medio">Medio</label>
+        <input type="radio" name="acab" id="calcF2" value="alto"><label for="calcF2" data-i18n="calc.f.alto">Alto</label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="calcMun" data-i18n="calc.city">Municipio</label>
+      <select id="calcMun" name="mun">
+        <option>Armenia</option>
+        <option>Calarcá</option>
+        <option>Circasia</option>
+        <option>Montenegro</option>
+        <option>Quimbaya</option>
+        <option>La Tebaida</option>
+        <option>Filandia</option>
+        <option>Salento</option>
+        <option>Córdoba</option>
+        <option>Buenavista</option>
+        <option>Pijao</option>
+        <option>Génova</option>
+        <option>Pereira</option>
+        <option>Dosquebradas</option>
+        <option>Santa Rosa de Cabal</option>
+        <option>Manizales</option>
+        <option value="otro" data-i18n="visit.cityOther">Otro municipio</option>
+      </select>
+    </div>
+    <div class="calc__out" role="status" aria-live="polite">
+      <span class="calc__label" data-i18n="calc.result">Rango estimado</span>
+      <strong class="calc__range">—</strong>
+      <p class="calc__note" data-i18n="calc.disclaimer">Estimado orientativo. La cotización formal se entrega por escrito tras la visita técnica.</p>
+    </div>
+    <a class="btn btn--brand btn--block" data-calc-send href="https://wa.me/573046557120?text=Hola%20YU%20Constructora%2C%20les%20escribo%20desde%20su%20p%C3%A1gina%20web.%0A%0A%5BYU-WEB%5D%0A%0ATengo%20un%20proyecto%20y%20quisiera%20solicitar%20una%20cotizaci%C3%B3n." data-wa="quote" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="calc.send">Recibir este estimado y revisarlo con el ingeniero</span></a>
+  </form>
+</div>
+
       <h2>Preguntas frecuentes</h2>
       <p><b>¿Construyen dentro de condominios campestres?</b><br>
         Sí. La Casa Chambery está en un condominio de Cerritos. Además de la licencia, en un
@@ -663,8 +730,8 @@ Armenia, Quindío — Colombia</li>
 
 <!-- ============ Visor de galería ============ -->
 
-<script src="../../assets/js/i18n.es.js?v=b590e5bb"></script>
-<script src="../../assets/js/app.js?v=aa978bbd"></script>
+<script src="../../assets/js/i18n.es.js?v=7f5c9174"></script>
+<script src="../../assets/js/app.js?v=90c13303"></script>
 <!-- analitica -->
 <script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3d774664bfcf4c329fcb0e9c4f75d5b7"}');document.body.appendChild(s);},2000);});</script>
 <!-- /analitica -->

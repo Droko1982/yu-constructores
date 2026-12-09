@@ -592,7 +592,8 @@
   /* Tipo de obra que se deduce del botón: data-wa dice el motivo del mensaje
      (sismo, menores, quote…); en páginas de servicio u obra, la propia página. */
   function projectType(a) {
-    var k = a.getAttribute('data-wa') || a.getAttribute('data-lead-type') || '';
+    // data-lead-type manda (la calculadora lo actualiza con el tipo elegido).
+    var k = a.getAttribute('data-lead-type') || a.getAttribute('data-wa') || '';
     if (k === 'servicio' || k === 'obra' || k === 'cobertura') return PAGE_ID;
     return k;
   }
@@ -630,7 +631,7 @@
       if (a.id === 'quoteSend') {
         trackLead('whatsapp', 'cotizador', { project_type: quoteType() });
       } else {
-        trackLead('whatsapp', where, { project_type: projectType(a) });
+        trackLead('whatsapp', where, { project_type: projectType(a), m2: a.getAttribute('data-m2') || '' });
       }
     } else if (href.indexOf('tel:') === 0) {
       trackLead('phone', where);
@@ -1097,6 +1098,63 @@
     }
   })();
 
+  /* ------------------------------------------------------ Calculadora --
+     Los valores por m² llegan en data-calc desde tools/config/costos.json.
+     Mientras un valor sea 0 muestra «en configuración»: nunca una cifra
+     inventada. El botón arma el WhatsApp con los datos y el rango. */
+  function initCalc() {
+    $$('.calc').forEach(function (box) {
+      var cfg;
+      try { cfg = JSON.parse(box.getAttribute('data-calc')); } catch (e) { return; }
+      var form = box.querySelector('form');
+      var out = box.querySelector('.calc__range');
+      var send = box.querySelector('[data-calc-send]');
+      if (!form || !out || !send) return;
+      var money = function (n) {
+        try {
+          return new Intl.NumberFormat(INTL_LOCALE[lang] || 'es-CO',
+            { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);
+        } catch (e) { return '$' + Math.round(n); }
+      };
+      // Redondeo a cifras que no aparenten una precisión que no hay.
+      var round = function (n) { var u = n >= 1e8 ? 1e6 : 1e5; return Math.round(n / u) * u; };
+      var label = function (sel) { var o = sel.options[sel.selectedIndex]; return o ? o.textContent.trim() : ''; };
+
+      function update() {
+        var type = form.tipo.value;
+        var m2 = parseFloat(form.m2.value);
+        var finEl = form.querySelector('input[name="acab"]:checked');
+        var fin = finEl ? finEl.value : 'medio';
+        var r = cfg.types[type] && cfg.types[type][fin];
+        var factor = cfg.m[form.mun.value] || 1;
+        var ready = !!(r && r[0] > 0 && r[1] >= r[0]);
+        var range = '';
+        if (!ready) out.textContent = t('calc.pending');
+        else if (!(m2 > 0)) out.textContent = t('calc.empty');
+        else {
+          range = money(round(m2 * r[0] * factor)) + ' – ' + money(round(m2 * r[1] * factor));
+          out.textContent = range;
+        }
+        box.classList.toggle('is-pending', !ready);
+
+        var finLabel = finEl ? (box.querySelector('label[for="' + finEl.id + '"]') || {}).textContent : '';
+        var lines = [t('calc.msgIntro'), '',
+          '• ' + t('calc.type') + ': ' + label(form.tipo)];
+        if (m2 > 0) lines.push('• ' + t('calc.m2') + ': ' + m2);
+        lines.push('• ' + t('calc.finish') + ': ' + (finLabel || fin));
+        lines.push('• ' + t('calc.city') + ': ' + label(form.mun));
+        if (range) lines.push('• ' + t('calc.msgRange') + ': ' + range);
+        send.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waText(lines.join('\n')));
+        send.setAttribute('data-lead-type', type);
+        send.setAttribute('data-m2', m2 > 0 ? String(m2) : '');
+      }
+      form.addEventListener('input', update);
+      form.addEventListener('change', update);
+      form.addEventListener('submit', function (e) { e.preventDefault(); });
+      update();
+    });
+  }
+
   /* ------------------------------------------------------------- Arranque -- */
   var y = $('#year');
   if (y) y.textContent = String(new Date().getFullYear());
@@ -1104,6 +1162,7 @@
   lang = readLang();
   updateQuote();
   maybeOfferLanguage();
+  initCalc();
 
   /* El aviso de cookies espera a que la página haya cargado: no compite con
      la foto principal ni la tapa mientras el visitante decide si se queda. */

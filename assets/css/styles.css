@@ -2137,3 +2137,31 @@ a.trust__item:hover { border-color: var(--brand); transform: translateY(-3px); }
   body:has(.sale-bar) { padding-bottom: 0; }
 }
 @media print { .mbar, .quake-bar, .dlg { display: none !important; } }
+
+/* ---------- Calculadora de costo (12/2026) ------------------------------ */
+.calc { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; margin-block: 2.5rem; }
+.section > .wrap > .calc { margin-block: 0; }
+.calc__head h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); text-transform: uppercase; line-height: 1.05; margin-block: .5rem .8rem; }
+.calc__head p { color: var(--ink-soft); }
+.calc__form fieldset { border: 0; padding: 0; margin: 0 0 1.15rem; min-width: 0; }
+.calc__form legend { font-weight: 600; font-size: .85rem; margin-bottom: .5rem; padding: 0; }
+.calc__out {
+  margin: .4rem 0 1rem; padding: 1rem 1.1rem;
+  border: 1px solid var(--line); border-left: 3px solid var(--brand); border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.calc__label { display: block; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-mut); }
+.calc__range { display: block; font-family: var(--font-display); font-size: clamp(1.35rem, 3.4vw, 1.8rem); line-height: 1.15; margin-top: .25rem; color: var(--ink); }
+.calc.is-pending .calc__range { font-family: var(--font-body); font-size: 1rem; font-weight: 600; }
+.calc__note { font-size: .82rem; color: var(--ink-mut); margin-top: .45rem; }
+.calc .btn { white-space: normal; text-align: center; }
+@media (max-width: 860px) { .calc { grid-template-columns: minmax(0, 1fr); } }
+
+/* «¿Cuánto cuesta?» en las páginas de servicio */
+.cost { margin-top: 2.5rem; }
+.cost-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .95rem; }
+.cost-table th, .cost-table td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); }
+.cost-table th { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-mut); }
+.cost-table td:last-child { font-weight: 600; color: var(--ink); }
+.legal .calc { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+.legal .calc__head h2 { font-size: clamp(1.35rem, 2.8vw, 1.7rem); margin-top: 0; }

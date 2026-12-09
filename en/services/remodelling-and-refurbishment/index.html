@@ -51,7 +51,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/barlow-700-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/barlow-condensed-600-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../../../assets/css/fonts.css?v=1833fdc5">
-<link rel="stylesheet" href="../../../assets/css/styles.css?v=9e0336b9">
+<link rel="stylesheet" href="../../../assets/css/styles.css?v=1a977326">
 
 <!--
   Precarga de la siguiente página cuando el visitante muestra intención de ir
@@ -412,6 +412,73 @@ addEventListener('load',function(){setTimeout(load,3000);});
         firm and what is not.
       </p>
 
+      <div class="cost">
+    <h2>How much does it cost?</h2>
+    <p>Indicative ranges per square metre by finish level. The final price depends on the plot, the design and the studies, and is set in writing after the site visit.</p>
+    <p class="note">We are updating these ranges. In the meantime, the calculator below or a WhatsApp message will give you a first figure.</p>
+  </div>
+  <div class="calc" id="calculadora-obra" data-lead-loc="calculadora" data-calc="{&quot;types&quot;:{&quot;casa_nueva&quot;:{&quot;basico&quot;:[0,0],&quot;medio&quot;:[0,0],&quot;alto&quot;:[0,0]},&quot;casa_campestre&quot;:{&quot;basico&quot;:[0,0],&quot;medio&quot;:[0,0],&quot;alto&quot;:[0,0]},&quot;segundo_piso&quot;:{&quot;basico&quot;:[0,0],&quot;medio&quot;:[0,0],&quot;alto&quot;:[0,0]},&quot;remodelacion&quot;:{&quot;basico&quot;:[0,0],&quot;medio&quot;:[0,0],&quot;alto&quot;:[0,0]},&quot;sismo&quot;:{&quot;basico&quot;:[0,0],&quot;medio&quot;:[0,0],&quot;alto&quot;:[0,0]}},&quot;m&quot;:{&quot;Armenia&quot;:1,&quot;Calarcá&quot;:1,&quot;Circasia&quot;:1,&quot;Montenegro&quot;:1,&quot;Quimbaya&quot;:1,&quot;La Tebaida&quot;:1,&quot;Filandia&quot;:1,&quot;Salento&quot;:1,&quot;Córdoba&quot;:1,&quot;Buenavista&quot;:1,&quot;Pijao&quot;:1,&quot;Génova&quot;:1,&quot;Pereira&quot;:1,&quot;Dosquebradas&quot;:1,&quot;Santa Rosa de Cabal&quot;:1,&quot;Manizales&quot;:1,&quot;otro&quot;:1}}">
+  <div class="calc__head">
+    <span class="eyebrow" data-i18n="calc.eyebrow">Ballpark estimate</span>
+    <h2 data-i18n="calc.title">Estimate the cost of your project</h2>
+    <p data-i18n="calc.sub">Choose the type of work, the area and the finish level to see a cost range in Colombian pesos. For anyone still deciding: no personal details, no commitment.</p>
+  </div>
+  <form class="calc__form quoter quoter--compact" novalidate>
+    <div class="field-row">
+      <div class="field">
+        <label for="calcType" data-i18n="calc.type">Type of work</label>
+        <select id="calcType" name="tipo">
+          <option value="casa_nueva" data-i18n="calc.t.casa_nueva">New house</option>
+          <option value="casa_campestre" data-i18n="calc.t.casa_campestre">Country house</option>
+          <option value="segundo_piso" data-i18n="calc.t.segundo_piso">Second storey or extension</option>
+          <option value="remodelacion" selected data-i18n="calc.t.remodelacion">Remodelling</option>
+          <option value="sismo" data-i18n="calc.t.sismo">Earthquake repair</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="calcM2" data-i18n="calc.m2">Area (m²)</label>
+        <input type="number" id="calcM2" name="m2" min="10" max="5000" step="1" inputmode="numeric" placeholder="e.g. 120" data-i18n-ph="calc.m2Ph">
+      </div>
+    </div>
+    <fieldset class="field">
+      <legend data-i18n="calc.finish">Finish level</legend>
+      <div class="pills">
+        <input type="radio" name="acab" id="calcF0" value="basico"><label for="calcF0" data-i18n="calc.f.basico">Basic</label>
+        <input type="radio" name="acab" id="calcF1" value="medio" checked><label for="calcF1" data-i18n="calc.f.medio">Standard</label>
+        <input type="radio" name="acab" id="calcF2" value="alto"><label for="calcF2" data-i18n="calc.f.alto">High-end</label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="calcMun" data-i18n="calc.city">Town</label>
+      <select id="calcMun" name="mun">
+        <option>Armenia</option>
+        <option>Calarcá</option>
+        <option>Circasia</option>
+        <option>Montenegro</option>
+        <option>Quimbaya</option>
+        <option>La Tebaida</option>
+        <option>Filandia</option>
+        <option>Salento</option>
+        <option>Córdoba</option>
+        <option>Buenavista</option>
+        <option>Pijao</option>
+        <option>Génova</option>
+        <option>Pereira</option>
+        <option>Dosquebradas</option>
+        <option>Santa Rosa de Cabal</option>
+        <option>Manizales</option>
+        <option value="otro" data-i18n="visit.cityOther">Another town</option>
+      </select>
+    </div>
+    <div class="calc__out" role="status" aria-live="polite">
+      <span class="calc__label" data-i18n="calc.result">Estimated range</span>
+      <strong class="calc__range">—</strong>
+      <p class="calc__note" data-i18n="calc.disclaimer">Ballpark estimate only. The formal quote is given in writing after the site visit.</p>
+    </div>
+    <a class="btn btn--brand btn--block" data-calc-send href="https://wa.me/573046557120?text=Hello%20YU%20Constructora%2C%20I%20am%20writing%20from%20your%20website.%0A%0A%5BYU-WEB%5D%0A%0AI%20have%20a%20project%20and%20would%20like%20to%20request%20a%20quote." data-wa="quote" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="calc.send">Get this estimate reviewed by the engineer</span></a>
+  </form>
+</div>
+
       <h2>Frequently asked questions</h2>
       <p><b>Can we live in the house during the works?</b><br>
         Sometimes yes, by phasing the work zone by zone. It depends on the scope and on
@@ -603,8 +670,8 @@ Armenia, Quindío — Colombia</li>
 
 <!-- ============ Visor de galería ============ -->
 
-<script src="../../../assets/js/i18n.en.js?v=5c4c8928"></script>
-<script src="../../../assets/js/app.js?v=aa978bbd"></script>
+<script src="../../../assets/js/i18n.en.js?v=e8114f00"></script>
+<script src="../../../assets/js/app.js?v=90c13303"></script>
 <!-- analitica -->
 <script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3d774664bfcf4c329fcb0e9c4f75d5b7"}');document.body.appendChild(s);},2000);});</script>
 <!-- /analitica -->

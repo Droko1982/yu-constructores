@@ -52,7 +52,8 @@ const DICT = global.window.YU_I18N;
    tools/config/site.json lleva fechas de caducidad de contenido temporal. */
 const CONFIG = {
   reviews: JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/config/reviews.json'), 'utf8')),
-  site: JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/config/site.json'), 'utf8'))
+  site: JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/config/site.json'), 'utf8')),
+  costos: JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/config/costos.json'), 'utf8'))
 };
 const INTL = { es: 'es-CO', en: 'en-US', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' };
 function reviewsFor(lang) {
@@ -74,6 +75,104 @@ function applyQuake(html) {
   const expired = new Date().toISOString().slice(0, 10) > until;
   return html.replace(/<section class="quake-bar" id="post-sismo"(?: hidden)? data-until="[^"]*"/,
     () => '<section class="quake-bar" id="post-sismo"' + (expired ? ' hidden' : '') + ' data-until="' + until + '"');
+}
+
+/* ------------------------------------------- Calculadora de costo (12/2026)
+   Los valores por m² viven en tools/config/costos.json y viajan a la página en
+   data-calc; el cálculo lo hace app.js. Mientras un valor sea 0 la calculadora
+   dice «en configuración»: no se publican cifras inventadas.
+
+   Marcadores en las páginas fuente:
+     <!-- calculadora -->                 solo la calculadora
+     <!-- calculadora:<tipo> -->          con el tipo de obra preseleccionado
+     <!-- cuanto-cuesta:<tipo> -->        «¿Cuánto cuesta?» con los rangos del tipo
+                                          y la calculadora debajo
+   En index.html va entre <!-- calculadora:home --> y <!-- /calculadora -->,
+   porque la portada fuente se reescribe con cada compilación. */
+const CALC_TYPES = ['casa_nueva', 'casa_campestre', 'segundo_piso', 'remodelacion', 'sismo'];
+const CALC_FINISH = ['basico', 'medio', 'alto'];
+function calcReady(type) {
+  const t = CONFIG.costos.types[type];
+  return !!t && CALC_FINISH.every((f) => t[f] && t[f][0] > 0 && t[f][1] >= t[f][0]);
+}
+function buildCalc(lang, preset) {
+  const type = CALC_TYPES.includes(preset) ? preset : 'casa_nueva';
+  const data = { types: CONFIG.costos.types, m: CONFIG.costos.municipios };
+  const towns = Object.keys(CONFIG.costos.municipios).filter((k) => k !== 'otro');
+  return `<div class="calc" id="calculadora-obra" data-lead-loc="calculadora" data-calc="${escAttr(JSON.stringify(data))}">
+  <div class="calc__head">
+    <span class="eyebrow" data-i18n="calc.eyebrow">Estimado orientativo</span>
+    <h2 data-i18n="calc.title">Calcule un estimado de su obra</h2>
+    <p data-i18n="calc.sub">Elija el tipo de obra, el área y el nivel de acabados.</p>
+  </div>
+  <form class="calc__form quoter quoter--compact" novalidate>
+    <div class="field-row">
+      <div class="field">
+        <label for="calcType" data-i18n="calc.type">Tipo de obra</label>
+        <select id="calcType" name="tipo">
+${CALC_TYPES.map((t) => `          <option value="${t}"${t === type ? ' selected' : ''} data-i18n="calc.t.${t}">${t}</option>`).join('\n')}
+        </select>
+      </div>
+      <div class="field">
+        <label for="calcM2" data-i18n="calc.m2">Área (m²)</label>
+        <input type="number" id="calcM2" name="m2" min="10" max="5000" step="1" inputmode="numeric" placeholder="120" data-i18n-ph="calc.m2Ph">
+      </div>
+    </div>
+    <fieldset class="field">
+      <legend data-i18n="calc.finish">Nivel de acabados</legend>
+      <div class="pills">
+${CALC_FINISH.map((f, i) => `        <input type="radio" name="acab" id="calcF${i}" value="${f}"${f === 'medio' ? ' checked' : ''}><label for="calcF${i}" data-i18n="calc.f.${f}">${f}</label>`).join('\n')}
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="calcMun" data-i18n="calc.city">Municipio</label>
+      <select id="calcMun" name="mun">
+${towns.map((t) => `        <option>${esc(t)}</option>`).join('\n')}
+        <option value="otro" data-i18n="visit.cityOther">Otro municipio</option>
+      </select>
+    </div>
+    <div class="calc__out" role="status" aria-live="polite">
+      <span class="calc__label" data-i18n="calc.result">Rango estimado</span>
+      <strong class="calc__range">—</strong>
+      <p class="calc__note" data-i18n="calc.disclaimer">Estimado orientativo.</p>
+    </div>
+    <a class="btn btn--brand btn--block" data-calc-send href="https://wa.me/" data-wa="quote" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="calc.send">Recibir este estimado y revisarlo con el ingeniero</span></a>
+  </form>
+</div>`;
+}
+function buildCostBlock(lang, type) {
+  const T = DICT[lang];
+  const cop = (n) => n.toLocaleString(INTL[lang], { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
+  let body;
+  if (calcReady(type)) {
+    const rows = CALC_FINISH.map((f) => {
+      const [lo, hi] = CONFIG.costos.types[type][f];
+      return `      <tr><td>${esc(T['calc.f.' + f])}</td><td>${cop(lo)} – ${cop(hi)}</td></tr>`;
+    }).join('\n');
+    const upd = CONFIG.costos.updated ? `\n    <p class="note">${esc(T['cost.updated'])} ${esc(CONFIG.costos.updated)}.</p>` : '';
+    body = `<table class="cost-table">
+      <thead><tr><th scope="col">${esc(T['cost.colFinish'])}</th><th scope="col">${esc(T['cost.colM2'])}</th></tr></thead>
+      <tbody>
+${rows}
+      </tbody>
+    </table>${upd}`;
+  } else {
+    body = `<p class="note">${esc(T['cost.pending'])}</p>`;
+  }
+  return `<div class="cost">
+    <h2>${esc(T['cost.title'])}</h2>
+    <p>${esc(T['cost.sub'])}</p>
+    ${body}
+  </div>
+  ${buildCalc(lang, type)}`;
+}
+function applyCalc(html, lang) {
+  html = html.replace(/<!-- calculadora:home -->[\s\S]*?<!-- \/calculadora -->/, () =>
+    '<!-- calculadora:home -->\n  <section class="section section--alt" id="calculadora">\n    <div class="wrap">\n' +
+    buildCalc(lang, 'casa_nueva') + '\n    </div>\n  </section>\n  <!-- /calculadora -->');
+  html = html.replace(/<!-- cuanto-cuesta:([a-z_]+) -->/g, (_m, t) => buildCostBlock(lang, t));
+  html = html.replace(/<!-- calculadora(?::(?!home)([a-z_]+))? -->/g, (_m, t) => buildCalc(lang, t));
+  return html;
 }
 
 for (const lang of Object.keys(DICT)) {
@@ -1574,7 +1673,7 @@ for (const page of PAGES) {
 
     if (page.id === 'home') {
       meta = { title: DICT[lang]['meta.title'], desc: DICT[lang]['meta.desc'] };
-      out = applyQuake(source);
+      out = applyCalc(applyQuake(source), lang);
     } else {
       const content = readContent(page, lang);
       meta = { title: content.title, desc: content.desc };
@@ -1592,6 +1691,7 @@ for (const page of PAGES) {
         body = body.replace('<!-- galeria-venta -->', () => buildListingGallery(page.listing, lang));
       }
       if (page.sales) body = decorateSale(page, lang, body);
+      body = applyCalc(body, lang);
       out = SHELL.head + SHELL.prelude + '<main id="main">\n' + body + '\n</main>' + SHELL.postlude;
 
       // Aquí no hay héroe: precargarlo descargaría cientos de KB que no se pintan.
