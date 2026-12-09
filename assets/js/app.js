@@ -130,7 +130,10 @@
     if (toTop) toTop.classList.toggle('is-visible', y > 600);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  /* Leer scrollY mientras el guion arranca obliga a calcular estilos y
+     maquetación de toda la página en ese momento (Lighthouse lo marcaba como
+     «forced reflow»). Se lee después del primer fotograma, cuando ya están. */
+  requestAnimationFrame(function () { setTimeout(onScroll, 0); });
 
   if (toTop) {
     toTop.addEventListener('click', function () {

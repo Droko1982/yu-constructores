@@ -236,6 +236,15 @@ El sitio pasa de 165 a **185 páginas**.
   internas.
 - **Casas en venta**: la primera foto del listado se carga con `fetchpriority="high"` en
   vez de `loading="lazy"`, porque está a la vista al entrar.
+- **Títulos de las tarjetas enlazados**: en la portada, el título de cada servicio y guía
+  lleva al servicio. Antes el único enlace decía «Ver el servicio en detalle» once veces,
+  y Google y los lectores de pantalla no sabían adónde iba cada uno.
+- **Sin «forced reflow» al arrancar**: `app.js` leía `scrollY` durante la carga y eso
+  obligaba a maquetar la página entera en mitad del guion. Ahora lo lee después del
+  primer fotograma.
+- Lighthouse (12/2026, página de servicio, móvil): SEO 100, accesibilidad 100, buenas
+  prácticas 100. El rendimiento medido aquí (81) no es fiable, porque esta máquina dio
+  `benchmarkIndex` 71. Hay que medirlo en PageSpeed Insights.
 
 Pendiente de la empresa: las fichas de obra tienen 150–170 palabras. Con área construida,
 duración, cliente (si se puede nombrar) y alguna dificultad concreta de cada obra
