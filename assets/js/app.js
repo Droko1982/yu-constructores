@@ -1187,9 +1187,8 @@
     var co = colombiaNow();
     var d = co.getUTCDay();
     var h = co.getUTCHours();
-    if (d === 0 || d === 6 || h < 8 || h >= 18) {
-      $$('.ooh').forEach(function (p) { p.hidden = false; });
-    }
+    // Normalmente ya lo decidió el <head>; esto es solo el respaldo.
+    if (d === 0 || d === 6 || h < 8 || h >= 18) document.documentElement.classList.add('is-ooh');
   })();
 
   /* ------------------------------------------------- Antes y después --

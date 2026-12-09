@@ -2068,6 +2068,7 @@ a.trust__item:hover { border-color: var(--brand); transform: translateY(-3px); }
 .ooh { margin-top: .8rem; font-size: .88rem; color: var(--ink-soft); display: flex; gap: .45rem; align-items: baseline; }
 .ooh::before { content: ''; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: var(--brand); transform: translateY(-.05rem); }
 .ooh[hidden] { display: none; }
+html.is-ooh .ooh { display: flex; } /* lo pone el <head> antes de pintar */
 .hero .ooh { color: rgba(255, 255, 255, .82); }
 .section-head .ooh { margin: 0 0 .6rem; }
 

@@ -51,7 +51,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/barlow-700-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/barlow-condensed-600-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/fonts.css?v=1833fdc5">
-<link rel="stylesheet" href="../../assets/css/styles.css?v=7023b86e">
+<link rel="stylesheet" href="../../assets/css/styles.css?v=22e2cf1e">
 
 <!--
   Precarga de la siguiente página cuando el visitante muestra intención de ir
@@ -77,6 +77,12 @@
       var t = localStorage.getItem('yu-theme');
       if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    /* Fuera de horario (L-V 8–18, hora de Colombia, UTC−5): se decide antes del
+       primer pintado para que el aviso junto a los botones no desplace nada. */
+    try {
+      var co = new Date(Date.now() - 18e6), d = co.getUTCDay(), h = co.getUTCHours();
+      if (d === 0 || d === 6 || h < 8 || h >= 18) document.documentElement.classList.add('is-ooh');
     } catch (e) {}
   })();
 </script>
@@ -681,7 +687,7 @@ Armenia, Quindío — Colombia</li>
 <!-- ============ Visor de galería ============ -->
 
 <script src="../../assets/js/i18n.es.js?v=4138c6f2"></script>
-<script src="../../assets/js/app.js?v=e1e206b1"></script>
+<script src="../../assets/js/app.js?v=c722f149"></script>
 <!-- analitica -->
 <script>addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "3d774664bfcf4c329fcb0e9c4f75d5b7"}');document.body.appendChild(s);},2000);});</script>
 <!-- /analitica -->
