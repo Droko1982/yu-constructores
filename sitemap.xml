@@ -5,7 +5,7 @@
 
   <url>
     <loc>https://yuconstructora.com/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/"/>
@@ -54,7 +54,7 @@
 
   <url>
     <loc>https://yuconstructora.com/en/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/"/>
@@ -103,7 +103,7 @@
 
   <url>
     <loc>https://yuconstructora.com/pt/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/"/>
@@ -152,7 +152,7 @@
 
   <url>
     <loc>https://yuconstructora.com/fr/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/"/>
@@ -201,7 +201,7 @@
 
   <url>
     <loc>https://yuconstructora.com/de/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/"/>
@@ -445,7 +445,7 @@
 
   <url>
     <loc>https://yuconstructora.com/casas-en-venta/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/casas-en-venta/"/>
@@ -458,7 +458,7 @@
 
   <url>
     <loc>https://yuconstructora.com/en/homes-for-sale/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/casas-en-venta/"/>
@@ -471,7 +471,7 @@
 
   <url>
     <loc>https://yuconstructora.com/pt/casas-a-venda/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/casas-en-venta/"/>
@@ -484,7 +484,7 @@
 
   <url>
     <loc>https://yuconstructora.com/fr/maisons-a-vendre/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/casas-en-venta/"/>
@@ -497,7 +497,7 @@
 
   <url>
     <loc>https://yuconstructora.com/de/haeuser-zum-verkauf/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/casas-en-venta/"/>
@@ -976,6 +976,71 @@
       <image:loc>https://yuconstructora.com/assets/img/venta/casa-americana-14.jpg</image:loc>
       <image:title>Landhaus im amerikanischen Stil mit Bachlauf — Circasia, Quindío, Kolumbien · in einer geschlossenen Wohnanlage</image:title>
     </image:image>
+  </url>
+
+  <url>
+    <loc>https://yuconstructora.com/comprar-casa-en-colombia-extranjeros/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/comprar-casa-en-colombia-extranjeros/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yuconstructora.com/en/buying-property-in-colombia-as-a-foreigner/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yuconstructora.com/pt/comprar-casa-na-colombia-estrangeiros/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yuconstructora.com/fr/acheter-une-maison-en-colombie-etranger/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yuconstructora.com/de/haus-kaufen-in-kolumbien-auslaender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuconstructora.com/en/buying-property-in-colombia-as-a-foreigner/"/>
+  </url>
+
+  <url>
+    <loc>https://yuconstructora.com/en/buying-property-in-colombia-as-a-foreigner/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/comprar-casa-en-colombia-extranjeros/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yuconstructora.com/en/buying-property-in-colombia-as-a-foreigner/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yuconstructora.com/pt/comprar-casa-na-colombia-estrangeiros/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yuconstructora.com/fr/acheter-une-maison-en-colombie-etranger/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yuconstructora.com/de/haus-kaufen-in-kolumbien-auslaender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuconstructora.com/en/buying-property-in-colombia-as-a-foreigner/"/>
+  </url>
+
+  <url>
+    <loc>https://yuconstructora.com/pt/comprar-casa-na-colombia-estrangeiros/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/comprar-casa-en-colombia-extranjeros/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yuconstructora.com/en/buying-property-in-colombia-as-a-foreigner/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yuconstructora.com/pt/comprar-casa-na-colombia-estrangeiros/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yuconstructora.com/fr/acheter-une-maison-en-colombie-etranger/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yuconstructora.com/de/haus-kaufen-in-kolumbien-auslaender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuconstructora.com/en/buying-property-in-colombia-as-a-foreigner/"/>
+  </url>
+
+  <url>
+    <loc>https://yuconstructora.com/fr/acheter-une-maison-en-colombie-etranger/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/comprar-casa-en-colombia-extranjeros/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yuconstructora.com/en/buying-property-in-colombia-as-a-foreigner/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yuconstructora.com/pt/comprar-casa-na-colombia-estrangeiros/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yuconstructora.com/fr/acheter-une-maison-en-colombie-etranger/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yuconstructora.com/de/haus-kaufen-in-kolumbien-auslaender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuconstructora.com/en/buying-property-in-colombia-as-a-foreigner/"/>
+  </url>
+
+  <url>
+    <loc>https://yuconstructora.com/de/haus-kaufen-in-kolumbien-auslaender/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/comprar-casa-en-colombia-extranjeros/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yuconstructora.com/en/buying-property-in-colombia-as-a-foreigner/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://yuconstructora.com/pt/comprar-casa-na-colombia-estrangeiros/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://yuconstructora.com/fr/acheter-une-maison-en-colombie-etranger/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://yuconstructora.com/de/haus-kaufen-in-kolumbien-auslaender/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yuconstructora.com/en/buying-property-in-colombia-as-a-foreigner/"/>
   </url>
 
   <url>
@@ -1500,7 +1565,7 @@
 
   <url>
     <loc>https://yuconstructora.com/guia-construir-en-colombia-extranjeros/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/guia-construir-en-colombia-extranjeros/"/>
@@ -1513,7 +1578,7 @@
 
   <url>
     <loc>https://yuconstructora.com/en/building-a-house-in-colombia-as-a-foreigner/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/guia-construir-en-colombia-extranjeros/"/>
@@ -1526,7 +1591,7 @@
 
   <url>
     <loc>https://yuconstructora.com/pt/guia-construir-na-colombia-estrangeiros/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/guia-construir-en-colombia-extranjeros/"/>
@@ -1539,7 +1604,7 @@
 
   <url>
     <loc>https://yuconstructora.com/fr/guide-construire-en-colombie-etrangers/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/guia-construir-en-colombia-extranjeros/"/>
@@ -1552,7 +1617,7 @@
 
   <url>
     <loc>https://yuconstructora.com/de/ratgeber-hausbau-in-kolumbien-auslaender/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="es" href="https://yuconstructora.com/guia-construir-en-colombia-extranjeros/"/>

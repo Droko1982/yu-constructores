@@ -412,6 +412,7 @@ window.YU_I18N = {
     "ext.1.t": "Construire depuis l'étranger",
     "ext.1.d": "Comment nous suivons votre chantier à distance, quelles démarches se signent par procuration au consulat et comment les paiements suivent l'avancement vérifié.",
     "ext.2.t": "Guide pour les étrangers",
+    "ext.buy.t": "Acheter une maison depuis l'étranger",
     "ext.2.d": "Acheter un terrain en tant qu'étranger, enregistrer l'investissement, règles d'urbanisme, permis de construire et norme parasismique NSR-10.",
     "ext.3.t": "Maisons de campagne et fincas",
     "ext.3.d": "Ce qui se construit le plus dans le Quindío : maisons de campagne en pente, en résidence fermée ou dans une finca, avec trois de nos chantiers en référence.",

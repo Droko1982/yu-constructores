@@ -2262,3 +2262,9 @@ html.is-ooh .ooh { display: flex; } /* lo pone el <head> antes de pintar */
 .quote-explore[hidden] { display: none; }
 .quote-explore ul { margin: .5rem 0 0; padding-left: 1.1rem; }
 .quote-explore a { color: var(--brand-ink); font-weight: 600; text-decoration: underline; }
+
+/* Casas en venta (18/12/2026): precio de referencia en dólares bajo el precio
+   en pesos, y listas numeradas en las guías. */
+.listing__usd { font-size: .86rem; color: var(--ink-mut); margin-top: -.45rem; }
+.legal ol { margin: 0 0 1.4rem 1.4rem; }
+.legal ol li { padding-left: .25rem; }

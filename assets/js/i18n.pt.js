@@ -412,6 +412,7 @@ window.YU_I18N = {
     "ext.1.t": "Construir morando no exterior",
     "ext.1.d": "Como acompanhamos sua obra a distância, quais trâmites se fazem com uma procuração no consulado e como se paga contra medições aprovadas.",
     "ext.2.t": "Guia para estrangeiros",
+    "ext.buy.t": "Comprar casa do exterior",
     "ext.2.d": "Comprar um terreno sendo estrangeiro, registrar o investimento, uso do solo, licença de construção e a norma antissísmica NSR-10.",
     "ext.3.t": "Casas de campo e fincas",
     "ext.3.d": "O que mais se constrói no Quindío: casa de campo em encosta, em condomínio ou em finca, com três obras nossas como referência.",

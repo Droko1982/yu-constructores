@@ -13,7 +13,7 @@ infraestructura con sede en Armenia, Quindío, Colombia.
 |---|---|
 | **Diseño** | Modo oscuro por defecto + modo claro, paleta tomada del logotipo oficial (ámbar `#f5a302` sobre carbón `#12161a`), tipografía Barlow / Barlow Condensed |
 | **Idiomas** | Español (`/`), Inglés (`/en/`), Portugués (`/pt/`), Francés (`/fr/`) y Alemán (`/de/`) — **páginas estáticas independientes**, no traducción por JavaScript, para que cada idioma se indexe con su propio HTML, `<title>`, descripción y datos estructurados |
-| **Tamaño** | **185 páginas** indexables: portada, 11 servicios, 5 guías, 9 obras, casas en venta (página general y una por casa), cobertura, Pereira, política de datos y términos y condiciones, cada una en los cinco idiomas, y 10 páginas por municipio en español e inglés |
+| **Tamaño** | **190 páginas** indexables: portada, 11 servicios, 6 guías, 9 obras, casas en venta (página general y una por casa), cobertura, Pereira, política de datos y términos y condiciones, cada una en los cinco idiomas, y 10 páginas por municipio en español e inglés |
 | **Contenido** | Héroe con carrusel de obra real, franja de atención post-sismo, 10 servicios (6 con página propia), 9 obras con página y galería completa (41 fotografías), proceso de 5 etapas, cobertura por municipios, 6 diferenciadores, cotizador rápido, 11 preguntas frecuentes, contacto |
 | **Captación** | Botón flotante de WhatsApp, cotizador que arma el mensaje listo para enviar, formulario de contacto por FormSubmit con casilla de autorización de datos, y triaje por fotografía en WhatsApp para daños de sismo y arreglos pequeños |
 | **SEO** | Datos estructurados `GeneralContractor` + `WebSite` + `WebPage` + `ItemList` + `FAQPage` + `Service` + `CreativeWork` por obra + `BreadcrumbList` en cada página secundaria. `sitemap.xml` con `hreflang`, prioridad por tipo de página y las fotografías de cada obra, `robots.txt`, Open Graph con **imagen propia por página** (la obra o el servicio que se comparte, no la genérica), Twitter Cards. `areaServed` con la región, los cuatro departamentos y quince municipios. Coordenadas `geo` de la sede, `Article` con fecha en las guías y `llms.txt` para los asistentes de IA |
@@ -263,6 +263,29 @@ Esta computadora es lenta para Lighthouse (`benchmarkIndex` ≈ 500). Con la ral
 por defecto (CPU ×4) los resultados varían de una pasada a otra en varios segundos. Para
 comparar, use `--throttling.cpuSlowdownMultiplier=1.3`, que es la calibración que recomienda
 Lighthouse para ese índice, o mejor aún PageSpeed Insights sobre el sitio publicado.
+
+## Venta de casas al comprador de fuera · 18 de diciembre de 2026
+
+Objetivo: que las dos casas se encuentren y se entiendan desde otro país.
+
+- **Guía nueva, en los cinco idiomas**: «Comprar casa en Colombia siendo extranjero o
+  viviendo fuera» (`tools/pages/comprar.*.html`, id `comprar`). Responde a quien busca
+  cómo se compra, no cómo se construye, y lleva a las casas por la línea de ventas. Está
+  enlazada desde el pie de todas las páginas, las casas y la guía de extranjeros.
+- **Precio de referencia en dólares** bajo el precio en pesos de cada casa. La tasa (TRM)
+  y su fecha viven en `tools/config/venta.json`: **hay que actualizarla cada mes**. Con
+  `usdRate` en 0 no se publica. El JSON-LD sigue en pesos, que es el precio real.
+- **Preguntas de compra en cada casa** (precio, compra desde el exterior, visa de
+  inversionista, visita, gastos). Los textos están en `tools/venta-textos.js`, fuera de
+  `i18n.js`, para no engordar el diccionario que baja el navegador.
+- **Fallo corregido**: las preguntas escritas como `<p class="qa">` no entraban al
+  `FAQPage`, así que ninguna página de venta lo tenía. Ahora las cuatro lo declaran.
+- El `RealEstateListing` declara también el área del lote.
+
+El sitio pasa de 185 a **190 páginas**.
+
+Lo jurídico de la guía (registro de la inversión, poder, visa M con 350 salarios mínimos)
+es orientación general y así se dice. **Conviene que un abogado la lea una vez.**
 
 ## Atención por el sismo del 10 de agosto de 2026
 

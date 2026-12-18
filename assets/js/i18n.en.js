@@ -412,6 +412,7 @@ window.YU_I18N = {
     "ext.1.t": "Building from abroad",
     "ext.1.d": "How we keep you on top of the build remotely, which formalities can be signed through a power of attorney at a consulate, and how payments follow verified progress.",
     "ext.2.t": "Guide for foreigners",
+    "ext.buy.t": "Buying a house from abroad",
     "ext.2.d": "Buying a plot as a foreigner, registering the investment, land-use rules, the building permit and Colombia's NSR-10 seismic code.",
     "ext.3.t": "Country houses and fincas",
     "ext.3.d": "What gets built most in Quindío: country homes on hillsides, in gated estates or on fincas — with three of our own projects as reference.",

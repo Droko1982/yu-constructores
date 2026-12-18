@@ -53,7 +53,8 @@ const DICT = global.window.YU_I18N;
 const CONFIG = {
   reviews: JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/config/reviews.json'), 'utf8')),
   site: JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/config/site.json'), 'utf8')),
-  costos: JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/config/costos.json'), 'utf8'))
+  costos: JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/config/costos.json'), 'utf8')),
+  venta: JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/config/venta.json'), 'utf8'))
 };
 const INTL = { es: 'es-CO', en: 'en-US', pt: 'pt-BR', fr: 'fr-FR', de: 'de-DE' };
 function reviewsFor(lang) {
@@ -278,6 +279,23 @@ const PAGES = [
       pt: 'casas-a-venda/casa-de-campo-estilo-americano-regiao-cafeeira',
       fr: 'maisons-a-vendre/maison-de-campagne-style-americain-region-du-cafe',
       de: 'haeuser-zum-verkauf/landhaus-amerikanischer-stil-kaffeeregion'
+    }
+  },
+
+  /* Guía de compra (18/12/2026). Quien busca desde fuera «comprar casa en
+     Colombia siendo extranjero» no quiere construir: quiere saber cómo se
+     compra. Esta guía responde eso y lleva a las casas, por la línea de ventas. */
+  {
+    id: 'comprar',
+    content: 'tools/pages/comprar',
+    sales: true,
+    guide: '2026-12-18',
+    slug: {
+      es: 'comprar-casa-en-colombia-extranjeros',
+      en: 'buying-property-in-colombia-as-a-foreigner',
+      pt: 'comprar-casa-na-colombia-estrangeiros',
+      fr: 'acheter-une-maison-en-colombie-etranger',
+      de: 'haus-kaufen-in-kolumbien-auslaender'
     }
   },
 
@@ -925,6 +943,39 @@ function saleBar(lang, key) {
 `;
 }
 
+/* Precio de referencia en dólares (18/12/2026). El comprador de fuera no piensa
+   en pesos. La tasa y su fecha viven en tools/config/venta.json; sin tasa no se
+   publica nada. Se redondea al millar: es una referencia, no un precio. */
+const SALE_TXT = require('./venta-textos.js');
+function saleUsd(key, lang) {
+  const v = CONFIG.venta || {};
+  const rate = Number(v.usdRate);
+  const price = LISTINGS[key].price;
+  if (!rate || !price) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v.usdDate || '');
+  if (!m) throw new Error('tools/config/venta.json: usdDate debe ser AAAA-MM-DD');
+  const usd = fmtNum(Math.round(price / rate / 1000) * 1000, lang);
+  const date = lang === 'de' ? m[3] + '.' + m[2] + '.' + m[1]
+    : lang === 'en' ? Number(m[3]) + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m[2] - 1] + ' ' + m[1]
+    : m[3] + '/' + m[2] + '/' + m[1];
+  return { usd, date };
+}
+function saleUsdLine(key, lang) {
+  const u = saleUsd(key, lang);
+  return u ? SALE_TXT[lang].usd.replace('{usd}', u.usd).replace('{date}', u.date) : '';
+}
+function saleFaq(key, lang) {
+  const X = SALE_TXT[lang];
+  const u = saleUsd(key, lang);
+  const fill = (t) => t.replace('{price}', DICT[lang]['sale.' + key + '.price'])
+    .replace('{phone}', fmtPhone(SALES_NUMBER))
+    .replace('{usdSentence}', u ? X.usdSentence.replace('{usd}', u.usd).replace('{date}', u.date) : '');
+  return `
+        <h2>${esc(X.faqTitle)}</h2>
+${X.faq.map(([q, a]) => `        <p class="qa"><b>${esc(q)}</b><br>${fill(a)}</p>`).join('\n')}
+`;
+}
+
 function decorateSale(page, lang, body) {
   const must = (ok, what) => { if (!ok) throw new Error(page.id + ' (' + lang + '): no se encuentra ' + what); };
   if (page.id === 'venta') {
@@ -936,6 +987,13 @@ function decorateSale(page, lang, body) {
     body = body.replace('<div class="listing__head reveal">', () => '<div class="listing__head reveal">\n      ' + saleCrumbs(k, lang));
     must(/<ul class="facts">[\s\S]*?<\/ul>\n/.test(body), 'la lista de cifras');
     body = body.replace(/<ul class="facts">[\s\S]*?<\/ul>\n/, (m) => m + saleHighlights(k, lang));
+    const usdLine = saleUsdLine(k, lang);
+    if (usdLine) {
+      must(/<p class="listing__price">[^<]*<\/p>\n/.test(body), '.listing__price');
+      body = body.replace(/(<p class="listing__price">[^<]*<\/p>\n)/, (m) => m + '          <p class="listing__usd">' + esc(usdLine) + '</p>\n');
+    }
+    must(/\n\s*<\/div>\s*<aside class="listing__side/.test(body), 'el cierre de .listing__body');
+    body = body.replace(/\n(\s*<\/div>\s*<aside class="listing__side)/, (_m, tail) => saleFaq(k, lang) + tail);
     return body + '\n' + saleOthers(k, lang) + '\n' + saleBand(lang, 'venta') + '\n' + saleBar(lang, k);
   }
   return body;
@@ -1156,6 +1214,7 @@ function buildSecondaryJsonLd(html, lang, page, at, meta) {
         floorSize: m2(l.built),
         numberOfBedrooms: l.bedrooms,
         numberOfBathroomsTotal: l.bathrooms,
+        additionalProperty: [{ '@type': 'PropertyValue', name: 'Lot size', value: l.lot, unitCode: 'MTK' }],
         // Departamento confirmado el 30/10/2026; municipio, donde la empresa lo dio (26/11/2026).
         address: Object.assign({ '@type': 'PostalAddress' },
           l.locality ? { addressLocality: l.locality } : {},
@@ -1239,7 +1298,7 @@ function buildPageFaq(html, at) {
   const main = (html.match(/<main id="main">([\s\S]*?)<\/main>/) || [])[1] || '';
   const text = (x) => x.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-  const qa = [...main.matchAll(/<p><b>([^<]*\?)<\/b><br>([\s\S]*?)<\/p>/g)]
+  const qa = [...main.matchAll(/<p(?: class="qa")?><b>([^<]*\?)<\/b><br>([\s\S]*?)<\/p>/g)]
     .map((m) => ({ q: text(m[1]), a: text(m[2]) })).filter((x) => x.q && x.a);
   if (qa.length < 2) return null;
   return {
@@ -2119,7 +2178,8 @@ function writeLlmsTxt() {
     .map((p) => line(p.id, T['prj.' + p.project + '.t'] + ' — ' + T['prj.' + p.project + '.l']));
   const sales = PAGES.filter((p) => p.listing)
     .map((p) => line(p.id, T['sale.' + p.listing + '.t'],
-      T['sale.' + p.listing + '.l'] + (T['sale.' + p.listing + '.price'] ? ' · ' + T['sale.' + p.listing + '.price'] : '')));
+      T['sale.' + p.listing + '.l'] + (T['sale.' + p.listing + '.price'] ? ' · ' + T['sale.' + p.listing + '.price'] : '') +
+      (saleUsd(p.listing, 'en') ? ' (about USD ' + saleUsd(p.listing, 'en').usd + ' at the official rate of ' + saleUsd(p.listing, 'en').date + ')' : '')));
   const locals = PAGES.filter((p) => p.local || p.id === 'pereira')
     .map((p) => line(p.id, readContent(p, 'en').title.split(' | ')[0]));
   const langs = Object.keys(LOCALES)

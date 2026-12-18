@@ -1,0 +1,5 @@
+{
+  "_nota": "Precio de referencia en dólares de las casas en venta. usdRate es la TRM (pesos por dólar) y usdDate su fecha, AAAA-MM-DD. Actualícela cada mes o cuando la tasa se mueva más de un 3 %, y ejecute node tools/build-i18n.js. Con usdRate en 0 no se publica ningún valor en dólares. El precio que manda es siempre el de pesos.",
+  "usdRate": 3459.43,
+  "usdDate": "2026-12-18"
+}

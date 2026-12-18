@@ -412,6 +412,7 @@ window.YU_I18N = {
     "ext.1.t": "Aus dem Ausland bauen",
     "ext.1.d": "Wie wir Ihre Baustelle aus der Ferne begleiten, welche Formalitäten per Vollmacht beim Konsulat erledigt werden und wie nach geprüftem Baufortschritt gezahlt wird.",
     "ext.2.t": "Ratgeber für Ausländer",
+    "ext.buy.t": "Hauskauf aus dem Ausland",
     "ext.2.d": "Grundstückskauf als Ausländer, Registrierung der Investition, Bebauungsregeln, Baugenehmigung und die Erdbebennorm NSR-10.",
     "ext.3.t": "Landhäuser und Fincas",
     "ext.3.d": "Was im Quindío am meisten gebaut wird: Landhäuser am Hang, in Wohnanlagen oder auf Fincas – mit drei eigenen Projekten als Referenz.",

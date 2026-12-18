@@ -412,6 +412,7 @@ window.YU_I18N = {
     "ext.1.t": "Construir desde el exterior",
     "ext.1.d": "Cómo seguimos su obra a distancia, qué trámites se hacen con un poder desde el consulado y cómo se paga contra actas de avance.",
     "ext.2.t": "Guía para extranjeros",
+    "ext.buy.t": "Comprar casa desde el exterior",
     "ext.2.d": "Comprar un lote siendo extranjero, registrar la inversión, uso del suelo, licencia de construcción y norma sismorresistente NSR-10.",
     "ext.3.t": "Casas campestres y fincas",
     "ext.3.d": "Lo que más se construye en el Quindío: casa de campo en ladera, en condominio o en finca, con tres obras nuestras como referencia.",
